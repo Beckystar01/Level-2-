@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>BTEC IT Unit 11 — Cyber Security & Incident Management</title>
-<meta name="description" content="BTEC Level 3 IT Unit 11 revision for ages 16+: read-through notes on threats, defences, incident response and forensics, six revision games, flashcards, and exam practice with a 100-question auto-marked Score Check. Works on phone, tablet and computer.">
+<meta name="description" content="BTEC Level 3 IT Unit 11 revision for ages 16+: read-through notes on threats, defences, incident response and forensics, seven revision games including Cyber Snap — a YES / NO cyber picture game — and exam practice with a 100-question auto-marked Score Check. Works on phone, tablet and computer.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="BTEC IT Unit 11 — Cyber Security & Incident Management">
-<meta property="og:description" content="Learn it, play it, pass it: Unit 11 notes, games, flashcards and exam practice — pick 10, 20, 30, 50 or 100 questions.">
+<meta property="og:description" content="Learn it, play it, pass it: Unit 11 notes, games, the Cyber Snap YES / NO picture game and exam practice — pick 10, 20, 30, 50 or 100 questions.">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#081a26">
 <!-- Fully self-contained: no external fonts, images, scripts or downloads of
@@ -209,15 +209,23 @@ section{padding:42px 0 8px}
 .pill{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.12);font-size:.82rem;font-weight:700}
 .game.light .pill{background:var(--surface2)}
 
-/* FLASHCARD */
-.flash{perspective:1000px}
-.flash-inner{position:relative;min-height:252px;transition:transform .3s;transform-style:preserve-3d;cursor:pointer}
-.flash.flipped .flash-inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;overflow-y:auto;backface-visibility:hidden;border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-.face.front{background:#0f2d42;border:1px solid #2a526b;color:#fff}
-.face.back{background:var(--teal);color:#03211d;transform:rotateY(180deg)}
-.face b{font-size:1.3rem;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
-.face p{max-width:46ch}
+/* CYBER SNAP — YES / NO PICTURE GAME */
+.snap-scene{border-radius:16px;overflow:hidden;border:2px solid var(--line);background:#0d2a3d;line-height:0}
+.snap-scene svg{width:100%;height:auto;display:block}
+.snap-q{font-size:1.22rem;font-weight:800;line-height:1.35;margin:14px 0 4px;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+.snap-yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.snap-btn{border-radius:16px;padding:16px 10px;font-weight:900;font-size:1.35rem;letter-spacing:.04em;border:3px solid transparent;min-height:72px;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+.snap-yes{background:#0f5132;color:#fff;border-color:#2ecc71}
+.snap-no{background:#6b1a12;color:#fff;border-color:#e94f37}
+.snap-btn:hover{filter:brightness(1.15)}
+.snap-btn:disabled{cursor:default}
+.snap-btn.picked-correct{outline:4px solid var(--ink);outline-offset:2px;filter:brightness(1.2)}
+.snap-btn.picked-wrong{outline:4px solid var(--ink);outline-offset:2px;animation:snapShake .3s ease}
+.snap-btn.dim{opacity:.45}
+.snap-btn.reveal-correct{outline:4px dashed #2ecc71;outline-offset:2px}
+@keyframes snapShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(prefers-reduced-motion:reduce){.snap-btn.picked-wrong{animation:none}}
+.snap-verdict{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:1.1rem;font-weight:800;display:block;margin-bottom:4px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .row .btn{flex:1;justify-content:center}
 
@@ -330,6 +338,47 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .rush-given{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .rush-given span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 11px;font-weight:700;font-size:.9rem}
 .fun-badge{display:inline-block;background:var(--amber);color:#2b1a00;border-radius:999px;padding:6px 10px;font-weight:800;font-size:.82rem}
+
+/* INTERACTIVE RISK MATRIX (Learn page) */
+.matrix td{padding:0}
+.mx-cell{width:100%;height:100%;display:block;background:transparent;border:0;color:inherit;font:inherit;font-weight:700;padding:12px 8px;border-radius:10px;min-height:52px;cursor:pointer}
+.mx-cell:hover{outline:3px solid rgba(8,26,38,.45);outline-offset:-3px}
+.mx-cell.sel{outline:4px solid var(--navy);outline-offset:-4px}
+@media(prefers-color-scheme:dark){.mx-cell.sel{outline-color:var(--teal)}.mx-cell:hover{outline-color:rgba(255,255,255,.6)}}
+.mx-detail{margin-top:12px;border-radius:14px;padding:18px;background:var(--surface2);border:2px solid var(--teal)}
+.mx-detail .mx-big{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-size:1.3rem;font-weight:800;display:block;margin-bottom:4px}
+.mx-detail .mx-meaning{font-weight:700;margin:0 0 10px}
+.mx-detail ul{margin:0;padding-left:18px}
+.mx-detail li{margin:5px 0}
+.mx-hint{font-weight:700;color:var(--accent);margin:14px 0 0}
+
+/* CYBER OPS — FIRST SHIFT SIMULATOR (Games page starter) */
+.ops{background:var(--navy);color:#eaf6f8;border-radius:20px;padding:22px;overflow:hidden;border:2px solid var(--teal);box-shadow:var(--card-shadow);margin-bottom:16px}
+.ops h3{font-size:1.4rem;margin:10px 0 6px;color:#fff}
+.ops p.sub{color:#a9c6d1;margin:0 0 14px;font-size:.95rem}
+.ops-meters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+@media(max-width:640px){.ops-meters{grid-template-columns:1fr}}
+.ops-meter{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:12px}
+.ops-meter-top{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.9rem;margin-bottom:8px}
+.ops-meter-top b{color:#ffd166;font-family:ui-monospace,Consolas,monospace}
+.ops-bar{height:12px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden}
+.ops-bar i{display:block;height:100%;width:0;transition:width .5s ease;border-radius:999px}
+.ops-log{background:#04121b;border:1px solid #1d4359;border-radius:14px;padding:12px 14px;font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:.85rem;line-height:1.7;max-height:168px;overflow-y:auto;margin-bottom:14px}
+.ops-log-line{color:#7ef0dd;word-break:break-word}
+.ops-log-line.warn{color:#ffb4a8}
+.ops-log-line.good{color:#7ef0b2}
+.ops-log-line.dim{color:#6f96a8}
+.ops-progress{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#7ef0dd;font-weight:700;margin-bottom:6px}
+.ops-actions{display:grid;gap:10px;margin-top:10px}
+.ops-action{width:100%;text-align:left;padding:16px;border-radius:14px;border:2px solid #2a526b;background:#0f2d42;color:#fff;font-weight:700;font-size:1rem;line-height:1.45;min-height:56px;display:flex;gap:10px;align-items:flex-start}
+.ops-action:hover{border-color:var(--teal)}
+.ops-action .ops-key{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:.85rem;font-weight:800}
+.ops-action.correct{background:#0f5132!important;border-color:#2ecc71!important;color:#fff!important}
+.ops-action.wrong{background:#6b1a12!important;border-color:#e94f37!important;color:#fff!important}
+.ops-action.okay{background:#5c4300!important;border-color:var(--amber)!important;color:#fff!important}
+.ops-action.dim{opacity:.6}
+.ops-jump{display:inline-flex;align-items:center;gap:8px;background:transparent;border:0;color:#7ef0dd;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:10px 4px;min-height:44px}
+.ops-end-rank{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-size:1.5rem;font-weight:800;color:#ffd166;display:block;margin-bottom:6px}
 
 /* EXAM PRACTICE */
 .practice-hero{background:var(--navy);color:#fff;border-radius:20px;padding:22px;display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center;margin-bottom:16px}
@@ -631,7 +680,7 @@ body.is-hidden .ticker-track,body.is-hidden .pulse,body.is-hidden .cursor{animat
     <div class="journey-top">
       <div>
         <h2 id="welcomeHeading">Welcome — let’s save your progress</h2>
-        <p id="welcomeText">Add your first name below and this device will remember you. When you come back, you’ll pick up at the same Level and XP — no starting again from Level 1. There are now <strong>12 levels to climb</strong>, and after that the levels <strong>never run out</strong> — Legend ranks keep going for as long as you keep earning XP, so there is always a next level in sight. Each level unlocks a bigger test, a longer quiz, more flashcards, harder challenges and a longer revision mission.</p>
+        <p id="welcomeText">Add your first name below and this device will remember you. When you come back, you’ll pick up at the same Level and XP — no starting again from Level 1. There are now <strong>12 levels to climb</strong>, and after that the levels <strong>never run out</strong> — Legend ranks keep going for as long as you keep earning XP, so there is always a next level in sight. Each level unlocks a bigger test, a longer quiz, more Cyber Snap rounds, harder challenges and a longer revision mission.</p>
         <div id="nameSetup">
           <div class="name-row">
             <label for="learnerNameInput" class="hidden">Your first name</label>
@@ -672,7 +721,7 @@ body.is-hidden .ticker-track,body.is-hidden .pulse,body.is-hidden .cursor{animat
     </div>
 
     <h3 style="margin-top:20px;font-size:1.1rem">How levelling up works — 12 levels, then endless Legend ranks</h3>
-    <p style="font-size:.94rem">You earn XP in every game, flashcard, written answer and Score Check. As your XP grows, your level grows with it — and so does your workload, just like a real exam build-up. Work through <strong>Levels 1–12</strong> from Cyber Recruit to Cyber Master, then keep going: every <strong>850 XP</strong> after Level 12 earns a new <strong>Cyber Legend rank (Level 13, 14, 15…)</strong>. The ladder never ends, so you can always see your progress and always have a next level to chase:</p>
+    <p style="font-size:.94rem">You earn XP in every game — quiz, Cyber Snap, scenarios — every written answer and Score Check. As your XP grows, your level grows with it — and so does your workload, just like a real exam build-up. Work through <strong>Levels 1–12</strong> from Cyber Recruit to Cyber Master, then keep going: every <strong>850 XP</strong> after Level 12 earns a new <strong>Cyber Legend rank (Level 13, 14, 15…)</strong>. The ladder never ends, so you can always see your progress and always have a next level to chase:</p>
     <div class="roadmap" id="roadmap"></div>
     <div class="always-next" role="status"><span aria-hidden="true" style="font-size:1.4rem">🏆</span><div><strong id="alwaysNextTitle">Your next level is always in sight</strong><br><span id="alwaysNextText">Earn 100 XP to reach Level 2 — Threat Spotter.</span></div></div>
 
@@ -734,7 +783,7 @@ body.is-hidden .ticker-track,body.is-hidden .pulse,body.is-hidden .cursor{animat
   <div class="paths">
     <button class="path" onclick="goPage('learn')"><span class="ico">📚</span><h3>I need to learn it</h3><p>Readable notes on threats, malware, defences, law and forensics.</p><span class="go">Go to Learn →</span></button>
     <button class="path" onclick="goPage('response')"><span class="ico">🚨</span><h3>I need the response model</h3><p>The 6 stages, in order, explained — the heart of Unit 11.</p><span class="go">Go to Response →</span></button>
-    <button class="path" onclick="goPage('play')"><span class="ico">🎮</span><h3>I learn by playing</h3><p>Quiz, flashcards, ordering challenge and real scenarios. Earn XP.</p><span class="go">Go to Games →</span></button>
+    <button class="path" onclick="goPage('play')"><span class="ico">🎮</span><h3>I learn by playing</h3><p>Quiz, Cyber Snap picture game, ordering challenge and real scenarios. Earn XP.</p><span class="go">Go to Games →</span></button>
     <button class="path" onclick="goPage('tips')"><span class="ico">🏆</span><h3>My exam is coming</h3><p>Command words, timing, common traps and a 7-day sprint plan.</p><span class="go">Go to Exam Tips →</span></button>
   </div>
   <div style="height:18px"></div>
@@ -769,6 +818,7 @@ body.is-hidden .ticker-track,body.is-hidden .pulse,body.is-hidden .cursor{animat
     <button class="tab" role="tab" data-tab="defences" aria-selected="false" onclick="openTab('defences')">🔒 Defences</button>
     <button class="tab" role="tab" data-tab="response" aria-selected="false" onclick="openTab('response')">🚨 Incident Response</button>
     <button class="tab" role="tab" data-tab="forensics" aria-selected="false" onclick="openTab('forensics')">🔍 Law, Impact &amp; Forensics</button>
+    <button class="tab" role="tab" data-tab="risk" aria-selected="false" onclick="openTab('risk')">⚖️ Risk Assessment</button>
   </div>
 
   <div class="panel" id="panel-threats">
@@ -857,6 +907,84 @@ body.is-hidden .ticker-track,body.is-hidden .pulse,body.is-hidden .cursor{animat
       <div class="mini"><h4>📈 After the incident</h4><ul><li>Post-incident review: what happened, what worked, what failed?</li><li>Update the IRP, patch the vulnerability, retrain staff.</li><li>Share lessons — an incident you don't learn from will repeat.</li></ul></div>
     </div>
   </div>
+  <div class="panel hidden" id="panel-risk">
+    <h3>Risk assessment — what could go wrong, how likely, how bad, what to do first</h3>
+    <p>A <strong>risk assessment</strong> is how an organisation decides, <em>before</em> anything happens, what could go wrong, how likely it is, how much damage it would do, and what to fix first. No organisation can fix everything at once — money and time are limited — so a risk assessment <strong>prioritises</strong>: the highest risks get dealt with first, and low risks are monitored instead of wasting money on them. In the exam, risk assessment questions are worth a lot of marks, and they follow a pattern you can learn.</p>
+    <div class="panel-grid">
+      <div class="mini"><h4>🧩 The three words every answer needs</h4><ul>
+        <li><strong>Asset</strong> — what you are protecting: student records, exam data, finance systems, staff logins, the network, reputation.</li>
+        <li><strong>Threat</strong> — what could attack it: phishing, ransomware, an insider, a DDoS flood.</li>
+        <li><strong>Vulnerability</strong> — the weakness that lets the threat in: weak passwords, no MFA, no training, unpatched software, a leaver's account left active.</li>
+        <li>No vulnerability, no easy attack: a threat only becomes a serious <strong>risk</strong> when a vulnerability lets it reach a valuable asset.</li></ul></div>
+      <div class="mini"><h4>🔢 Likelihood — “Will it probably happen here?”</h4><ul>
+        <li><strong>High (3)</strong> — it has happened before, it is common, the weakness is easy to exploit, or attackers are actively targeting organisations like this one.</li>
+        <li><strong>Medium (2)</strong> — it is plausible: some clues point to it, but it is not certain.</li>
+        <li><strong>Low (1)</strong> — it would be hard to pull off, or strong defences are already in place.</li>
+        <li>Never guess: use <em>evidence</em> from the scenario — “no training + attacks rising” is evidence for High.</li></ul></div>
+      <div class="mini"><h4>💥 Impact — “How bad if it DOES happen?”</h4><ul>
+        <li>Think <strong>CIA</strong>: <strong>Confidentiality</strong> (data leaked), <strong>Integrity</strong> (data changed), <strong>Availability</strong> (systems down).</li>
+        <li><strong>Personal or sensitive data</strong> involved? That means ICO reporting within 72 hours, possible fines, and compensation.</li>
+        <li>Add <strong>downtime, cost and reputation damage</strong>: the whole network down for days is High; one isolated laptop with no personal data on it is Low.</li>
+        <li><strong>High (3)</strong> = many people + sensitive data + long downtime. <strong>Medium (2)</strong> = limited damage. <strong>Low (1)</strong> = isolated and low-value.</li></ul></div>
+      <div class="mini"><h4>✅ Worked example — say it like this</h4><ul>
+        <li><strong>Asset:</strong> exam results and student data. <strong>Threat:</strong> phishing stealing staff logins. <strong>Vulnerability:</strong> no phishing training and no MFA.</li>
+        <li><strong>Likelihood: High (3)</strong> — no training, no MFA, and phishing attacks on colleges have risen.</li>
+        <li><strong>Impact: High (3)</strong> — personal data leaked breaks confidentiality, triggers ICO reporting, fines and loss of trust.</li>
+        <li><strong>Overall risk: 3 × 3 = 9 — CRITICAL.</strong> Control: training + email filtering + MFA. That five-part chain is a full-marks answer.</li></ul></div>
+    </div>
+    <div class="risk-steps">
+      <div class="risk-step"><span class="n">STEP 1</span><b>Identify the assets</b><span>List what matters and what it is worth: data, systems, logins, reputation.</span></div>
+      <div class="risk-step"><span class="n">STEP 2</span><b>Identify threats &amp; vulnerabilities</b><span>For each asset, what could attack it — and what weakness would let it in?</span></div>
+      <div class="risk-step"><span class="n">STEP 3</span><b>Judge likelihood (1–3)</b><span>Use evidence: past incidents, how common the attack is, how easy the weakness is to exploit.</span></div>
+      <div class="risk-step"><span class="n">STEP 4</span><b>Judge impact (1–3)</b><span>CIA damage plus cost, downtime, fines and reputation if it happened.</span></div>
+      <div class="risk-step"><span class="n">STEP 5</span><b>Work out the overall risk</b><span>Multiply likelihood × impact and read the rating off the matrix below.</span></div>
+      <div class="risk-step"><span class="n">STEP 6</span><b>Choose controls, then review</b><span>Pick a control that stops <em>that</em> threat, note the risk left over (residual risk), and review after changes or incidents.</span></div>
+    </div>
+    <div class="formula">RISK &nbsp;=&nbsp; <strong>LIKELIHOOD × IMPACT</strong> &nbsp;•&nbsp; the only scores you can get are 1, 2, 3, 4, 6 and 9</div>
+    <p class="mx-hint">👆 Tap any square on the matrix — each one shows you what that rating means and a real example worked out in full.</p>
+    <p style="color:var(--muted);margin:6px 0 0">How to read it in three moves: <strong style="color:var(--ink)">1)</strong> pick the <strong style="color:var(--ink)">Likelihood row</strong> down the side, <strong style="color:var(--ink)">2)</strong> pick the <strong style="color:var(--ink)">Impact column</strong> across the top, <strong style="color:var(--ink)">3)</strong> where they meet is your score — the same as multiplying the two numbers. Top-right is the danger corner; bottom-left is the calm corner.</p>
+    <table class="matrix" aria-label="Interactive risk matrix: tap a square to see what the rating means">
+      <tr><th></th><th>Impact: Low (1)</th><th>Impact: Medium (2)</th><th>Impact: High (3)</th></tr>
+      <tr><th>Likelihood: High (3)</th><td class="med"><button class="mx-cell" onclick="showMatrixCell(3,1,this)">MEDIUM (3)</button></td><td class="high"><button class="mx-cell" onclick="showMatrixCell(3,2,this)">HIGH (6)</button></td><td class="crit"><button class="mx-cell sel" onclick="showMatrixCell(3,3,this)">CRITICAL (9)</button></td></tr>
+      <tr><th>Likelihood: Medium (2)</th><td class="low"><button class="mx-cell" onclick="showMatrixCell(2,1,this)">LOW (2)</button></td><td class="med"><button class="mx-cell" onclick="showMatrixCell(2,2,this)">MEDIUM (4)</button></td><td class="high"><button class="mx-cell" onclick="showMatrixCell(2,3,this)">HIGH (6)</button></td></tr>
+      <tr><th>Likelihood: Low (1)</th><td class="low"><button class="mx-cell" onclick="showMatrixCell(1,1,this)">LOW (1)</button></td><td class="low"><button class="mx-cell" onclick="showMatrixCell(1,2,this)">LOW (2)</button></td><td class="med"><button class="mx-cell" onclick="showMatrixCell(1,3,this)">MEDIUM (3)</button></td></tr>
+    </table>
+    <div class="mx-detail" id="mxDetail" aria-live="polite">
+      <span class="mx-big">Likelihood 3 × Impact 3 = 9 — CRITICAL 🔴</span>
+      <p class="mx-meaning">In plain words: this is very likely to happen AND it would be devastating. Act now — this jumps the queue ahead of everything else.</p>
+      <ul>
+        <li><strong>Example:</strong> a college where staff have had no phishing training, there is no email filtering and no MFA, and phishing attacks on colleges are rising.</li>
+        <li><strong>Threat:</strong> phishing stealing staff logins to reach student personal data and exam entries.</li>
+        <li><strong>What could happen:</strong> a personal data breach — confidentiality destroyed, ICO reporting within 72 hours, fines, compensation and loss of trust.</li>
+        <li><strong>Control that reduces it:</strong> staff training + email filtering cut the likelihood; MFA makes a stolen password useless, cutting likelihood and impact.</li>
+      </ul>
+    </div>
+    <div class="panel-grid">
+      <div class="mini"><h4>🚦 What the ratings mean</h4><ul>
+        <li><strong>LOW (1–2)</strong> — monitor it. Plan a fix, but do not spend critical-level money or time on it.</li>
+        <li><strong>MEDIUM (3–4)</strong> — plan a control and deal with it soon.</li>
+        <li><strong>HIGH (6)</strong> — act urgently: a likely attack, serious damage, or both.</li>
+        <li><strong>CRITICAL (9)</strong> — act now. High likelihood × high impact cannot wait.</li></ul></div>
+      <div class="mini"><h4>🛡️ Controls — reduce likelihood OR impact</h4><ul>
+        <li><strong>Reduce likelihood</strong> (make it less likely to happen): staff training, email filtering, patching, MFA, disabling leavers' accounts.</li>
+        <li><strong>Reduce impact</strong> (make it hurt less if it happens): separate, tested backups, network segmentation, least privilege.</li>
+        <li>Some controls do both — MFA makes a stolen password useless, so it cuts likelihood <em>and</em> impact.</li>
+        <li><strong>Residual risk</strong> = the risk left <em>after</em> controls. It is rarely zero — say what is left and that it will be reviewed.</li></ul></div>
+    </div>
+    <h4 style="margin:20px 0 4px;font-family:'Avenir Next','Segoe UI',system-ui,sans-serif">Risks that can happen — six exam-ready examples</h4>
+    <p style="color:var(--muted);margin:0 0 6px">Same pattern every time: asset → threat → vulnerability → likelihood × impact = rating → control. Learn the pattern, not just the examples.</p>
+    <div class="panel-grid">
+      <div class="mini"><h4>🎣 Phishing steals staff logins</h4><ul><li><strong>Asset:</strong> student personal data and staff accounts.</li><li><strong>Vulnerability:</strong> no training, no email filtering, password-only logins.</li><li><strong>Rating:</strong> Likelihood 3 × Impact 3 = <strong>9 CRITICAL</strong>.</li><li><strong>Control:</strong> training + email filtering + MFA.</li></ul></div>
+      <div class="mini"><h4>🔐 Ransomware locks the file server</h4><ul><li><strong>Asset:</strong> learner work and course files.</li><li><strong>Vulnerability:</strong> missing patches, one flat network, backups stored on the same server.</li><li><strong>Rating:</strong> Likelihood 2 × Impact 3 = <strong>6 HIGH</strong> — if the backups encrypt too, availability is gone completely.</li><li><strong>Control:</strong> 3-2-1 backups with a separate/offline copy + patching + segmentation.</li></ul></div>
+      <div class="mini"><h4>🔑 Weak and reused passwords</h4><ul><li><strong>Asset:</strong> customer and staff accounts.</li><li><strong>Vulnerability:</strong> short, reused passwords, no MFA, no lockout after failed attempts — brute force and credential stuffing walk in.</li><li><strong>Rating:</strong> Likelihood 3 × Impact 2 = <strong>6 HIGH</strong>.</li><li><strong>Control:</strong> strong password policy + MFA + account lockout.</li></ul></div>
+      <div class="mini"><h4>👤 Insider threat — the leaver who never left</h4><ul><li><strong>Asset:</strong> the customer database.</li><li><strong>Vulnerability:</strong> an ex-employee's admin account is still active, with full access and no log review.</li><li><strong>Rating:</strong> Likelihood 2 × Impact 3 = <strong>6 HIGH</strong>.</li><li><strong>Control:</strong> disable leavers' accounts immediately + least privilege + review access logs.</li></ul></div>
+      <div class="mini"><h4>🩹 Unpatched systems</h4><ul><li><strong>Asset:</strong> servers and the network they run on.</li><li><strong>Vulnerability:</strong> known flaws left unpatched — worms and attackers scan for exactly these.</li><li><strong>Rating:</strong> Likelihood 2 × Impact 3 = <strong>6 HIGH</strong> — one unpatched server can let ransomware reach everything.</li><li><strong>Control:</strong> patch management — apply security updates quickly, and replace out-of-support systems.</li></ul></div>
+      <div class="mini"><h4>🌊 DDoS floods the website</h4><ul><li><strong>Asset:</strong> the organisation's website and online services.</li><li><strong>Vulnerability:</strong> limited bandwidth and no traffic filtering — a botnet can overwhelm the service.</li><li><strong>Rating:</strong> Likelihood 2 × Impact 2 = <strong>4 MEDIUM</strong> — availability is damaged, but no data is stolen.</li><li><strong>Control:</strong> DDoS mitigation, rate limiting, firewalls and extra bandwidth.</li></ul></div>
+    </div>
+    <div class="sentence-box"><strong>✍️ The exam sentence — use this frame for any risk:</strong><br>“The asset is <em>[data/system]</em>. The threat is <em>[name it]</em>, exploiting <em>[vulnerability]</em>. Likelihood is <em>[low/medium/high]</em> because <em>[evidence]</em>. Impact is <em>[low/medium/high]</em> because it would damage <em>[confidentiality / integrity / availability, plus cost or reputation]</em>. So <em>[L] × [I] = [score]</em> and the overall risk is <em>[rating]</em>. To reduce it, the organisation should <em>[specific control]</em>, which reduces <em>[likelihood / impact]</em> because <em>[how it works]</em>, leaving a lower residual risk that should be reviewed.”</div>
+    <div class="callout"><strong>⚡ Common trap:</strong> Writing “the risk is high” with no working-out scores almost nothing. Examiners want <em>reasons for likelihood</em> and <em>separate reasons for impact</em>, the multiplication, and a control matched to that specific threat — not a generic “install antivirus”.</div>
+    <div class="exam-link"><strong>Now practise it:</strong> On the Games page, <strong>Game 5: Risk Detective</strong> gives you real cases with clues to hunt, <strong>Game 6: Explain the Threat</strong> builds the explanation chain, and <strong>Game 7: Risk Rush</strong> makes the matrix automatic against the clock.<div class="row" style="margin-top:10px"><button class="btn btn-teal" onclick="goPage('play')">Practise in Games 5, 6 &amp; 7 →</button></div></div>
+  </div>
 </section>
 
 <!-- RESPONSE TIMELINE -->
@@ -870,44 +998,42 @@ body.is-hidden .ticker-track,body.is-hidden .pulse,body.is-hidden .cursor{animat
 <section id="play" data-page="play">
   <div class="section-head"><div class="label">// Games — Active Revision</div><h2>Play to revise 🎮</h2><p>Earn XP across all seven games. <strong>Risk assessment is a big part of the exam — and the bit learners say they “just can’t work out”.</strong> So Games 5, 6 and the new Game 7 turn it into a detective game: hunt for clues, work out Likelihood × Impact on the matrix, then pick the control that stops it. No guessing — every case shows you <em>how</em> the answer is worked out. Getting one wrong and reading why teaches you more than getting it right by luck.</p></div>
 
-  <!-- LEARN: RISK ASSESSMENT -->
-  <div class="risk-learn" aria-label="Learn what a risk assessment is">
-    <div class="label">// Learn First — Risk Assessment • Big Exam Topic</div>
-    <h3 style="font-size:1.35rem;margin-bottom:8px">Become a Risk Detective — learn to work it out, step by step</h3>
-    <p style="color:var(--muted);margin:0">Stuck on risk assessment? You are not alone — it is one of the biggest, most-marked parts of the exam, and it feels hard because it looks like maths. It isn’t. It is <strong style="color:var(--ink)">detective work</strong>: find the clues in the scenario, turn them into two numbers, multiply them, and you have the answer. A <strong style="color:var(--ink)">risk assessment</strong> decides <em>what could go wrong, how likely it is, how bad it would be, and what to do about it — before it happens</em>. A good exam answer always names the asset, the threat, the vulnerability, likelihood, impact, the overall risk, and a control that actually stops that specific threat.</p>
-    <div class="clue-cols" aria-label="How to decide likelihood and impact">
-      <div class="clue-col like"><h4>🔵 Likelihood clues — “Will it probably happen here?”</h4><ul><li>Has it <strong>happened before</strong> here, or is it happening a lot elsewhere?</li><li>Is the weakness <strong>easy to exploit</strong> — weak passwords, no training, no filtering, missing patches?</li><li>Are attackers <strong>actively targeting</strong> schools, colleges or this type of organisation?</li><li>If YES to most of these → <strong>High (3)</strong>. Some clues → <strong>Medium (2)</strong>. Hard to exploit + strong defences already → <strong>Low (1)</strong>.</li></ul></div>
-      <div class="clue-col impact"><h4>🔴 Impact clues — “How bad if it DOES happen?”</h4><ul><li>What CIA damage? <strong>Confidentiality</strong> (data leaked), <strong>Integrity</strong> (data changed), <strong>Availability</strong> (systems down).</li><li>Is it <strong>personal / sensitive data</strong>? That brings ICO reporting in 72 hours, fines and compensation.</li><li>How much <strong>downtime, cost and reputation damage</strong>? Whole network down = High. One isolated, low-value device = Low.</li><li>Many people + sensitive data + long downtime → <strong>High (3)</strong>. Limited damage → <strong>Medium (2)</strong>. Isolated + no personal data → <strong>Low (1)</strong>.</li></ul></div>
+  <!-- CYBER OPS: YOUR FIRST SHIFT — interactive starter. Replaces the old
+       read-only risk assessment lesson: this is hands-on from the first tap. -->
+  <div class="ops" aria-label="Cyber Ops first shift simulator">
+    <div class="score-row"><span class="pill">⭐ START HERE &bull; CYBER OPS SIMULATOR</span><span class="pill" id="opsClock">Shift: not started</span></div>
+    <h3>Cyber Ops: Your First Shift — you run the incident</h3>
+    <p class="sub">No reading, nothing to memorise first. <strong style="color:#fff">You are the cyber responder on duty.</strong> Alerts will land on your console one at a time — tap what you would actually <em>do</em>, and watch containment, network health and evidence move live because of your choices. Five decisions. One shift. This is the job — and it is exactly the thinking the exam scenarios test.</p>
+    <div class="ops-meters" aria-label="Live shift meters">
+      <div class="ops-meter"><div class="ops-meter-top"><span>🛡️ Containment</span><b id="opsContainVal">20%</b></div><div class="ops-bar"><i id="opsContainBar" style="width:20%;background:#00d9c0"></i></div></div>
+      <div class="ops-meter"><div class="ops-meter-top"><span>💚 Network health</span><b id="opsHealthVal">75%</b></div><div class="ops-bar"><i id="opsHealthBar" style="width:75%;background:#1a9e6b"></i></div></div>
+      <div class="ops-meter"><div class="ops-meter-top"><span>🔍 Evidence saved</span><b id="opsEvidenceVal">30%</b></div><div class="ops-bar"><i id="opsEvidenceBar" style="width:30%;background:#f5a623"></i></div></div>
     </div>
-    <div class="workit" aria-label="Worked example — work one out together">
-      <h4>▶ Work one out with me — tap “Next step” and say each answer out loud first</h4>
-      <p><strong style="color:#fff">Case:</strong> A college stores exam results. Staff have had no phishing training, there is no MFA, and phishing attacks on colleges have risen this year.</p>
-      <div class="workit-step" data-workit="0"><b>Step 1 — Asset, threat, vulnerability:</b> Asset = exam results &amp; student data. Threat = phishing stealing logins. Vulnerability = no training + no MFA.</div>
-      <div class="workit-step" data-workit="1"><b>Step 2 — Likelihood:</b> No training, no MFA, and attacks are rising — an attacker would find this easy. That is <b>High = 3</b>.</div>
-      <div class="workit-step" data-workit="2"><b>Step 3 — Impact:</b> Exam &amp; personal data leaked = confidentiality broken, ICO 72-hour reporting, fines and loss of trust. That is <b>High = 3</b>.</div>
-      <div class="workit-step" data-workit="3"><b>Step 4 — Work it out:</b> 3 × 3 = <b>9 = CRITICAL</b>. On the matrix, top-right corner. This cannot wait — act now.</div>
-      <div class="workit-step" data-workit="4"><b>Step 5 — Stop it + residual risk:</b> Training + email filtering + MFA. Training and filtering cut likelihood, MFA makes a stolen password useless. Risk drops — but it is not zero, so review it. <strong style="color:#fff">That 5-step chain is a full-marks exam answer.</strong> Now try it yourself in Games 5 and 7 below.</div>
-      <div class="row" style="margin-top:12px"><button class="btn btn-teal" id="workitBtn" onclick="nextWorked()">Next step →</button><button class="btn btn-outline" onclick="resetWorked()">↺ Start again</button><span style="align-self:center;color:#a9c6d1;font-size:.9rem" id="workitCount">Step 0 / 5 revealed</span></div>
+    <div class="ops-log" id="opsLog" aria-live="polite"><div class="ops-log-line dim">&gt; SOC console ready. The network is quiet… for now.</div><div class="ops-log-line dim">&gt; Press “Start your shift” and handle whatever lands.</div></div>
+
+    <div id="opsStartBox">
+      <p class="qtext">Ready? Every tap changes the meters. Good responders isolate first, save evidence, and never guess in public — see if you do.</p>
+      <div class="row"><button class="btn btn-teal" style="font-size:1.05rem" onclick="startOps()">▶ Start your shift</button><button class="btn btn-outline" onclick="jumpToGames()">↓ Skip to the games below</button></div>
     </div>
-    <div class="risk-steps">
-      <div class="risk-step"><span class="n">STEP 1</span><b>Identify the assets</b><span>What are we protecting? Student records, exam data, finance systems, the network, staff logins.</span></div>
-      <div class="risk-step"><span class="n">STEP 2</span><b>Identify threats &amp; vulnerabilities</b><span>What could attack it (phishing, ransomware, insider) and what weakness lets it in (weak passwords, no training, unpatched software)?</span></div>
-      <div class="risk-step"><span class="n">STEP 3</span><b>Judge likelihood</b><span>How likely is it to happen here, now? Use evidence — has it happened before? Are attacks common? Is the weakness easy to exploit?</span></div>
-      <div class="risk-step"><span class="n">STEP 4</span><b>Judge impact</b><span>If it happened, how bad? Loss of confidentiality, integrity or availability, plus cost, downtime, fines and reputation.</span></div>
-      <div class="risk-step"><span class="n">STEP 5</span><b>Work out the overall risk</b><span>Combine likelihood × impact using the matrix below. High likelihood + high impact = act now. Low + low = monitor.</span></div>
-      <div class="risk-step"><span class="n">STEP 6</span><b>Choose controls, then review</b><span>Pick a control that stops or reduces <em>that</em> threat, check what risk is left (residual risk), and review after changes or incidents.</span></div>
+
+    <div id="opsPlayBox" class="hidden">
+      <div class="ops-progress" id="opsProgress">Decision 1 of 5</div>
+      <p class="qtext" id="opsEvent" style="margin-top:4px"></p>
+      <div class="ops-actions" id="opsActions"></div>
+      <div class="feedback" id="opsFeed"></div>
+      <div class="row"><button class="btn btn-amber" id="opsNextBtn" onclick="nextOps()" disabled style="opacity:.5">Choose an action first…</button></div>
     </div>
-    <div class="formula">RISK &nbsp;=&nbsp; <strong>LIKELIHOOD × IMPACT</strong> &nbsp;•&nbsp; a threat only becomes a serious risk when a vulnerability lets it reach a valuable asset</div>
-    <table class="matrix" aria-label="Risk matrix: likelihood by impact">
-      <tr><th></th><th>Impact: Low</th><th>Impact: Medium</th><th>Impact: High</th></tr>
-      <tr><th>Likelihood: High</th><td class="med">MEDIUM (3)</td><td class="high">HIGH (6)</td><td class="crit">CRITICAL (9)</td></tr>
-      <tr><th>Likelihood: Medium</th><td class="low">LOW (2)</td><td class="med">MEDIUM (4)</td><td class="high">HIGH (6)</td></tr>
-      <tr><th>Likelihood: Low</th><td class="low">LOW (1)</td><td class="low">LOW (2)</td><td class="med">MEDIUM (3)</td></tr>
-    </table>
-    <div class="sentence-box"><strong>✍️ Explain any threat like this in the exam:</strong><br>“The asset is <em>[data/system]</em>. The threat is <em>[name it]</em> — it works by <em>[how it works]</em>, exploiting <em>[vulnerability]</em>. Likelihood is <em>[low/medium/high]</em> because <em>[evidence]</em>. Impact is <em>[low/medium/high]</em> because it would damage <em>[confidentiality / integrity / availability + cost or reputation]</em>. So the overall risk is <em>[level]</em>. To stop or reduce it, the organisation should <em>[specific control]</em>, because this <em>[blocks / prevents / detects it in this specific way]</em>, leaving a lower residual risk.”</div>
+
+    <div id="opsEndBox" class="hidden">
+      <p class="qtext" id="opsEndTitle" style="margin-bottom:4px"></p>
+      <div class="feedback show" id="opsEndDetail"></div>
+      <div class="row"><button class="btn btn-teal" onclick="startOps()">↺ Run another shift</button><button class="btn btn-amber" onclick="jumpToGames()">↓ Now play the games — Game 1 below</button></div>
+    </div>
+
+    <button class="ops-jump" onclick="jumpToGames()">Prefer to start with the games? Jump straight to Game 1 ↓</button>
   </div>
 
-  <div class="games-grid">
+  <div class="games-grid" id="gamesStart">
     <!-- QUIZ -->
     <article class="game" aria-label="Quiz game">
       <div class="score-row"><span class="pill">GAME 1 • QUICK-FIRE QUIZ</span><span class="pill">Score <b id="qScore">0</b> / <span id="qTotal">6</span></span></div>
@@ -921,21 +1047,36 @@ body.is-hidden .ticker-track,body.is-hidden .pulse,body.is-hidden .cursor{animat
       </div>
     </article>
 
-    <!-- FLASHCARDS -->
-    <article class="game light" aria-label="Flashcards">
-      <div class="score-row"><span class="pill">GAME 2 • FLASHCARDS</span><span class="pill">Card <b id="fIdx">1</b> / <span id="fTotal"></span> • Known: <b id="fKnown">0</b></span></div>
-      <p class="sub">Tap the card to flip it. Say the definition out loud <em>before</em> you flip — that's the revision trick.</p>
-      <p class="sub" id="flashLevelNote">Level 1 deck: first 8 cards. Level up to unlock more cards.</p>
-      <div class="flash" id="flash" onclick="flipCard()"><div class="flash-inner">
-        <div class="face front"><span class="mono" style="color:#7ef0dd;font-size:.8rem">TERM — tap to reveal</span><b id="fFront"></b></div>
-        <div class="face back"><b style="font-size:1rem">Definition</b><p id="fBack"></p></div>
-      </div></div>
-      <div class="row">
-        <button class="btn btn-ghost" onclick="moveCard(-1)">← Prev</button>
-        <button class="btn" style="background:var(--green);color:#fff" onclick="markKnown()">✓ I knew it (+10 XP)</button>
-        <button class="btn btn-ghost" onclick="moveCard(1)">Next →</button>
+    <!-- CYBER SNAP — YES / NO PICTURE GAME -->
+    <article class="game light" aria-label="Cyber Snap yes or no picture game">
+      <div class="score-row"><span class="pill">GAME 2 • CYBER SNAP 📸 YES / NO</span><span class="pill">Round <b id="snapIdx">–</b> / <span id="snapTotal">10</span> • Score <b id="snapScore">0</b> • Streak <b id="snapStreak">0</b> 🔥</span></div>
+      <h3 style="margin-top:10px">Cyber Snap — look at the picture, call it: YES or NO</h3>
+      <p class="sub">Fifty cyber pictures and mini-scenarios: dodgy emails, fake login pages, found USB sticks, security dashboards, live incidents and risk assessments. Look at the picture, answer the question with one tap — <strong>YES</strong> or <strong>NO</strong> — and get told straight away why. Fast, brutal, and exactly the judgement the exam scenarios test.</p>
+      <p class="sub" id="snapLevelNote">Level 1: 10 rounds per game. Level up to unlock more of the 50 rounds.</p>
+      <div class="progress" style="background:var(--surface2)"><i id="snapProg"></i></div>
+
+      <div id="snapStartBox">
+        <p class="qtext" style="color:var(--ink)">Is this phishing? Is this page real? Is this risk CRITICAL? Should you report it? Fifty pictures, two buttons, no hiding. How many can you call correctly?</p>
+        <div class="row"><button class="btn btn-teal" style="font-size:1.05rem" onclick="startSnap()">▶ Start Cyber Snap</button></div>
       </div>
-      <div class="row"><button class="btn btn-outline" style="color:var(--ink);border-color:var(--line)" onclick="shuffleCards()">🔀 Shuffle deck</button></div>
+
+      <div id="snapPlayBox" class="hidden">
+        <span class="pill" id="snapTag" style="background:var(--navy);color:#fff">Aim A</span>
+        <div class="snap-scene" id="snapScene" style="margin-top:10px"></div>
+        <p class="snap-q" id="snapQ"></p>
+        <div class="snap-yn">
+          <button class="snap-btn snap-yes" id="snapYesBtn" onclick="answerSnap(true)">✓ YES</button>
+          <button class="snap-btn snap-no" id="snapNoBtn" onclick="answerSnap(false)">✗ NO</button>
+        </div>
+        <div class="feedback" id="snapFeed" style="background:var(--surface2);color:var(--ink)"></div>
+        <div class="row"><button class="btn btn-amber" id="snapNextBtn" onclick="nextSnap()" disabled style="opacity:.5">Answer YES or NO first…</button></div>
+      </div>
+
+      <div id="snapEndBox" class="hidden">
+        <p class="qtext" style="color:var(--ink)" id="snapEndTitle"></p>
+        <div class="feedback show" id="snapEndDetail" style="background:var(--surface2);color:var(--ink)"></div>
+        <div class="row"><button class="btn btn-teal" onclick="startSnap()">↺ Play again — new mix</button></div>
+      </div>
     </article>
 
     <!-- ORDER GAME -->
@@ -1192,14 +1333,14 @@ body.is-hidden .ticker-track,body.is-hidden .pulse,body.is-hidden .cursor{animat
     <div class="tip"><h3>✍️ Use the scenario — always</h3><p>Examiners award marks for applying knowledge to the case study in front of you. Name the organisation, its data, its users. Generic answers plateau at mid-band marks.</p></div>
     <div class="tip"><h3>🔗 Point → Explain → Link</h3><p>Make a point, explain how it works, link it to impact on the scenario. Three linked sentences beat a long list of one-word answers on longer questions.</p></div>
     <div class="tip"><h3>⏱️ Manage your time</h3><p>Roughly one minute per mark is a safe guide. Stuck? Move on and return — an unanswered 8-marker costs far more than a tricky 2-marker.</p></div>
-    <div class="tip"><h3>🔁 Revise actively</h3><p>20 minutes of quiz + flashcards beats 2 hours of highlighting. Space it out: today, tomorrow, in 3 days, in a week. Teach a term to someone else — if you can explain it, you know it.</p></div>
+    <div class="tip"><h3>🔁 Revise actively</h3><p>20 minutes of quiz + Cyber Snap beats 2 hours of highlighting. Space it out: today, tomorrow, in 3 days, in a week. Teach a term to someone else — if you can explain it, you know it.</p></div>
     <div class="tip"><h3>🚫 Mistakes that cost marks</h3><ul><li>Confusing virus / worm / trojan.</li><li>Saying “hackers” with no type or motive.</li><li>One defence with no layering.</li><li>Forgetting the law &amp; reporting (ICO 72 hrs).</li></ul></div>
   </div>
 
   <div style="height:16px"></div>
   <div class="plan">
     <div><h3 style="font-size:1.3rem;margin-bottom:10px">Your 7-day revision sprint</h3>
-      <ol><li><strong>Day 1–2:</strong> Read Threats &amp; Defences notes, do the flashcards.</li><li><strong>Day 3:</strong> Learn the 6 response stages until you can write them from memory.</li><li><strong>Day 4:</strong> Law &amp; forensics notes + quiz until you score 8/10+.</li><li><strong>Day 5:</strong> Scenario game + write two timed long answers.</li><li><strong>Day 6:</strong> Glossary sweep — look up every term you can't explain.</li><li><strong>Day 7:</strong> Light review only. Sleep well — memory consolidates overnight.</li></ol></div>
+      <ol><li><strong>Day 1–2:</strong> Read Threats &amp; Defences notes, play Cyber Snap on Games.</li><li><strong>Day 3:</strong> Learn the 6 response stages until you can write them from memory.</li><li><strong>Day 4:</strong> Law &amp; forensics notes + quiz until you score 8/10+.</li><li><strong>Day 5:</strong> Scenario game + write two timed long answers.</li><li><strong>Day 6:</strong> Glossary sweep — look up every term you can't explain.</li><li><strong>Day 7:</strong> Light review only. Sleep well — memory consolidates overnight.</li></ol></div>
     <div><h3 style="margin-bottom:10px">Night-before checklist</h3><ul class="checklist"><li>☐ I can list 6 malware types with differences</li><li>☐ I can order the 6 response stages</li><li>☐ I can explain CIA + give an example of each</li><li>☐ I know CMA 1990 &amp; the 72-hour ICO rule</li><li>☐ I can match 5 defences to the threats they stop</li></ul></div>
   </div>
 </section>
@@ -1221,31 +1362,31 @@ body.is-hidden .ticker-track,body.is-hidden .pulse,body.is-hidden .cursor{animat
 <script>
 /* ---------- LEVELS & REMEMBERED PROGRESS (saved on this device) ---------- */
 var LEVELS=[
- {level:1,title:"Cyber Recruit",need:0,scMax:10,quizQ:6,flash:8,missions:3,unlock:"6-question quiz • First 8 flashcards • Score Check — pick 10, 20, 30, 50 or 100 • 3-task mission"},
- {level:2,title:"Threat Spotter",need:100,scMax:20,quizQ:8,flash:12,missions:4,unlock:"8-question quiz • 12 flashcards • Score Check — pick 10, 20, 30, 50 or 100 • 4-task mission"},
- {level:3,title:"Defender",need:250,scMax:30,quizQ:10,flash:16,missions:5,unlock:"10-question quiz • Full 16-card deck • Score Check — pick 10, 20, 30, 50 or 100 • 5-task mission"},
- {level:4,title:"Responder",need:450,scMax:50,quizQ:12,flash:16,missions:6,unlock:"12-question quiz • Full deck • Score Check — pick 10, 20, 30, 50 or 100 • 6-task mission"},
- {level:5,title:"Investigator",need:700,scMax:100,quizQ:14,flash:16,missions:7,unlock:"Full 14-question quiz • Full deck • Score Check — pick 10, 20, 30, 50 or 100 • 7-task mission"},
- {level:6,title:"Incident Lead",need:1000,scMax:100,quizQ:14,flash:16,missions:8,unlock:"Everything unlocked • Full 100-question test • 8-task mission • Timed mock-paper challenge"},
- {level:7,title:"Cyber Analyst",need:1350,scMax:100,quizQ:14,flash:16,missions:9,unlock:"Expert mixed Aims A–D quiz rounds • 9-task mission • Beat-your-best Score Check challenge"},
- {level:8,title:"Security Specialist",need:1750,scMax:100,quizQ:14,flash:16,missions:10,unlock:"Distinction drills: 8-mark written answers • 10-task mission • Harder scenario mix in every game"},
- {level:9,title:"Incident Commander",need:2200,scMax:100,quizQ:14,flash:16,missions:10,unlock:"Lead a full response start to finish • Timed mock under exam conditions • 10-task mission"},
- {level:10,title:"Threat Hunter",need:2750,scMax:100,quizQ:14,flash:16,missions:11,unlock:"Weak-topic hunter: replay only the Aims you miss • 11-task mission • Timed Score Check sprints"},
- {level:11,title:"Cyber Guardian",need:3400,scMax:100,quizQ:14,flash:16,missions:12,unlock:"Full 12-task mission • Teach-it-back challenges • Distinction answer building"},
- {level:12,title:"Cyber Master — Distinction Ready",need:4150,scMax:100,quizQ:14,flash:16,missions:12,unlock:"Top named rank • Full 12-task mission • Distinction-ready across Aims A–D • Legend ranks unlock next"}
+ {level:1,title:"Cyber Recruit",need:0,scMax:10,quizQ:6,flash:10,missions:3,unlock:"6-question quiz • Cyber Snap — first 10 rounds • Score Check — pick 10, 20, 30, 50 or 100 • 3-task mission"},
+ {level:2,title:"Threat Spotter",need:100,scMax:20,quizQ:8,flash:20,missions:4,unlock:"8-question quiz • Cyber Snap — 20 rounds • Score Check — pick 10, 20, 30, 50 or 100 • 4-task mission"},
+ {level:3,title:"Defender",need:250,scMax:30,quizQ:10,flash:30,missions:5,unlock:"10-question quiz • Cyber Snap — 30 rounds • Score Check — pick 10, 20, 30, 50 or 100 • 5-task mission"},
+ {level:4,title:"Responder",need:450,scMax:50,quizQ:12,flash:40,missions:6,unlock:"12-question quiz • Cyber Snap — 40 rounds • Score Check — pick 10, 20, 30, 50 or 100 • 6-task mission"},
+ {level:5,title:"Investigator",need:700,scMax:100,quizQ:14,flash:50,missions:7,unlock:"Full 14-question quiz • Cyber Snap — full 50 rounds • Score Check — pick 10, 20, 30, 50 or 100 • 7-task mission"},
+ {level:6,title:"Incident Lead",need:1000,scMax:100,quizQ:14,flash:50,missions:8,unlock:"Everything unlocked • Full 100-question test • 8-task mission • Timed mock-paper challenge"},
+ {level:7,title:"Cyber Analyst",need:1350,scMax:100,quizQ:14,flash:50,missions:9,unlock:"Expert mixed Aims A–D quiz rounds • 9-task mission • Beat-your-best Score Check challenge"},
+ {level:8,title:"Security Specialist",need:1750,scMax:100,quizQ:14,flash:50,missions:10,unlock:"Distinction drills: 8-mark written answers • 10-task mission • Harder scenario mix in every game"},
+ {level:9,title:"Incident Commander",need:2200,scMax:100,quizQ:14,flash:50,missions:10,unlock:"Lead a full response start to finish • Timed mock under exam conditions • 10-task mission"},
+ {level:10,title:"Threat Hunter",need:2750,scMax:100,quizQ:14,flash:50,missions:11,unlock:"Weak-topic hunter: replay only the Aims you miss • 11-task mission • Timed Score Check sprints"},
+ {level:11,title:"Cyber Guardian",need:3400,scMax:100,quizQ:14,flash:50,missions:12,unlock:"Full 12-task mission • Teach-it-back challenges • Distinction answer building"},
+ {level:12,title:"Cyber Master — Distinction Ready",need:4150,scMax:100,quizQ:14,flash:50,missions:12,unlock:"Top named rank • Full 12-task mission • Distinction-ready across Aims A–D • Legend ranks unlock next"}
 ];
 /* After Level 12 the ladder never ends: every LEGEND_STEP XP earns a new Legend rank (Level 13, 14, 15…) */
 var LEGEND_STEP=850;
 function legendDef(lvl){
  var rank=lvl-12;
- return {level:lvl,title:"Cyber Legend — Rank "+rank,need:LEVELS[LEVELS.length-1].need+rank*LEGEND_STEP,scMax:100,quizQ:14,flash:16,missions:12,unlock:"Legend rank "+rank+" • Full 100-question test • Full 12-task mission • Beat-your-best & timed distinction drills • Next Legend rank in 850 XP",legend:true};
+ return {level:lvl,title:"Cyber Legend — Rank "+rank,need:LEVELS[LEVELS.length-1].need+rank*LEGEND_STEP,scMax:100,quizQ:14,flash:50,missions:12,unlock:"Legend rank "+rank+" • Full 100-question test • Full 12-task mission • Beat-your-best & timed distinction drills • Next Legend rank in 850 XP",legend:true};
 }
 function defForLevelNumber(n){ if(n<=LEVELS.length) return LEVELS[n-1]; return legendDef(n); }
 var STORE_KEY="unit11_progress_v2";
 var ALL_MISSIONS=[
  {t:"Read one Learn topic and say the key points out loud",page:"learn"},
  {t:"Play the Quick-Fire Quiz once",page:"play"},
- {t:"Flip 5 flashcards and mark the ones you knew",page:"play"},
+ {t:"Play Cyber Snap (Game 2) — judge cyber pictures YES or NO and beat your score",page:"play"},
  {t:"Put the 6 response stages in order (Game 3)",page:"play"},
  {t:"Take a Score Check test — pick your own size (10, 20, 30, 50 or 100)",page:"practice"},
  {t:"Write one written exam answer and check what’s wrong",page:"practice"},
@@ -1383,13 +1524,13 @@ function saveEditedName(){ var inp=document.getElementById('learnerNameEdit'); v
 var resetArmed=false;
 function resetProgress(){ var btn=document.getElementById('resetBtn'); if(!resetArmed){ resetArmed=true; btn.textContent="Tap again to confirm — this clears XP, level & name"; setTimeout(function(){ resetArmed=false; btn.textContent="Reset my progress"; },4000); return; } try{ localStorage.removeItem(STORE_KEY); }catch(e){} progress=defaultProgress(); progress.visits=1; progress.lastVisit=todayStr(); progress.missionsDate=todayStr(); xp=0; saveProgress(); resetArmed=false; btn.textContent="Reset my progress"; var ni=document.getElementById('learnerNameInput'); if(ni) ni.value=""; renderJourney(); applyLevelGates(); toast("Progress reset — you are back at Level 1."); window.scrollTo(0,0); }
 function quizLength(){ return currentLevelDef().quizQ; }
-function flashLimit(){ return Math.min(currentLevelDef().flash, (typeof cards!=="undefined"?cards.length:16)); }
+function snapLimit(){ return Math.min(currentLevelDef().flash, (typeof snapBank!=="undefined"?snapBank.length:50)); }
 function applyLevelGates(){
  var def=currentLevelDef();
  var qn=document.getElementById('quizLevelNote'); if(qn) qn.textContent="Level "+def.level+" quiz: "+def.quizQ+" questions. "+(def.quizQ<14?"Level up to unlock a longer quiz.":def.level<7?"Full quiz unlocked — keep climbing for expert & distinction challenges at Level 7+.":def.level<12?"Full quiz + expert mixed Aims A–D rounds — keep climbing, Legend ranks wait after Level 12.":"Full quiz + Legend distinction drills — every 850 XP earns another rank.");
  var qt=document.getElementById('qTotal'); if(qt && (typeof qPos==="undefined" || qPos===-1)) qt.textContent=def.quizQ;
- var fn=document.getElementById('flashLevelNote'); if(fn) fn.textContent="Level "+def.level+" deck: first "+def.flash+" cards. "+(def.flash>=16?"Full deck unlocked — your level still keeps rising with every XP you earn.":"Level up to unlock more cards.");
- var ft=document.getElementById('fTotal'); if(ft) ft.textContent=def.flash;
+ var fn=document.getElementById('snapLevelNote'); if(fn) fn.textContent="Level "+def.level+": "+def.flash+" rounds per game from the 50-round bank. "+(def.flash>=50?"Full 50 rounds unlocked — your level still keeps rising with every XP you earn.":"Level up to unlock more rounds.");
+ var ft=document.getElementById('snapTotal'); if(ft && (typeof snapPos==="undefined" || snapPos<0)) ft.textContent=def.flash;
  if(typeof refreshScoreCheckLocks==="function") refreshScoreCheckLocks();
 }
 
@@ -1403,11 +1544,44 @@ typeLoop();
 /* ---------- Tabs ---------- */
 function aimGo(id){ if(id==='response'){ goPage('response'); return; } goPage('learn'); openTab(id); }
 function openTab(id){
-  ['threats','defences','response','forensics'].forEach(function(t){
+  ['threats','defences','response','forensics','risk'].forEach(function(t){
     document.getElementById('panel-'+t).classList.toggle('hidden', t!==id);
   });
   document.querySelectorAll('.tab').forEach(function(b){ b.setAttribute('aria-selected', b.dataset.tab===id ? 'true':'false'); });
   if(id==='response'){ document.getElementById('panel-response').scrollIntoView({behavior:'auto',block:'nearest'}); }
+}
+
+/* ---------- INTERACTIVE RISK MATRIX (Learn page) ---------- */
+var mxMeanings={
+ LOW:"In plain words: relax, but keep an eye on it. Either it is unlikely, or the damage would be small — monitor it, plan a sensible fix, and do not spend big money or urgent time here.",
+ MEDIUM:"In plain words: a real risk that needs a plan. Not an emergency — but it must get a control, an owner and a review date, not be ignored.",
+ HIGH:"In plain words: act urgently. Either it is likely to happen, or the damage would be serious — or both. This goes near the top of the priority list.",
+ CRITICAL:"In plain words: this is very likely to happen AND it would be devastating. Act now — this jumps the queue ahead of everything else."
+};
+var mxExamples={
+ "1-1":{ex:"Six old library laptops used for web browsing. They hold no personal data and sit on a separate network from staff systems, but they no longer get security updates.",th:"Malware infection of unsupported, unpatched laptops.",hap:"One laptop gets infected — it is re-imaged or replaced. No data is lost and staff systems are untouched.",ctl:"Keep the laptops isolated, re-image them regularly, and plan their replacement. Proportionate — not an emergency."},
+ "1-2":{ex:"A school with strong email filtering, regular staff training and MFA already in place. Very rarely, one phishing email still slips through.",th:"Phishing reaching a staff inbox despite layered defences.",hap:"If someone clicked, one mailbox could be exposed — but MFA makes a stolen password very hard to use.",ctl:"Keep the report-and-delete routine sharp and keep training fresh, so the one that slips through gets reported, not clicked."},
+ "1-3":{ex:"An encrypted backup drive is sent off-site once a term by tracked courier. Losing it is very unlikely — but it holds a full copy of the student database.",th:"Loss or theft of backup media containing personal data.",hap:"A personal data breach: ICO reporting, possible fines, and students and parents having to be told their data was lost.",ctl:"Encryption and tracked transport keep likelihood Low — but because impact is High, this still rates MEDIUM: never ignore a high-impact risk just because it is unlikely."},
+ "2-1":{ex:"Classroom computers could pick up malware from the internet over a term, but they are on a segmented network and hold no personal data.",th:"Malware infection of a single classroom PC.",hap:"One machine is out of action until it is re-imaged. Teaching is barely affected and nothing sensitive is exposed.",ctl:"Anti-malware, segmentation and regular re-imaging keep this Low — monitor it, do not panic about it."},
+ "2-2":{ex:"Unlabelled USB sticks have been found in the car park twice this term. Classroom PCs accept any USB device, although staff were reminded about baiting last year.",th:"Baiting — malware carried on a planted USB stick.",hap:"A plugged-in stick could infect one classroom PC and try to steal logins or spread — real damage, but anti-malware and network limits may contain it.",ctl:"Disable or restrict USB storage devices and remind everyone: found media goes to IT unopened, never plugged in to 'check'."},
+ "2-3":{ex:"A training provider's file server holds all learner work. It is missing recent patches, the network is flat, and the backups are stored on the same server.",th:"Ransomware spreading across the network and encrypting every file it can reach.",hap:"Availability is destroyed: learner work is locked, teaching stops, and the backups encrypt too — recovery may be impossible.",ctl:"3-2-1 backups with a separate or offline copy, prompt patching, and network segmentation so one infection cannot reach everything."},
+ "3-1":{ex:"Students share one non-sensitive inbox for a lunchtime club. Phishing emails arrive at it regularly and somebody clicking one is likely sooner or later.",th:"Phishing against a low-value shared account.",hap:"The club inbox is compromised — annoying, and it must be reset, but it holds no personal or sensitive data.",ctl:"Training and filtering still matter, but this is MEDIUM, not Critical: likely does not automatically mean serious. Impact matters just as much."},
+ "3-2":{ex:"Staff at a small finance firm use short, reused passwords. There is no MFA and no lockout after failed logins, and some of those passwords appeared in public data breaches.",th:"Brute force and credential stuffing against staff accounts.",hap:"An attacker gets into a staff account, exposing customer data and opening the door to fraud — serious, even if the whole network is not hit at once.",ctl:"Strong password policy + MFA + lockout after repeated failed attempts: a guessed or leaked password becomes useless on its own."},
+ "3-3":{ex:"A college where staff have had no phishing training, there is no email filtering and no MFA, and phishing attacks on colleges are rising.",th:"Phishing stealing staff logins to reach student personal data and exam entries.",hap:"A personal data breach — confidentiality destroyed, ICO reporting within 72 hours, fines, compensation and loss of trust.",ctl:"Staff training + email filtering cut the likelihood; MFA makes a stolen password useless, cutting likelihood and impact."}
+};
+function showMatrixCell(L,I,btn){
+  document.querySelectorAll('.mx-cell').forEach(function(b){ b.classList.remove('sel'); });
+  if(btn) btn.classList.add('sel');
+  var score=L*I, lvl=riskLevel(score)[0], d=mxExamples[L+'-'+I]; if(!d) return;
+  var emoji=lvl==='CRITICAL'?'🔴':lvl==='HIGH'?'🟠':lvl==='MEDIUM'?'🟡':'🟢';
+  var box=document.getElementById('mxDetail'); if(!box) return;
+  box.innerHTML='<span class="mx-big">Likelihood '+L+' × Impact '+I+' = '+score+' — '+lvl+' '+emoji+'</span>'+
+   '<p class="mx-meaning">'+mxMeanings[lvl]+'</p>'+
+   '<ul><li><strong>Example:</strong> '+d.ex+'</li>'+
+   '<li><strong>Threat:</strong> '+d.th+'</li>'+
+   '<li><strong>What could happen:</strong> '+d.hap+'</li>'+
+   '<li><strong>Control that reduces it:</strong> '+d.ctl+'</li></ul>'+
+   '<p style="margin:10px 0 0"><strong>Exam sentence:</strong> “Likelihood is '+['','low','medium','high'][L]+' and impact is '+['','low','medium','high'][I]+', so '+L+' × '+I+' = '+score+' and the overall risk is '+lvl.toLowerCase()+'.”</p>';
 }
 
 /* ---------- Timeline stages ---------- */
@@ -1500,33 +1674,237 @@ function answerQ(btn,i,item){
   document.getElementById('qBtn').textContent = qPos===qOrder.length-1 ? 'See my result →' : 'Next question →';
 }
 
-/* ---------- FLASHCARDS ---------- */
-var cards=[
- ["Ransomware","Malware that encrypts a victim's files and demands payment for the decryption key."],
- ["Phishing","Fake emails/messages that trick people into revealing passwords or data."],
- ["Firewall","Hardware/software that filters network traffic using security rules."],
- ["DDoS","Distributed Denial of Service — flooding a service with traffic (often from a botnet) so legitimate users can't access it."],
- ["Chain of Custody","The documented record of who handled digital evidence, when and why — proves it wasn't tampered with."],
- ["Zero-Day","A vulnerability exploited by attackers before the vendor has released a patch."],
- ["MFA","Multi-Factor Authentication — proving identity with 2+ factors: know, have, or are."],
- ["Computer Misuse Act 1990","UK law covering unauthorised access to computer material, access with intent, and unauthorised modification."],
- ["Social Engineering","Manipulating people — not computers — into giving access or information."],
- ["Penetration Testing","Authorised, simulated attacks on a system to find vulnerabilities before criminals do."],
- ["Botnet","A network of infected computers controlled remotely, often used for DDoS or spam."],
- ["Encryption","Converting data into a coded form so only authorised people with the key can read it."],
- ["Risk Assessment","A structured process: identify assets, threats and vulnerabilities, judge likelihood × impact to get the risk level, choose controls, then review."],
- ["Likelihood × Impact","How risk is calculated. Likelihood = how probable the attack is; Impact = how much damage (CIA, cost, reputation) if it happens."],
- ["Residual Risk","The risk that remains AFTER controls are put in place — it is reduced, rarely removed completely."],
- ["Control / Mitigation","A measure chosen to stop or reduce a specific risk, e.g. MFA for credential theft, patching for known vulnerabilities."]
+/* ---------- GAME 2: CYBER SNAP — YES / NO PICTURE GAME ---------- */
+/* 50 illustrated rounds. Every scene is a hand-drawn SVG "screenshot" —
+   an email, a login page, a chat, a dashboard, an alert, a risk card —
+   and the learner makes one call: YES or NO, with instant feedback.
+   It covers the key Unit 11 ground — key terms,
+   threats, controls, incident response and risk assessment — learned
+   by judging real-looking pictures instead of flipping cards. */
+function snapTxt(x,y,size,fill,str,anchor,weight,mono){
+  return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+fill+'" '+(anchor?'text-anchor="'+anchor+'" ':'')+(weight?'font-weight="'+weight+'" ':'')+'font-family="'+(mono?'ui-monospace,Consolas,monospace':'Segoe UI,system-ui,Arial,sans-serif')+'">'+str+'</text>';
+}
+function snapWin(title,inner){
+  return '<svg viewBox="0 0 400 240" role="img" aria-label="Cyber Snap picture: '+title+'" xmlns="http://www.w3.org/2000/svg">'
+   +'<rect width="400" height="240" fill="#eef3f6"/><rect width="400" height="30" fill="#cfdde6"/>'
+   +'<circle cx="16" cy="15" r="5" fill="#e94f37"/><circle cx="34" cy="15" r="5" fill="#f5a623"/><circle cx="52" cy="15" r="5" fill="#1a9e6b"/>'
+   +snapTxt(72,20,12,'#33505f',title,'','700')+inner+'</svg>';
+}
+function snapSceneSVG(r){
+  var s=r.s, g='', i, y;
+  if(r.k==='email'){
+    g+=snapTxt(16,58,12,'#5a6d78','From:','','700')+snapTxt(60,58,12,'#12242f',s.from)
+      +snapTxt(16,80,12,'#5a6d78','Subject:','','700')+snapTxt(76,80,12,'#12242f',s.subj)
+      +'<line x1="16" y1="92" x2="384" y2="92" stroke="#c3d2da"/>';
+    y=118; s.lines.forEach(function(L){ g+=snapTxt(16,y,12.5,'#22333e',L); y+=20; });
+    if(s.link){ g+='<text x="16" y="'+y+'" font-size="12.5" fill="#0077b6" text-decoration="underline" font-family="Segoe UI,system-ui,Arial,sans-serif">'+s.link+'</text>'; }
+    return snapWin(s.win,g);
+  }
+  if(r.k==='login'){
+    g+='<rect x="16" y="42" width="368" height="28" rx="14" fill="#ffffff" stroke="#b9cbd4"/>'+snapTxt(32,61,12.5,'#12242f','🔒 '+s.url)
+      +'<rect x="105" y="86" width="190" height="118" rx="10" fill="#ffffff" stroke="#b9cbd4"/>'
+      +snapTxt(200,114,15,'#0d2a3d',s.brand,'middle','800')
+      +'<rect x="125" y="126" width="150" height="18" rx="4" fill="#eef3f6" stroke="#c3d2da"/><rect x="125" y="150" width="150" height="18" rx="4" fill="#eef3f6" stroke="#c3d2da"/>'
+      +'<rect x="125" y="176" width="150" height="20" rx="5" fill="#00b4a2"/>'+snapTxt(200,190,11,'#ffffff','Log in','middle','700');
+    if(s.note) g+=snapTxt(200,226,11.5,s.noteCol||'#b42318',s.note,'middle','700');
+    return snapWin(s.win,g);
+  }
+  if(r.k==='chat'){
+    y=50;
+    s.msgs.forEach(function(m){
+      var h=m.length*16+16;
+      g+='<rect x="16" y="'+y+'" width="330" height="'+h+'" rx="10" fill="#ffffff" stroke="#b9cbd4"/>';
+      var ty=y+21; m.forEach(function(L){ g+=snapTxt(30,ty,12,'#22333e',L); ty+=16; });
+      y+=h+10;
+    });
+    return snapWin(s.win,g);
+  }
+  if(r.k==='usb'){
+    g='<svg viewBox="0 0 400 240" role="img" aria-label="Cyber Snap picture: a USB stick" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="240" fill="#0d2a3d"/>'
+      +snapTxt(200,42,13,'#7ef0dd','FOUND IN THE SCHOOL CAR PARK','','700')
+      +'<rect x="95" y="80" width="175" height="95" rx="12" fill="#f5a623"/><rect x="270" y="98" width="62" height="59" fill="#c7d2d9"/><rect x="284" y="112" width="12" height="12" fill="#0d2a3d"/><rect x="306" y="112" width="12" height="12" fill="#0d2a3d"/>'
+      +'<rect x="112" y="98" width="130" height="58" rx="4" fill="#fff7e0"/>';
+    y=120; s.label.forEach(function(L){ g+=snapTxt(177,y,13,'#5c4300',L,'middle','800'); y+=18; });
+    g+=snapTxt(200,208,13,'#c7dde5',s.caption,'middle')+'</svg>';
+    return g;
+  }
+  if(r.k==='popup'){
+    g='<rect width="400" height="240" fill="#20303c"/><rect x="30" y="26" width="340" height="188" rx="8" fill="#2b3f4d"/>'
+      +'<rect x="48" y="44" width="304" height="152" rx="12" fill="#ffffff"/>'
+      +'<path d="M80 66 L98 96 L62 96 Z" fill="#e94f37"/>'+snapTxt(80,91,15,'#ffffff','!','middle','900')
+      +snapTxt(110,82,14,'#7a160c',s.title,'','800');
+    y=110; s.lines.forEach(function(L){ g+=snapTxt(62,y,12,'#33424e',L); y+=17; });
+    g+='<rect x="110" y="158" width="180" height="26" rx="6" fill="'+(s.btnCol||'#e94f37')+'"/>'+snapTxt(200,175,11.5,'#ffffff',s.btn,'middle','700');
+    return '<svg viewBox="0 0 400 240" role="img" aria-label="Cyber Snap picture: a pop-up window" xmlns="http://www.w3.org/2000/svg">'+g+'</svg>';
+  }
+  if(r.k==='alert'){
+    g='<svg viewBox="0 0 400 240" role="img" aria-label="Cyber Snap picture: a security alert" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="240" fill="#081a26"/>'
+      +snapTxt(16,24,11,'#6f96a8','SOC ALERT CONSOLE','','700')
+      +'<rect x="16" y="38" width="368" height="164" rx="12" fill="#0f2d42" stroke="'+s.tone+'"/>'
+      +'<circle cx="54" cy="76" r="18" fill="'+s.tone+'"/>'+snapTxt(54,83,17,'#ffffff',s.icon,'middle','900')
+      +snapTxt(84,82,14.5,'#ffffff',s.title,'','800');
+    y=114; s.lines.forEach(function(L){ g+=snapTxt(34,y,12.5,'#c7dde5',L); y+=19; });
+    return g+'</svg>';
+  }
+  if(r.k==='dashboard'){
+    s.rows.forEach(function(row,idx){
+      var ry=48+idx*36, good=row[2];
+      g+=snapTxt(16,ry+16,12.5,'#22333e',row[0],'','600')
+        +'<rect x="288" y="'+ry+'" width="96" height="23" rx="11" fill="'+(good?'#dff5ec':'#ffe0d6')+'"/>'
+        +snapTxt(336,ry+16,11,good?'#065f46':'#7a160c',row[1],'middle','800');
+      if(idx<s.rows.length-1) g+='<line x1="16" y1="'+(ry+30)+'" x2="384" y2="'+(ry+30)+'" stroke="#dde7ec"/>';
+    });
+    return snapWin(s.win,g);
+  }
+  if(r.k==='password'){
+    g='<rect x="88" y="44" width="224" height="142" rx="4" fill="#ffe98a"/><circle cx="200" cy="56" r="7" fill="#e94f37"/>';
+    y=94; s.lines.forEach(function(L){ g+='<text x="200" y="'+y+'" font-size="14" fill="#4a3a00" text-anchor="middle" font-weight="700" font-family="ui-monospace,Consolas,monospace">'+L+'</text>'; y+=24; });
+    if(s.caption) g+=snapTxt(200,214,11.5,'#5a6d78',s.caption,'middle','600');
+    return snapWin(s.win,g);
+  }
+  if(r.k==='scenario'){
+    g='<circle cx="42" cy="64" r="21" fill="#0d2a3d"/>'+snapTxt(42,72,19,'#ffffff',s.icon,'middle')
+      +snapTxt(76,70,13.5,'#0d2a3d',s.head,'','800');
+    y=104; s.lines.forEach(function(L){ g+=snapTxt(16,y,12.5,'#22333e',L); y+=19; });
+    return snapWin(s.win,g);
+  }
+  if(r.k==='risk'){
+    var rows=[['ASSET',s.asset],['THREAT',s.threat],['VULNERABILITY',s.vuln]];
+    y=56; rows.forEach(function(rw){ g+=snapTxt(16,y,10.5,'#5a6d78',rw[0],'','800')+snapTxt(118,y,12,'#12242f',rw[1]); y+=22; });
+    g+='<line x1="16" y1="126" x2="384" y2="126" stroke="#c3d2da"/>';
+    if(s.L){
+      g+=snapTxt(16,150,10.5,'#5a6d78','LIKELIHOOD','','800');
+      for(i=0;i<3;i++){ g+='<rect x="'+(118+i*27)+'" y="136" width="23" height="20" rx="4" fill="'+(i<s.L?'#0077b6':'#d7e3ea')+'"/>'; }
+      g+=snapTxt(210,151,13,'#12242f',s.L+' / 3','','800');
+      g+=snapTxt(16,184,10.5,'#5a6d78','IMPACT','','800');
+      for(i=0;i<3;i++){ g+='<rect x="'+(118+i*27)+'" y="170" width="23" height="20" rx="4" fill="'+(i<s.I?'#e94f37':'#d7e3ea')+'"/>'; }
+      g+=snapTxt(210,185,13,'#12242f',s.I+' / 3','','800');
+      g+=snapTxt(330,168,16,'#0d2a3d',s.L+' × '+s.I+' = ?','middle','900');
+    }
+    if(s.control){
+      g+=snapTxt(16,148,10.5,'#5a6d78','PROPOSED CONTROL','','800');
+      y=170; s.control.forEach(function(L){ g+=snapTxt(16,y,12.5,'#12242f',L,'','700'); y+=18; });
+    }
+    if(s.note) g+=snapTxt(16,222,11,'#5a6d78',s.note);
+    return snapWin('RISK ASSESSMENT — CASE CARD',g);
+  }
+  if(r.k==='item'){
+    return '<svg viewBox="0 0 400 240" role="img" aria-label="Cyber Snap picture: term check" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="240" fill="#0d2a3d"/>'
+      +snapTxt(200,44,11,'#6f96a8','TERM CHECK','middle','700')
+      +snapTxt(200,122,29,'#ffffff',s.word,'middle','900')
+      +snapTxt(200,156,12.5,'#a9c6d1',s.sub,'middle')+'</svg>';
+  }
+  return '';
+}
+
+var snapBank=[
+/* ===== PHISHING EMAILS — spot the clues: sender, urgency, spelling, dodgy link ===== */
+{k:'email',tag:'Aim A • Phishing email',q:'Is this email phishing?',a:true,e:'<strong>Phishing.</strong> The clues: the sender is <em>sch00l-login-verify.com</em> — zeros instead of the letter o, and not the school domain. It uses panic wording (“DELETED in 10 minutes”), and the link goes to a fake .xyz site that wants your password. Real IT never asks for your password by email. Do this instead: don’t click — report it and go to the real portal yourself.',s:{win:'Email — Inbox',from:'IT Support <it-support@sch00l-login-verify.com>',subj:'URGENT: verify your password NOW',lines:['Dear student,','Your account will be DELETED in 10 minutes.','Verify your password immediately or lose','all of your work. Do not tell anyone.'],link:'www.school-portal-login.xyz/verify-now'}},
+{k:'email',tag:'Aim A • Phishing email',q:'Is this email phishing?',a:false,e:'<strong>Genuine.</strong> The sender is the real school domain (northfield.ac.uk), there is no urgency, no link demanding a login, and nothing asking for a password or payment — it just tells you where to collect a book. Checking the sender first is exactly the right habit.',s:{win:'Email — Inbox',from:'Library <library@northfield.ac.uk>',subj:'Your reserved book is ready',lines:['Hi Alex,','“Cyber Security Basics” is ready to collect','from the library desk. It is held until Friday.','No login needed — just bring your library card.']}},
+{k:'email',tag:'Aim A • Phishing email',q:'Is this email genuine?',a:false,e:'<strong>Fake.</strong> The sender domain is a lookalike (securebank-verify.co, not your bank’s real domain), it creates urgency, and it asks for your card number and PIN through a link — a real bank will <em>never</em> ask for your PIN. Delete it and open your banking app yourself.',s:{win:'Email — Inbox',from:'SecureBank <alerts@securebank-verify.co>',subj:'Unusual sign-in — action required',lines:['We detected a sign-in from another country.','Your account has been limited.','Confirm your card number and PIN to','restore access immediately.'],link:'securebank-verify.co/restore'}},
+{k:'email',tag:'Aim A • Phishing email',q:'Is this email phishing?',a:false,e:'<strong>Genuine.</strong> Real school domain, information only, no link to click, no urgency — and it even reminds you IT will never ask for your password. Not every email from IT is a trap; the clues are what matter.',s:{win:'Email — Inbox',from:'IT Helpdesk <helpdesk@northfield.ac.uk>',subj:'Planned Wi-Fi maintenance — Sunday',lines:['Wi-Fi will be off for about 30 minutes on','Sunday evening while we install updates.','You do not need to do anything. Remember:','we never ask for your password by email.']}},
+{k:'email',tag:'Aim A • Phishing email',q:'Is this email a scam?',a:true,e:'<strong>Scam.</strong> The small-fee trick: pay £1.99 now or lose the parcel. Clues: a lookalike sender domain (.info), a payment link, and a 24-hour deadline to rush you. Real couriers don’t demand fees through random email links — track parcels on the official site or app.',s:{win:'Email — Inbox',from:'ParcelPost <tracking@parcelpost-delivery.info>',subj:'Your parcel could not be delivered',lines:['We missed you! Pay the £1.99 redelivery','fee within 24 hours or your parcel','will be returned to the sender.'],link:'parcelpost-delivery.info/pay-fee'}},
+{k:'email',tag:'Aim A • Phishing email',q:'Is this email genuine?',a:false,e:'<strong>Fake.</strong> Clues everywhere: spelling mistakes (“choosen”, “fone”), a prize you never entered, and a request for bank details to pay “postage”. If it sounds too good to be true and asks for bank details, it is a scam.',s:{win:'Email — Inbox',from:'WINNER Team <prize@freegift-winners.com>',subj:'CONGRATULATIONS!! You won a phone',lines:['Dear lucky winner, you have been choosen!','Claim your FREE fone today — just pay £2','postage and enter your bank details here.'],link:'freegift-winners.com/claim'}},
+/* ===== SMISHING — real-looking text messages: real or scam? ===== */
+{k:'chat',tag:'Texts • Smishing',q:'Is this text a scam (smishing)?',a:true,e:'<strong>Scam — this is smishing</strong> (phishing by SMS). Clues: it comes from an unknown mobile number, not a named sender; the link is a lookalike (parcelpost-redelivery.co); and it asks for a small £1.99 fee — the classic parcel trick. Don’t tap the link. Check parcels only in the official app or on the courier’s real website.',s:{win:'Text message — +44 7700 900461',msgs:[['Your parcel is held at our depot.','Pay the £1.99 release fee here:','parcelpost-redelivery.co/pay']]}},
+{k:'chat',tag:'Texts • Smishing',q:'Is this text genuine?',a:true,e:'<strong>Genuine.</strong> It comes from the bank’s named sender ID, it is a one-time code you were expecting, and it warns you <em>never</em> to share it. The scam version is when someone phones and asks you to read the code out — that is when you hang up.',s:{win:'Text message — MyBank',msgs:[['MyBank: Your new payee code is 482 910.','Never share this code — we will NEVER','call and ask you for it.']]}},
+{k:'chat',tag:'Texts • Smishing',q:'Is this text from your real bank?',a:false,e:'<strong>Scam.</strong> Clues: an unknown mobile number, ALL-CAPS panic wording, and a dodgy .net link. Banks do not lock accounts through text-message links. Do this instead: ignore the link, open your official banking app, or call the number printed on your bank card.',s:{win:'Text message — +44 7300 900882',msgs:[['URGENT: your bank account is LOCKED.','Verify now or lose your money:','mybank-secure-login.net/unlock']]}},
+{k:'chat',tag:'Texts • Smishing',q:'Is this text a scam?',a:false,e:'<strong>Genuine.</strong> No payment demand, no suspicious link to tap — it points you to the official app, and even warns that the company never asks for payment by text. Scam delivery texts almost always want money or card details through a link.',s:{win:'Text message — DeliveryCo',msgs:[['DeliveryCo: Your parcel arrives today','between 10:00–12:00. Track it in our','official app. We never ask for payment','by text.']]}},
+{k:'chat',tag:'Texts • Smishing',q:'Should you send the money straight away?',a:false,e:'<strong>No — this is the classic “Hi Mum” scam.</strong> Clues: a new unknown number, a story about a broken phone, urgent money, and payment to a new account. Always verify first: call or message the <em>old</em> number you already trust before sending anything.',s:{win:'Text message — +44 7500 900317',msgs:[['Hi Mum, my phone is broken — this is','my new number. I need £240 urgently,','can you send it to this account?']]}},
+{k:'chat',tag:'Texts • Smishing',q:'Is this text a scam?',a:false,e:'<strong>Genuine.</strong> Information only — no link demanding logins, money or codes — and everything in it can be checked on the school’s official website and app. Scam texts push you to act fast through <em>their</em> link; real ones let you check through channels you already trust.',s:{win:'Text message — SchoolOffice',msgs:[['Reminder: school closes at 1pm on','Friday for staff training. Details are','on the school website and app.']]}},
+/* ===== REAL OR FAKE WEBSITE? — read the address bar, not the page ===== */
+{k:'login',tag:'Websites • Real or fake?',q:'Is this the REAL school login page?',a:true,e:'<strong>Real.</strong> Read the address bar: the domain is exactly <em>portal.northfield.ac.uk</em> — the school’s own domain. The padlock means the connection is encrypted. Top tip: the padlock alone proves nothing about who owns the site — the <em>domain</em> is the real test.',s:{win:'Browser',url:'portal.northfield.ac.uk',brand:'Northfield Portal',note:'✓ The school’s real domain',noteCol:'#067647'}},
+{k:'login',tag:'Websites • Real or fake?',q:'Is this the REAL school login page?',a:false,e:'<strong>Fake.</strong> The page looks identical, but the address gives it away: <em>secure-verify.xyz</em> is not the school domain — the school’s name is just decoration in front of it. A padlock would only mean the fake site encrypts your password on its way to the criminal. Never log in: close it and type the real address yourself.',s:{win:'Browser',url:'northfield-login.secure-verify.xyz',brand:'Northfield Portal',note:'Look closely at the address bar…'}},
+{k:'login',tag:'Websites • Real or fake?',q:'Is this the real bank website?',a:false,e:'<strong>Fake — the subdomain trick.</strong> Read web addresses from the <em>right</em>: the real domain here is <em>account-check.net</em>. Everything before it (“securebank-online.com.”) is just a subdomain the scammer made up to look official.',s:{win:'Browser',url:'securebank-online.com.account-check.net',brand:'SecureBank',note:'Read the address from the right-hand end'}},
+{k:'login',tag:'Websites • Real or fake?',q:'Is this an official government website?',a:true,e:'<strong>Real.</strong> <em>gov.uk</em> is the UK government’s protected domain — only official bodies can use it. Scam versions use lookalikes such as gov-uk-help.com or hmrc-refunds.net. When a text or email links to a “government” page, check the domain ends in exactly gov.uk.',s:{win:'Browser',url:'www.gov.uk',brand:'GOV.UK',note:'✓ Official UK government domain',noteCol:'#067647'}},
+{k:'login',tag:'Websites • Real or fake?',q:'Is this the real Apple login page?',a:false,e:'<strong>Fake — typosquatting.</strong> Look letter by letter: <em>app1e</em> uses the number 1 instead of the letter l. Criminals register lookalike domains one character away from the real thing, betting you won’t notice at a glance.',s:{win:'Browser',url:'app1e-id-verify.com',brand:'Apple ID',note:'One character in this address is wrong…'}},
+{k:'login',tag:'Websites • Real or fake?',q:'Is this the real Microsoft login page?',a:true,e:'<strong>Real.</strong> <em>login.microsoftonline.com</em> is Microsoft’s genuine sign-in domain — it is the page school and work Microsoft accounts really use. It looks plain, and that is normal: real login pages are usually boring.',s:{win:'Browser',url:'login.microsoftonline.com',brand:'Microsoft',note:'✓ Microsoft’s real sign-in domain',noteCol:'#067647'}},
+{k:'login',tag:'Websites • Real or fake?',q:'Is this the REAL school login page?',a:false,e:'<strong>Fake.</strong> Another subdomain trick: the address <em>ends</em> in portal-login.ru, so that is the real domain — “northfield.ac.uk” at the front is just bait. Always read the end of the address, not the beginning.',s:{win:'Browser',url:'northfield.ac.uk.portal-login.ru',brand:'Northfield Portal',note:'This address does not end the way it should…'}},
+/* ===== THREATS IN THE WILD ===== */
+{k:'alert',tag:'Aim A • Threats',q:'Is this a DDoS attack?',a:true,e:'<strong>Yes — DDoS.</strong> A botnet (thousands of infected devices) floods the site with traffic until legitimate users cannot get through. It attacks <em>availability</em> — nothing is stolen, but the service is knocked offline.',s:{icon:'!',tone:'#e94f37',title:'Website traffic: 40× normal',lines:['Requests are flooding in from thousands','of devices in 12 countries — a botnet.','The school website has gone offline.']}},
+{k:'popup',tag:'Aim A • Threats',q:'Should you call this number?',a:false,e:'<strong>Never.</strong> This is scareware — social engineering designed to panic you into phoning a fake “support” line that will ask for money and remote access. Real security warnings never demand a phone call. Close the tab and tell IT.',s:{title:'YOUR COMPUTER IS INFECTED!',lines:['3 viruses detected on this device!','Call “Microsoft Support” NOW on','0800 090 1234 or your files will be deleted.'],btn:'Call now to fix it'}},
+{k:'popup',tag:'Aim A • Threats',q:'Is this file safe to run?',a:false,e:'<strong>No.</strong> An .exe from an unknown site, promising something valuable for free, is the classic <strong>Trojan</strong> recipe — it looks like a gift and hides malware inside. Only download software from official sources.',s:{title:'Your download is ready',lines:['FreeGameCheats.exe (2.1 MB)','From: totally-free-games-4u.net','Unlock ALL games FREE — run to install!'],btn:'Download and run',btnCol:'#f5a623'}},
+{k:'usb',tag:'Aim A • Threats',q:'Is it safe to plug this USB stick into a school computer?',a:false,e:'<strong>No — this is baiting.</strong> Attackers plant tempting USB sticks (“Exam Answers — FREE”) hoping curiosity does the rest; the malware installs the moment it is plugged in. Hand found USB sticks to IT <em>unopened</em> — never “just check” one.',s:{label:['EXAM ANSWERS','— FREE —'],caption:'Left in the car park. Twice this week.'}},
+{k:'scenario',tag:'Aim D • The law',q:'Has an offence been committed under the Computer Misuse Act 1990?',a:true,e:'<strong>Yes.</strong> Unauthorised access to computer material is an offence under the <strong>Computer Misuse Act 1990</strong> — “it was a joke” is not a defence, and sharing the password so others can look is a further offence. Authorised access only, ever.',s:{win:'CASE FILE',icon:'🎓',head:'A student’s lunchtime project',lines:['A student guesses a teacher’s password,','logs in and reads the teacher’s emails','“just as a joke” — then tells friends','the password so they can look too.']}},
+{k:'dashboard',tag:'Aim B • Controls',q:'Is this device well protected?',a:true,e:'<strong>Yes.</strong> This is layered security (defence in depth): firewall filtering traffic, anti-malware up to date, MFA on, patches automatic and the screen locking itself. No single defence is perfect — together they cover each other.',s:{win:'Device security — WS-014',rows:[['Firewall','ON',1],['Anti-malware — updated today','ON',1],['Multi-factor authentication (MFA)','ON',1],['Automatic updates','ON',1],['Screen auto-lock (2 minutes)','ON',1]]}},
+
+/* ===== CONTROLS — including the subtle ones ===== */
+{k:'dashboard',tag:'Aim B • Controls',q:'Is this device well protected?',a:false,e:'<strong>Nearly — but no.</strong> Everything looks switched on except the one that matters most here: <strong>MFA is OFF</strong>, so logins are protected by a password alone. One phished password and an attacker walks straight in, firewall or no firewall. In the exam, “almost layered” is not layered — check every control.',s:{win:'Device security — WS-022',rows:[['Firewall','ON',1],['Anti-malware — updated today','ON',1],['Automatic updates','ON',1],['Screen auto-lock (2 minutes)','ON',1],['Multi-factor authentication (MFA)','OFF',0]]}},
+{k:'password',tag:'Aim B • Controls',q:'Is this a safe password setup?',a:false,e:'<strong>No.</strong> “dragon123” is short, guessable and — the killer detail — <em>reused</em> for email, banking and school. If any one site leaks it, attackers try it everywhere (credential stuffing). Long, unique passwords plus MFA is the safe setup.',s:{win:'Found stuck to a monitor',lines:['dragon123','email + banking + school','DO NOT FORGET!!'],caption:'The same password, used for everything.'}},
+{k:'dashboard',tag:'Aim B • Controls',q:'Is this a safe password setup?',a:true,e:'<strong>Yes.</strong> A long, unique passphrase for every account, stored in a password manager, with MFA protecting the important ones. Nothing here is reused, so one leaked password cannot unlock anything else.',s:{win:'Alex’s password setup',rows:[['Password: unique 16-character passphrase','STRONG',1],['Password manager','USED',1],['MFA on email and banking','ON',1],['Same password used on other sites','NEVER',1]]}},
+{k:'dashboard',tag:'Aim B • Controls',q:'Would these backups save the school if ransomware encrypted its files?',a:true,e:'<strong>Yes.</strong> This is the 3-2-1 rule done properly: 3 copies, on different media, 1 copy off-site/offline where ransomware cannot reach it — and the restore has actually been <em>tested</em>, so the school knows it works.',s:{win:'School backup status',rows:[['Copies of all data','3 COPIES',1],['Stored on separate media','YES',1],['One copy off-site / offline','YES',1],['Restore tested last week','PASSED',1]]}},
+{k:'dashboard',tag:'Aim B • Controls',q:'Would these backups save the school if ransomware encrypted its files?',a:false,e:'<strong>Not safely.</strong> The copies look fine — but the restore has <strong>never been tested</strong>. Untested backups fail in real incidents all the time: corrupt files, missing folders, restores that take days. A backup you have never restored is a hope, not a control.',s:{win:'School backup status',rows:[['Copies of all data','3 COPIES',1],['Stored on separate media','YES',1],['One copy off-site / offline','YES',1],['Restore tested','NEVER',0]]}},
+{k:'alert',tag:'Aim B • Controls',q:'Could a thief read this file without the key?',a:false,e:'<strong>No.</strong> That is exactly what <strong>encryption</strong> does: it scrambles data so only someone with the key can read it. A stolen encrypted file damages nothing’s confidentiality — which is why encrypting personal data is such a strong control.',s:{icon:'🔒',tone:'#1a9e6b',title:'File protected: AES encryption',lines:['student-records.zip is encrypted.','Anyone who intercepts or steals this','file sees only scrambled data.']}},
+/* ===== INCIDENT RESPONSE — the right call, in the moment ===== */
+{k:'alert',tag:'Aim C • Response',q:'Has this incident been contained?',a:true,e:'<strong>Yes.</strong> Isolation <em>is</em> containment: WS-014 was cut off from the network within minutes, so the ransomware cannot spread while eradication and recovery are planned. Contain first — that order wins marks.',s:{icon:'🛡',tone:'#1a9e6b',title:'Ransomware contained',lines:['Workstation WS-014 was isolated from','the network within 2 minutes of the','alert. No other machines are infected.']}},
+{k:'alert',tag:'Aim C • Response',q:'Did MFA stop this attack?',a:true,e:'<strong>Yes.</strong> Somebody had the correct password — probably phished — but the sign-in died at the second factor because they did not have the user’s phone. This is MFA doing exactly the job it exists for: making a stolen password useless on its own.',s:{icon:'🔒',tone:'#1a9e6b',title:'Unusual sign-in blocked',lines:['Correct password entered from another','country — then blocked: the MFA code','was never completed. User is safe.']}},
+{k:'chat',tag:'Aim C • Response',q:'Should you delete the incident logs?',a:false,e:'<strong>Never.</strong> Logs are evidence: deleting them breaks the <strong>chain of custody</strong>, destroys what investigators, insurers or the ICO may need, and skips the Lessons Learned stage entirely. Preserve first — review, don’t erase.',s:{win:'Message — your manager',msgs:[['Great, the incident is over. Delete all','the incident logs and let’s just move on.']]}},
+{k:'scenario',tag:'Aim D • Law & response',q:'Is the school still inside the 72-hour ICO reporting deadline?',a:false,e:'<strong>No — it has blown it.</strong> UK GDPR gives 72 hours from <em>becoming aware</em> of a personal data breach: Monday 9am + 72 hours = Thursday 9am. By Friday the school is late, which itself can bring ICO action on top of the breach.',s:{win:'CASE FILE',icon:'⏰',head:'The 72-hour clock',lines:['A personal data breach was discovered','on Monday at 9:00am. It is now Friday','morning — and nobody has reported it','to the ICO yet.']}},
+{k:'scenario',tag:'Aim C • Response',q:'Is this the right first move?',a:true,e:'<strong>Yes.</strong> Containment before everything: isolating the laptop stops the ransomware spreading to shared drives and other machines while the response plan is activated. Restore and repair come later, in order.',s:{win:'CASE FILE',icon:'🚨',head:'Ransom note on a classroom laptop',lines:['Files are encrypting and the laptop is','still connected to the school Wi-Fi.','Your plan, step 1: disconnect and isolate','the laptop from the network immediately.']}},
+{k:'scenario',tag:'Aim C • Response',q:'Is this the right first move?',a:false,e:'<strong>No — wrong order.</strong> Restoring while the malware is still connected and spreading just re-infects the clean systems. The exam order is: <strong>Contain → Eradicate → Recover</strong>. Isolate first, remove the cause, <em>then</em> restore.',s:{win:'CASE FILE',icon:'🚨',head:'Same incident, different plan',lines:['Files are encrypting and the laptop is','still connected to the school Wi-Fi.','Your plan, step 1: restore everything','from backup while you investigate.']}},
+{k:'scenario',tag:'Aim C • Response',q:'Is this a proper stage of incident response?',a:true,e:'<strong>Yes — Lessons Learned</strong>, the sixth stage. A post-incident review turns one bad day into better plans, patching and training. Skip it, and the same incident simply happens again.',s:{win:'CASE FILE',icon:'📋',head:'Two weeks after the incident',lines:['The team holds a post-incident review:','what happened, what worked, what failed.','The response plan, patching and staff','training are all updated.']}},
+{k:'scenario',tag:'Aim C • Response',q:'Should the school pay the ransom?',a:false,e:'<strong>No.</strong> Payment guarantees nothing — the key may never arrive, copied data may still be leaked — and it funds the criminals’ next attack. The professional route is containment, eradication, and restoring from clean, separate backups.',s:{win:'CASE FILE',icon:'💷',head:'The ransom note says…',lines:['“Pay 2 Bitcoin in 48 hours or your files','stay locked forever.” The finance manager','says paying is the fastest fix.']}},
+/* ===== RISK ASSESSMENT — rate it, control it, name it ===== */
+{k:'risk',tag:'Risk • Rate it',q:'Is this risk CRITICAL?',a:true,e:'<strong>Yes — 3 × 3 = 9, CRITICAL.</strong> Likelihood is High (no training, no filtering, no MFA, and attacks rising) and impact is High (personal data breach: confidentiality gone, ICO reporting, fines, lost trust). This is the Learn page’s worked example — act now, ahead of everything else.',s:{asset:'Student data + staff logins',threat:'Phishing stealing logins',vuln:'No training, no filtering, no MFA',L:3,I:3}},
+{k:'risk',tag:'Risk • Rate it',q:'Is this risk LOW?',a:true,e:'<strong>Yes — 2 × 1 = 2, LOW.</strong> Infection is plausible (no more updates), but impact is tiny: no personal data, an isolated network, and the laptops can be re-imaged or replaced. Monitor it and plan replacement — do not spend critical-level money here.',s:{asset:'6 old library laptops',threat:'Malware infection',vuln:'Out of support — no updates',L:2,I:1}},
+{k:'risk',tag:'Risk • Rate it',q:'Is this risk HIGH?',a:true,e:'<strong>Yes — 2 × 3 = 6, HIGH.</strong> The missing patches give ransomware a plausible way in (likelihood Medium), and if it reaches everything — backups included — availability is destroyed (impact High). Act urgently: patch, segment, and separate the backups.',s:{asset:'File server + all learner work',threat:'Ransomware',vuln:'Unpatched, flat network, backups on it',L:2,I:3}},
+{k:'risk',tag:'Risk • Rate it',q:'Is this risk MEDIUM?',a:true,e:'<strong>Yes — 2 × 2 = 4, MEDIUM.</strong> Sticks have already been found twice, so a plug-in is plausible; the damage would be real but limited by anti-malware and network controls. Plan the control: restrict USB storage and remind everyone about baiting.',s:{asset:'Classroom PCs + school network',threat:'Baiting — malware on a found USB',vuln:'USB ports accept any device',L:2,I:2}},
+{k:'risk',tag:'Risk • Rate it',q:'Is this risk HIGH?',a:false,e:'<strong>No — 1 × 3 = 3, MEDIUM.</strong> This is the trap square: impact is High (a lost drive holds the whole student database), but likelihood is Low thanks to encryption and tracked transport — and 1 × 3 = 3. Never ignore a high-impact risk, but on the matrix it rates Medium, not High.',s:{asset:'Backup drive — student database',threat:'Loss or theft of backup media',vuln:'Drive travels off-site by courier',L:1,I:3,note:'The drive is encrypted and sent by tracked courier.'}},
+{k:'risk',tag:'Risk • Rate it',q:'Is this risk CRITICAL?',a:false,e:'<strong>No — 3 × 1 = 3, MEDIUM.</strong> Somebody clicking is very likely, but the inbox holds nothing sensitive, so impact is Low. Likely does <em>not</em> automatically mean critical — impact matters just as much. That distinction is worth marks.',s:{asset:'Lunchtime club shared inbox',threat:'Phishing',vuln:'Shared password, no MFA',L:3,I:1}},
+{k:'risk',tag:'Risk • Controls',q:'Would this control reduce the risk?',a:true,e:'<strong>Yes.</strong> MFA attacks the exact weakness in this case: even if phishing steals a password, the attacker cannot log in without the second factor. It cuts likelihood sharply — and the smaller risk left behind is the <em>residual risk</em>, which still gets monitored.',s:{asset:'Student data + staff logins',threat:'Phishing stealing logins',vuln:'No training, no filtering, no MFA',control:['Add MFA to all staff accounts, so a','stolen password alone cannot log in.']}},
+{k:'risk',tag:'Risk • Controls',q:'Would this control reduce the risk?',a:false,e:'<strong>No.</strong> Ransomware does not care what folders are called — it encrypts whatever it can reach. A control must actually block, prevent or detect <em>this</em> threat: patching, segmentation and separate backups do; renaming things does not.',s:{asset:'File server + all learner work',threat:'Ransomware',vuln:'Unpatched, flat network, backups on it',control:['Rename the shared folders so the','malware cannot find them.']}},
+{k:'risk',tag:'Risk • Controls',q:'Would this control reduce the IMPACT if ransomware hit?',a:true,e:'<strong>Yes — it reduces impact, not likelihood.</strong> Ransomware may still get in, but a separate, offline, tested backup means files can be restored and teaching continues. Good risk answers say <em>which</em> side of the calculation a control changes.',s:{asset:'File server + all learner work',threat:'Ransomware',vuln:'Unpatched, flat network, backups on it',control:['Keep a separate, offline backup copy','and test restoring from it regularly.']}},
+{k:'item',tag:'Risk • Threat or vulnerability?',q:'Is this a vulnerability?',a:true,e:'<strong>Yes.</strong> A <strong>vulnerability</strong> is a weakness a threat can exploit — and an unpatched known flaw is the textbook example. The threat is the thing that could do harm (ransomware, phishing); the vulnerability is the open door it walks through.',s:{word:'Unpatched software',sub:'A known flaw, with no fix applied yet'}},
+{k:'item',tag:'Risk • Threat or vulnerability?',q:'Is ransomware a vulnerability?',a:false,e:'<strong>No — ransomware is a threat.</strong> A threat is something that could cause harm; a vulnerability is the weakness it exploits (unpatched software, weak passwords, untrained staff). Every risk assessment starts: asset → threat → vulnerability → likelihood × impact.',s:{word:'Ransomware',sub:'Malware that encrypts files and demands payment'}}
 ];
-var fPos=0, knownSet={};
-document.getElementById('fTotal').textContent=flashLimit();
-function renderCard(){ if(fPos>=flashLimit()) fPos=0; document.getElementById('fTotal').textContent=flashLimit(); document.getElementById('fFront').textContent=cards[fPos][0]; document.getElementById('fBack').textContent=cards[fPos][1]; document.getElementById('fIdx').textContent=fPos+1; document.getElementById('flash').classList.remove('flipped'); }
-function flipCard(){ document.getElementById('flash').classList.toggle('flipped'); }
-function moveCard(d){ var lim=flashLimit(); fPos=(fPos+d+lim)%lim; renderCard(); }
-function shuffleCards(){ var lim=flashLimit(); var unlocked=cards.slice(0,lim); shuffleArr(unlocked); for(var i=0;i<lim;i++) cards[i]=unlocked[i]; fPos=0; renderCard(); toast('Deck shuffled 🔀 — '+lim+' cards at your level'); }
-function markKnown(){ if(!knownSet[fPos]){ knownSet[fPos]=1; document.getElementById('fKnown').textContent=Object.keys(knownSet).length; addXP(10,'Card mastered'); } moveCard(1); }
-renderCard();
+var snapOrder=[], snapPos=-1, snapScoreVal=0, snapStreakVal=0, snapMaxStreak=0, snapAnswered=false, snapBonusGiven=false;
+function startSnap(){
+  snapOrder=shuffleArr(snapBank.slice()).slice(0,snapLimit());
+  snapPos=0; snapScoreVal=0; snapStreakVal=0; snapMaxStreak=0; snapBonusGiven=false;
+  document.getElementById('snapScore').textContent='0'; document.getElementById('snapStreak').textContent='0';
+  document.getElementById('snapTotal').textContent=snapOrder.length;
+  document.getElementById('snapStartBox').classList.add('hidden'); document.getElementById('snapEndBox').classList.add('hidden'); document.getElementById('snapPlayBox').classList.remove('hidden');
+  renderSnap();
+}
+function renderSnap(){
+  snapAnswered=false; var r=snapOrder[snapPos]; if(!r) return;
+  document.getElementById('snapIdx').textContent=snapPos+1;
+  document.getElementById('snapProg').style.width=(snapPos/snapOrder.length*100)+'%';
+  document.getElementById('snapTag').textContent=r.tag;
+  document.getElementById('snapScene').innerHTML=snapSceneSVG(r);
+  document.getElementById('snapQ').textContent=r.q;
+  var yb=document.getElementById('snapYesBtn'), nb2=document.getElementById('snapNoBtn');
+  yb.className='snap-btn snap-yes'; nb2.className='snap-btn snap-no'; yb.disabled=false; nb2.disabled=false;
+  document.getElementById('snapFeed').className='feedback'; document.getElementById('snapFeed').innerHTML='';
+  var nx=document.getElementById('snapNextBtn'); nx.disabled=true; nx.style.opacity='.5'; nx.textContent='Answer YES or NO first…';
+  var art=document.getElementById('snapPlayBox'); if(art) art.scrollIntoView({block:'nearest'});
+}
+function answerSnap(yes){
+  if(snapAnswered) return; snapAnswered=true;
+  var r=snapOrder[snapPos]; var correct=(yes===r.a);
+  var yb=document.getElementById('snapYesBtn'), nb2=document.getElementById('snapNoBtn');
+  var picked=yes?yb:nb2, other=yes?nb2:yb, rightBtn=r.a?yb:nb2;
+  yb.disabled=true; nb2.disabled=true;
+  if(correct){ picked.classList.add('picked-correct'); other.classList.add('dim'); snapScoreVal++; snapStreakVal++; if(snapStreakVal>snapMaxStreak) snapMaxStreak=snapStreakVal; addXP(10,'Correct call'); if(snapStreakVal===3) toast('🔥 3 in a row — your instincts are getting exam-sharp!'); }
+  else { picked.classList.add('picked-wrong'); rightBtn.classList.add('reveal-correct'); snapStreakVal=0; }
+  document.getElementById('snapScore').textContent=snapScoreVal; document.getElementById('snapStreak').textContent=snapStreakVal;
+  var f=document.getElementById('snapFeed'); f.className='feedback show';
+  f.innerHTML='<span class="snap-verdict">'+(correct?'✅ Correct — the answer is '+(r.a?'YES':'NO')+'.':'❌ Not quite — the answer is '+(r.a?'YES':'NO')+'.')+'</span>'+r.e;
+  var nx=document.getElementById('snapNextBtn'); nx.disabled=false; nx.style.opacity='1'; nx.textContent=snapPos>=snapOrder.length-1?'See my score →':'Next picture →';
+}
+function nextSnap(){
+  if(!snapAnswered){ toast('Make the call first — tap YES or NO.'); return; }
+  snapPos++; if(snapPos>=snapOrder.length){ finishSnap(); return; } renderSnap();
+}
+function finishSnap(){
+  document.getElementById('snapPlayBox').classList.add('hidden'); document.getElementById('snapEndBox').classList.remove('hidden');
+  document.getElementById('snapProg').style.width='100%';
+  var total=snapOrder.length, pct=total? snapScoreVal/total:0;
+  var msg=pct>=0.85?'🏆 <strong>Exam-ready instincts.</strong> You read senders, URLs and risk cards like a responder. Push for the full 50 rounds as you level up.':pct>=0.65?'📸 <strong>Sharp eyes.</strong> Most calls were right — re-read the feedback on the ones you missed: the clue is always in the picture (sender, URL ending, one OFF control, the multiplication).':pct>=0.45?'🔎 <strong>Getting there.</strong> The pattern to learn: check the sender, read the URL from the right, look for the one control that is OFF, and multiply likelihood × impact before you judge. Play again and beat this score.':'🌱 <strong>Every responder starts here.</strong> Replay it slowly and hunt the clue before you tap: Who sent it? Where does the link really go? What is the one weakness? The feedback after every round is the revision — read it, then go again.';
+  document.getElementById('snapEndTitle').textContent='Game over — you called '+snapScoreVal+' / '+total+' correctly.';
+  document.getElementById('snapEndDetail').innerHTML=msg+'<br><strong>Best streak:</strong> '+snapMaxStreak+' in a row. These 50 pictures cover phishing, smishing, real-vs-fake websites, threats, controls, incident response and risk assessment — the judgement calls behind almost every Unit 11 scenario question.';
+  if(!snapBonusGiven){ snapBonusGiven=true; if(pct>=0.8) addXP(30,'Cyber Snap cleared'); else if(pct>=0.5) addXP(10,'Cyber Snap finished'); }
+}
 
 /* ---------- ORDER GAME ---------- */
 var orderItems=["Isolate the infected computers from the network","Report the incident & activate the response plan","Remove the malware & patch the vulnerability","Restore systems from clean backups & monitor","Hold a post-incident review & update the plan","Detect unusual activity & confirm it's a real incident"];
@@ -1580,17 +1958,111 @@ function answerS(btn,i,s){
 function nextScenario(){ sPos=(sPos+1)%scenarios.length; renderScenario(); }
 renderScenario();
 
-/* ---------- WORKED EXAMPLE: WORK ONE OUT WITH ME ---------- */
-var workedPos=0;
-function nextWorked(){
-  var steps=document.querySelectorAll('[data-workit]');
-  if(workedPos>=steps.length){ toast('Worked example complete — now try Game 5 yourself!'); return; }
-  steps[workedPos].classList.add('show'); workedPos++;
-  var c=document.getElementById('workitCount'); if(c) c.textContent='Step '+workedPos+' / '+steps.length+' revealed';
-  var b=document.getElementById('workitBtn'); if(b) b.textContent=workedPos>=steps.length?'✓ Finished — now try Game 5 ↓':'Next step →';
-  if(workedPos===steps.length) addXP(10,'Worked a risk example');
+/* ---------- CYBER OPS: YOUR FIRST SHIFT SIMULATOR ---------- */
+function jumpToGames(){
+  var el=document.getElementById('gamesStart'); if(!el) return;
+  var reduce=false; try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  el.scrollIntoView({behavior: reduce?'auto':'smooth', block:'start'});
 }
-function resetWorked(){ workedPos=0; document.querySelectorAll('[data-workit]').forEach(function(s){s.classList.remove('show')}); var c=document.getElementById('workitCount'); if(c) c.textContent='Step 0 / 5 revealed'; var b=document.getElementById('workitBtn'); if(b) b.textContent='Next step →'; }
+var opsBank=[
+ {time:"09:04",log:"ALERT: 30 staff receive a fake \u2018mailbox full — log in here\u2019 email. 2 staff have already clicked.",event:"🚨 09:04 — Phishing wave. Thirty staff get a convincing fake login email and two have already clicked the link. What do you do first?",actions:[
+   {t:"Isolate the two clicked accounts, warn all staff not to click, and preserve the email as evidence",pts:2,fx:{c:25,h:5,e:20},out:"Textbook. You contained the compromised accounts, stopped more clicks, and kept the evidence — that is Detect → Report → Contain in one move."},
+   {t:"Delete the email from every inbox and move on",pts:1,fx:{c:10,h:0,e:-10},out:"Partly right — fewer people can click now. But the two accounts that already clicked are still compromised, and you just deleted your evidence."},
+   {t:"Reply to the sender to check if it is genuine, and wait to see what happens",pts:0,fx:{c:-10,h:-15,e:0},out:"That gives the attacker time — and tells them the address is live. The two clicked accounts stay compromised while the attack spreads."}]},
+ {time:"09:17",log:"ALERT: Workstation WS-014 is encrypting files. Ransom note on screen. Still connected to Wi-Fi.",event:"💻 09:17 — Ransomware is encrypting files on workstation WS-014, and it is still on the network. Your first move?",actions:[
+   {t:"Disconnect and isolate WS-014 from the network immediately",pts:2,fx:{c:30,h:10,e:10},out:"Exactly right. Isolation (containment) stops the ransomware reaching shared files and other machines while you investigate."},
+   {t:"Leave it connected and run an antivirus scan on it",pts:1,fx:{c:5,h:-10,e:0},out:"A scan is too slow while it is still connected — the ransomware keeps spreading to shared drives in the meantime. Isolate first, scan second."},
+   {t:"Pay the ransom quickly so lessons can restart",pts:0,fx:{c:-15,h:-20,e:-5},out:"Never the first move: payment does not guarantee the key, marks you as a payer, and the machine is still infected and connected."}]},
+ {time:"09:31",log:"MANAGER: \u2018Wipe WS-014 clean right now so we can use it again.\u2019",event:"🧾 09:31 — Your manager wants the infected laptop wiped clean straight away so it can be reused. What do you do?",actions:[
+   {t:"Preserve it first — image the drive and save the logs, with a chain of custody, then wipe it",pts:2,fx:{c:5,h:5,e:30},out:"Right call. Evidence and logs may be needed for the investigation, the ICO, insurers or the police — wiping first destroys all of it and breaks the chain of custody."},
+   {t:"Take a few screenshots of the ransom note, then wipe it",pts:1,fx:{c:0,h:5,e:10},out:"Better than nothing — but screenshots are not forensic evidence. Logs and a drive image are what investigators actually need."},
+   {t:"Wipe it immediately, as asked",pts:0,fx:{c:0,h:10,e:-30},out:"The laptop is usable again — but every log and trace of how the attacker got in is gone, so you cannot prove what data was taken or stop it happening again."}]},
+ {time:"09:48",log:"INBOX: A parent and a local reporter are asking if student data has been stolen.",event:"📰 09:48 — Parents and a reporter are asking whether student personal data has been stolen. You do not know yet. What do you do?",actions:[
+   {t:"Tell leadership and comms what is confirmed so far, prepare an honest holding statement, and start the ICO 72-hour clock check",pts:2,fx:{c:5,h:5,e:15},out:"Spot on. Honest, confirmed facts only — and if personal data is involved, the ICO must be notified within 72 hours of becoming aware."},
+   {t:"Say \u2018no comment\u2019 to everyone until it is all over",pts:1,fx:{c:0,h:-5,e:5},out:"Safe, but silence lets rumours fill the gap. A short honest holding statement protects trust while you confirm the facts."},
+   {t:"Announce \u2018no data was taken\u2019 to reassure everyone",pts:0,fx:{c:-5,h:-10,e:-15},out:"You guessed in public. If data WAS taken, that statement destroys trust and makes the legal position far worse. Only say what you have verified."}]},
+ {time:"10:20",log:"UPDATE: Attack contained. Backups (separate copy) are available. Systems ready for recovery.",event:"🔧 10:20 — The attack is contained and a separate, tested backup is available. How do you bring the network back?",actions:[
+   {t:"Restore from the tested backup, patch the way in, and force password resets with MFA before reconnecting everyone",pts:2,fx:{c:15,h:30,e:5},out:"Full-marks recovery: clean restore, the vulnerability closed, and stolen passwords made useless with resets + MFA — so the same attack cannot walk straight back in."},
+   {t:"Restore from backup and reconnect everyone, and patch when there is time",pts:1,fx:{c:-5,h:15,e:0},out:"Systems are back — but the open door the attacker used is still open. Expect a repeat visit. Patch and reset credentials as part of recovery, not after it."},
+   {t:"Reconnect everything at once to save time, including WS-014",pts:0,fx:{c:-20,h:-10,e:-5},out:"You just reconnected an infected machine to a clean network. The incident starts again — recovery only counts when it is safe and verified."}]},
+ {time:"11:05",log:"REPORT: Unlabelled USB sticks found in the car park — again.",event:"💾 11:05 — Unlabelled USB sticks have been left in the car park, and classroom PCs accept any USB device. What do you do?",actions:[
+   {t:"Do not plug them in — hand them to IT, restrict USB storage devices, and remind staff and students about baiting",pts:2,fx:{c:20,h:5,e:15},out:"Classic baiting, handled properly: the route in is blocked and people are warned. A found USB is never \u2018checked\u2019 by plugging it in."},
+   {t:"Put the sticks in lost property in case someone claims them",pts:1,fx:{c:0,h:0,e:0},out:"Nobody gets infected today — but the sticks stay in circulation and USB ports stay wide open, so the trap is still set."},
+   {t:"Plug one into a classroom PC to see what is on it",pts:0,fx:{c:-20,h:-20,e:-5},out:"That is exactly what baiting relies on: curiosity. The stick could install malware the moment it is plugged in."}]},
+ {time:"11:40",log:"AUDIT: An admin account belonging to a leaver (left 3 months ago) is still active, with full access.",event:"🔑 11:40 — An audit finds a leaver's admin account is still active with full access to the customer database. What do you do?",actions:[
+   {t:"Disable the account now, apply least privilege to the rest, and review its access logs",pts:2,fx:{c:25,h:5,e:15},out:"Exactly: the route in is closed, privileges are tightened, and the logs tell you whether the account was ever used after they left."},
+   {t:"Just change the account password and leave it active",pts:1,fx:{c:10,h:0,e:5},out:"Better — but a dormant full-admin account should not exist at all. Disable it, and fix the leavers process that left it behind."},
+   {t:"Leave it — they were a trusted member of staff",pts:0,fx:{c:-15,h:-5,e:-10},out:"Trust is not a control. Anyone who learns that password — not just the leaver — has full admin access, and nobody is watching the logs."}]}
+];
+var opsOrder=[], opsPos=0, opsScore=0, opsAnswered=false, opsMeters={c:20,h:75,e:30}, opsXPgiven=false;
+function opsClamp(v){ return Math.max(0,Math.min(100,v)); }
+function updateOpsMeters(){
+  opsMeters.c=opsClamp(opsMeters.c); opsMeters.h=opsClamp(opsMeters.h); opsMeters.e=opsClamp(opsMeters.e);
+  var cb=document.getElementById('opsContainBar'), hb=document.getElementById('opsHealthBar'), eb=document.getElementById('opsEvidenceBar');
+  if(cb) cb.style.width=opsMeters.c+'%'; if(hb) hb.style.width=opsMeters.h+'%'; if(eb) eb.style.width=opsMeters.e+'%';
+  var cv=document.getElementById('opsContainVal'), hv=document.getElementById('opsHealthVal'), ev=document.getElementById('opsEvidenceVal');
+  if(cv) cv.textContent=opsMeters.c+'%'; if(hv) hv.textContent=opsMeters.h+'%'; if(ev) ev.textContent=opsMeters.e+'%';
+}
+function opsLogLine(text,cls){
+  var log=document.getElementById('opsLog'); if(!log) return;
+  var d=document.createElement('div'); d.className='ops-log-line'+(cls?' '+cls:''); d.textContent='> '+text; log.appendChild(d); log.scrollTop=log.scrollHeight;
+}
+function startOps(){
+  opsOrder=shuffleArr(opsBank.slice()).slice(0,5); opsPos=0; opsScore=0; opsXPgiven=false; opsMeters={c:20,h:75,e:30}; updateOpsMeters();
+  var log=document.getElementById('opsLog'); if(log) log.innerHTML='';
+  opsLogLine('Shift started. You are the responder on duty.','dim');
+  document.getElementById('opsStartBox').classList.add('hidden'); document.getElementById('opsEndBox').classList.add('hidden'); document.getElementById('opsPlayBox').classList.remove('hidden');
+  var clock=document.getElementById('opsClock'); if(clock) clock.textContent='Shift: LIVE 🔴';
+  renderOps();
+}
+function renderOps(){
+  opsAnswered=false; var ev=opsOrder[opsPos]; if(!ev) return;
+  opsLogLine(ev.log,'warn');
+  document.getElementById('opsProgress').textContent='Decision '+(opsPos+1)+' of '+opsOrder.length+'  •  Score '+opsScore+' / '+(opsOrder.length*2);
+  document.getElementById('opsEvent').textContent=ev.event;
+  document.getElementById('opsFeed').className='feedback'; document.getElementById('opsFeed').innerHTML='';
+  var nb=document.getElementById('opsNextBtn'); nb.disabled=true; nb.style.opacity='.5'; nb.textContent='Choose an action first…';
+  var box=document.getElementById('opsActions'); box.innerHTML='';
+  var acts=shuffleArr(ev.actions.map(function(a,i){ return {t:a.t,pts:a.pts,fx:a.fx,out:a.out,orig:i}; }));
+  acts.forEach(function(a,idx){
+    var b=document.createElement('button'); b.className='ops-action';
+    b.innerHTML='<span class="ops-key">'+(idx+1)+'</span><span></span>'; b.querySelector('span:last-child').textContent=a.t;
+    b.onclick=function(){ pickOps(b,a,acts); };
+    box.appendChild(b);
+  });
+  var play=document.getElementById('opsPlayBox'); if(play) play.scrollIntoView({block:'nearest'});
+}
+function pickOps(btn,a,acts){
+  if(opsAnswered) return; opsAnswered=true;
+  opsScore+=a.pts; opsMeters.c+=a.fx.c; opsMeters.h+=a.fx.h; opsMeters.e+=a.fx.e; updateOpsMeters();
+  var btns=document.querySelectorAll('#opsActions .ops-action');
+  acts.forEach(function(x,i){ if(!btns[i]) return; if(x.pts===2) btns[i].classList.add('correct'); else if(x!==a) btns[i].classList.add('dim'); });
+  if(a.pts===1) btn.classList.add('okay'); if(a.pts===0) btn.classList.add('wrong');
+  var head=a.pts===2?'✅ <strong>Best call.</strong> ':a.pts===1?'🟡 <strong>Partly right.</strong> ':'❌ <strong>That makes it worse.</strong> ';
+  var fxText='Containment '+(a.fx.c>=0?'+':'')+a.fx.c+'  •  Network health '+(a.fx.h>=0?'+':'')+a.fx.h+'  •  Evidence '+(a.fx.e>=0?'+':'')+a.fx.e;
+  var f=document.getElementById('opsFeed'); f.className='feedback show'; f.innerHTML=head+a.out+'<br><span style="color:#a9c6d1">'+fxText+'</span>';
+  opsLogLine((a.pts===2?'Good call: ':a.pts===1?'Partial: ':'Bad call: ')+a.out, a.pts===2?'good':a.pts===0?'warn':'');
+  document.getElementById('opsProgress').textContent='Decision '+(opsPos+1)+' of '+opsOrder.length+'  •  Score '+opsScore+' / '+(opsOrder.length*2);
+  var nb=document.getElementById('opsNextBtn'); nb.disabled=false; nb.style.opacity='1'; nb.textContent=opsPos>=opsOrder.length-1?'Finish my shift →':'Next alert →';
+}
+function nextOps(){
+  if(!opsAnswered){ toast('Choose an action first — tap what you would do.'); return; }
+  opsPos++; if(opsPos>=opsOrder.length){ finishOps(); return; } renderOps();
+}
+function finishOps(){
+  document.getElementById('opsPlayBox').classList.add('hidden'); document.getElementById('opsEndBox').classList.remove('hidden');
+  var clock=document.getElementById('opsClock'); if(clock) clock.textContent='Shift: complete ✓';
+  var max=opsOrder.length*2, avg=Math.round((opsMeters.c+opsMeters.h+opsMeters.e)/3);
+  var rank, msg;
+  if(opsScore>=9&&avg>=60){ rank='🏆 Incident Commander'; msg='Outstanding shift. You contained fast, protected evidence and recovered safely — that is the full incident response cycle, done like a professional.'; }
+  else if(opsScore>=7){ rank='🛡️ Cyber Responder'; msg='A strong shift. Your instincts are right — isolate first, preserve evidence, communicate honestly. A little more care on the amber choices and you are exam-ready.'; }
+  else if(opsScore>=5){ rank='🔎 Trainee Analyst'; msg='Solid start — you made several professional calls. Replay the shift and look for the pattern: contain, preserve, verify, then recover.'; }
+  else { rank='🌱 First Shift Complete'; msg='Every responder starts here — and finishing the shift is how you learn. Replay it: isolate first, never destroy evidence, never guess in public, and only recover when it is safe.'; }
+  document.getElementById('opsEndTitle').innerHTML='Shift over — you scored '+opsScore+' / '+max+'.';
+  document.getElementById('opsEndDetail').innerHTML='<span class="ops-end-rank">'+rank+'</span>'+msg+'<br><strong>Final meters:</strong> Containment '+opsMeters.c+'%  •  Network health '+opsMeters.h+'%  •  Evidence saved '+opsMeters.e+'%.<br>Those five decisions — phishing, ransomware, evidence, communication, recovery — are the backbone of Unit 11 exam scenarios. Now build the marks underneath them in the games below.';
+  opsLogLine('Shift complete. Score '+opsScore+' / '+max+' — '+rank,'good');
+  if(!opsXPgiven){ opsXPgiven=true; addXP(opsScore>=7?40:opsScore>=5?25:10,'Shift complete'); }
+}
 
 /* ---------- GAME 5: RISK ASSESSOR ---------- */
 var raBank=[
@@ -1754,7 +2226,7 @@ function finishRush(){
   if(rushScoreVal>=(rushBestScore||0)){ rushBestScore=rushScoreVal; }
   if(rushBest===null||secs<rushBest) rushBest=secs;
   document.getElementById('rushPlayBox').classList.add('hidden'); document.getElementById('rushResultBox').classList.remove('hidden');
-  var msg=rushScoreVal>=9?'🏆 Risk Rush champion! You can work out a matrix without thinking — that is exam-ready.':rushScoreVal>=7?'⚡ Fast and mostly right — one more run and this will feel automatic in the exam.':rushScoreVal>=5?'Good — you are getting the method. Replay and say “L × I = …” out loud every round.':'Keep going — go back to the worked example above, then try again slowly. The method is: find the Likelihood row, find the Impact column, multiply.';
+  var msg=rushScoreVal>=9?'🏆 Risk Rush champion! You can work out a matrix without thinking — that is exam-ready.':rushScoreVal>=7?'⚡ Fast and mostly right — one more run and this will feel automatic in the exam.':rushScoreVal>=5?'Good — you are getting the method. Replay and say “L × I = …” out loud every round.':'Keep going — try again slowly. The method is: find the Likelihood row, find the Impact column, multiply. Game 5 above walks you through real cases with clues if you want more practice.';
   document.getElementById('rushResultText').textContent='Finished: '+rushScoreVal+' / 10 in '+rushFmt(secs)+'.';
   document.getElementById('rushResultDetail').innerHTML=msg+'<br><strong>Your exam sentence every time:</strong> “Likelihood is [low/medium/high] and impact is [low/medium/high], so [L] × [I] = [score], meaning the overall risk is [level].”';
   if(rushScoreVal>=7) addXP(40,'Risk Rush cleared');
