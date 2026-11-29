@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>BTEC IT Unit 11 — Cyber Security & Incident Management</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- No external fonts or downloads: the page uses fonts already on the device,
+     so it opens for anyone on any platform with nothing to log into or load. -->
 <style>
 :root{
   --bg:#f2f6f8; --surface:#ffffff; --surface2:#e8eff2; --ink:#0b1c26; --muted:#526a77; --line:#d3dee3;
@@ -20,9 +20,9 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}
-.mono{font-family:"JetBrains Mono",monospace}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+h1,h2,h3{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.15;margin:0}
+.mono{font-family:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace}
 a{color:var(--accent)}
 button,[role="button"],select,summary{ min-height:44px; }
 button{font:inherit;cursor:pointer}
@@ -31,13 +31,70 @@ img{max-width:100%;display:block}
 /* NAV */
 .topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;border-bottom:3px solid var(--teal)}
 .topbar-inner{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font-family:Sora;font-weight:800;letter-spacing:.02em}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:800;letter-spacing:.02em}
 .logo-badge{width:40px;height:40px;background:var(--teal);color:#04201c;display:grid;place-items:center;border-radius:10px;font-size:20px}
-.nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
-.nav a{color:#cfe8ee;text-decoration:none;padding:10px 12px;border-radius:999px;font-size:.92rem;font-weight:600}
+.nav{margin-left:auto;display:flex;gap:4px;flex-wrap:nowrap;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:#cfe8ee;text-decoration:none;padding:10px 12px;border-radius:999px;font-size:.92rem;font-weight:600;white-space:nowrap;flex:0 0 auto;display:inline-flex;align-items:center}
 .nav a:hover{background:rgba(255,255,255,.12);color:#fff}
 .xp-pill{background:#122f45;border:1px solid #2a5a74;color:#fff;padding:8px 12px;border-radius:999px;font-size:.85rem}
 .xp-pill b{color:#ffd166}
+.xp-pill-wrap{display:flex;flex-direction:column;gap:5px;min-width:210px}
+.xp-bar{height:7px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden}
+.xp-bar i{display:block;height:100%;background:#00d9c0;width:0;transition:width .4s}
+.xp-next{font-size:.74rem;color:#a9c6d1;line-height:1.2}
+
+/* JOURNEY / LEVELS */
+.journey{background:var(--surface);border:2px solid var(--teal);border-radius:20px;padding:22px;box-shadow:var(--card-shadow)}
+.journey-top{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+@media(max-width:760px){.journey-top{grid-template-columns:1fr}}
+.journey h2{font-size:clamp(1.45rem,3vw,1.9rem);margin-bottom:8px}
+.journey p{color:var(--muted);margin:0}
+.name-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.name-input{flex:1;min-width:180px;padding:13px 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:600}
+.level-hero{background:var(--navy);color:#fff;border-radius:16px;padding:18px}
+.level-hero .big-level{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:2rem;line-height:1;display:block}
+.level-hero .lvl-title{color:#7ef0dd;font-weight:800;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+.journey-bar{height:12px;background:rgba(255,255,255,.16);border-radius:999px;overflow:hidden;margin:12px 0 8px}
+.journey-bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .5s}
+.journey-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.jstat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:10px;text-align:center}
+.jstat b{display:block;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:1.05rem}
+.jstat span{font-size:.76rem;color:#a9c6d1}
+.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+@media(max-width:860px){.roadmap{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.roadmap{grid-template-columns:1fr}}
+.lvl-card{border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--surface)}
+.lvl-card.current{border-color:var(--teal);background:var(--surface2)}
+.lvl-card.done{border-color:var(--green)}
+.lvl-card.locked{opacity:.78}
+.lvl-card .lvl-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
+.lvl-card h3{font-size:.98rem}
+.lvl-card p{font-size:.86rem;color:var(--muted);margin:0}
+.lvl-badge{font-size:.72rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:var(--surface2);color:var(--muted);white-space:nowrap}
+.lvl-card.current .lvl-badge{background:var(--teal);color:#03211d}
+.lvl-card.done .lvl-badge{background:var(--green);color:#fff}
+.mission-list{display:grid;gap:8px;margin-top:12px}
+.mission-item{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left}
+.mission-item.done{opacity:.75;border-color:var(--green)}
+.mission-item span{font-weight:600;font-size:.94rem}
+.mission-item button{flex:0 0 auto}
+.level-up-banner{display:none;margin-top:14px;background:#e6f7f3;border:2px solid var(--green);color:#064e42;border-radius:14px;padding:14px 16px;font-weight:700}
+.level-up-banner.show{display:block}
+@media(prefers-color-scheme:dark){.level-up-banner{background:#0a2e28;color:#dffcf4}}
+.next-rewards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media(max-width:860px){.next-rewards{grid-template-columns:1fr}}
+.next-card{border:2px dashed var(--teal);border-radius:14px;padding:14px;background:var(--surface)}
+.next-card .nr-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
+.next-card h4{font-size:.95rem;margin:0;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+.next-card p{font-size:.86rem;color:var(--muted);margin:0}
+.next-card .nr-xp{font-size:.74rem;font-weight:900;letter-spacing:.04em;color:var(--accent);white-space:nowrap}
+.lvl-card.legend{border-style:dashed;border-color:var(--amber)}
+.lvl-card.legend.current{border-color:var(--amber);background:#fff7e0}
+@media(prefers-color-scheme:dark){.lvl-card.legend.current{background:#2e2507}}
+.always-next{margin-top:12px;background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.always-next strong{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+.always-next span{color:#c7dde5;font-size:.92rem}
 
 /* HERO */
 .hero{background:var(--navy);color:#fff;overflow:hidden}
@@ -56,7 +113,7 @@ img{max-width:100%;display:block}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 24px}
 @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
 .stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px}
-.stat b{font-family:Sora;font-size:1.35rem;display:block}
+.stat b{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:1.35rem;display:block}
 .stat span{font-size:.82rem;color:#a9c6d1}
 .hero-img{border-radius:18px 18px 0 0;overflow:hidden;border:1px solid rgba(255,255,255,.15);border-bottom:0}
 .hero-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
@@ -74,7 +131,7 @@ section{padding:42px 0 8px}
 .section-head{margin-bottom:18px}
 .section-head h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:8px}
 .section-head p{color:var(--muted);max-width:72ch;margin:0}
-.label{font-family:"JetBrains Mono";font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:8px}
+.label{font-family:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:8px}
 
 /* AIMS */
 .aims{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -82,7 +139,7 @@ section{padding:42px 0 8px}
 @media(max-width:520px){.aims{grid-template-columns:1fr}}
 .aim{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--card-shadow);text-align:left;width:100%}
 .aim:hover{border-color:var(--teal)}
-.aim .letter{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:Sora;font-weight:800;font-size:1.2rem;color:#fff;margin-bottom:10px}
+.aim .letter{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:1.2rem;color:#fff;margin-bottom:10px}
 .aim h3{font-size:1.02rem;margin-bottom:6px}
 .aim p{font-size:.92rem;color:var(--muted);margin:0}
 
@@ -96,7 +153,7 @@ section{padding:42px 0 8px}
 .panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
 @media(max-width:720px){.panel-grid{grid-template-columns:1fr}}
 .mini{background:var(--surface2);border-radius:14px;padding:16px}
-.mini h4{margin:0 0 8px;font-family:Sora;font-size:.98rem}
+.mini h4{margin:0 0 8px;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:.98rem}
 .mini ul{margin:0;padding-left:18px}
 .mini li{margin:5px 0}
 .callout{border-radius:14px;padding:16px;margin-top:16px;background:#fff7e0;border:1px solid #f0d48a;color:#5c4300}
@@ -110,7 +167,7 @@ section{padding:42px 0 8px}
 @media(max-width:520px){.timeline{grid-template-columns:repeat(2,1fr)}}
 .stage{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:left;width:100%}
 .stage.active{border-color:var(--teal);background:var(--surface2)}
-.stage .num{font-family:"JetBrains Mono";font-weight:700;color:var(--accent);font-size:.8rem}
+.stage .num{font-family:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;font-weight:700;color:var(--accent);font-size:.8rem}
 .stage h3{font-size:.95rem;margin:6px 0 4px}
 .stage p{font-size:.82rem;color:var(--muted);margin:0}
 .stage-detail{margin-top:12px}
@@ -145,7 +202,7 @@ section{padding:42px 0 8px}
 .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 .face.front{background:#0f2d42;border:1px solid #2a526b;color:#fff}
 .face.back{background:var(--teal);color:#03211d;transform:rotateY(180deg)}
-.face b{font-size:1.3rem;font-family:Sora}
+.face b{font-size:1.3rem;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
 .face p{max-width:46ch}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .row .btn{flex:1;justify-content:center}
@@ -175,7 +232,7 @@ section{padding:42px 0 8px}
 @media(max-width:860px){.glossary{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){.glossary{grid-template-columns:1fr}}
 .term{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
-.term b{font-family:Sora}
+.term b{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
 .term p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
 .plan{background:var(--navy);color:#fff;border-radius:20px;padding:22px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
 @media(max-width:720px){.plan{grid-template-columns:1fr}}
@@ -194,22 +251,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:820px){.risk-steps{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.risk-steps{grid-template-columns:1fr}}
 .risk-step{background:var(--surface2);border-radius:14px;padding:14px}
-.risk-step b{font-family:Sora;display:block;margin-bottom:4px}
+.risk-step b{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;display:block;margin-bottom:4px}
 .risk-step span{font-size:.9rem;color:var(--muted)}
-.risk-step .n{font-family:"JetBrains Mono";color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.1em}
+.risk-step .n{font-family:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.1em}
 .formula{background:var(--navy);color:#fff;border-radius:14px;padding:16px;margin-top:14px;text-align:center}
-.formula strong{font-family:"JetBrains Mono";font-size:1.05rem;color:#7ef0dd}
+.formula strong{font-family:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;font-size:1.05rem;color:#7ef0dd}
 .sentence-box{background:#fff7e0;border:1px solid #f0d48a;color:#5c4300;border-radius:14px;padding:16px;margin-top:12px;font-size:.94rem}
 @media(prefers-color-scheme:dark){.sentence-box{background:#2e2507;border-color:#6b5516;color:#ffe9a8}}
 .matrix{border-collapse:separate;border-spacing:4px;width:100%;margin-top:10px}
 .matrix th,.matrix td{border-radius:10px;padding:10px;text-align:center;font-size:.85rem;font-weight:700}
-.matrix th{background:var(--surface2);color:var(--muted);font-family:Sora}
+.matrix th{background:var(--surface2);color:var(--muted);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
 .matrix td.low{background:#dff5ec;color:#065f46}.matrix td.med{background:#fff1c9;color:#6b4e00}.matrix td.high{background:#ffe0c2;color:#7a3a00}.matrix td.crit{background:#ffd9d2;color:#7a160c}
 .rate-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 @media(max-width:640px){.rate-row{grid-template-columns:1fr}}
 .rate-group{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px}
 .game.light .rate-group{background:var(--surface2);border-color:var(--line)}
-.rate-group h4{margin:0 0 8px;font-family:Sora;font-size:.95rem}
+.rate-group h4{margin:0 0 8px;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:.95rem}
 .rate-btns{display:flex;gap:8px;flex-wrap:wrap}
 .rate-btn{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px;font-weight:800}
 .game:not(.light) .rate-btn{background:#0f2d42;color:#fff;border-color:#2a526b}
@@ -218,7 +275,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:640px){.ra-breakdown{grid-template-columns:1fr}}
 .ra-breakdown div{background:rgba(255,255,255,.07);border-radius:10px;padding:10px;font-size:.88rem}
 .game.light .ra-breakdown div{background:var(--surface2)}
-.ra-breakdown b{display:block;font-family:Sora;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.ra-breakdown b{display:block;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
 .builder-item{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;font-weight:600}
 .builder-item.picked{border-color:var(--teal);background:var(--surface2)}
 .builder-tag{flex:0 0 auto;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--navy);color:#fff;border-radius:999px;padding:5px 8px;margin-top:2px}
@@ -234,7 +291,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .practice-hero p{color:#c7dde5;margin:0}
 .practice-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .pstat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px;text-align:center}
-.pstat b{font-family:Sora;font-size:1.3rem;display:block;color:#fff}
+.pstat b{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:1.3rem;display:block;color:#fff}
 .pstat span{font-size:.8rem;color:#a9c6d1}
 .pfilters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .pfilter{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 14px;border-radius:999px;font-weight:700}
@@ -249,15 +306,47 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .badge-time{background:var(--surface2);color:var(--muted)}
 @media(prefers-color-scheme:dark){.badge-aim{background:#0a2e28;color:#7ef0dd}.badge-marks{background:#3a2f08;color:#ffe9a8}.badge-cmd{background:#122a3c;color:#bcd7ea}}
 .scenario-box{background:var(--surface2);border-radius:14px;padding:16px;margin-bottom:14px;font-size:.97rem}
-.scenario-box strong{font-family:Sora}
-.pq-question{font-size:1.18rem;font-weight:700;line-height:1.45;font-family:Sora;margin:6px 0 14px}
-.answer-box{width:100%;min-height:170px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:14px 16px;font:inherit;line-height:1.6;resize:vertical}
+.scenario-box strong{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+.pq-question{font-size:1.18rem;font-weight:700;line-height:1.45;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;margin:6px 0 14px}
+.answer-box{width:100%;min-height:170px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:14px 16px;font:inherit;line-height:1.6;resize:vertical}
 .answer-box:focus{outline:3px solid rgba(0,180,162,.35);border-color:var(--teal)}
+.answer-box.is-wrong{border-color:var(--red);background:#fff5f3}
+.answer-box.is-partial{border-color:var(--amber);background:#fffaf0}
+.answer-box.is-good{border-color:var(--green);background:#f2fbf6}
+@media(prefers-color-scheme:dark){.answer-box.is-wrong{background:#2b100d}.answer-box.is-partial{background:#2e2507}.answer-box.is-good{background:#0a2e20}}
+.answer-status{font-weight:800;font-size:.94rem;margin-top:8px;display:none}
+.answer-status.show{display:block}
+.answer-status.bad{color:#b42318}.answer-status.mid{color:#8a5a00}.answer-status.good{color:#067647}
+@media(prefers-color-scheme:dark){.answer-status.bad{color:#ffb4a8}.answer-status.mid{color:#ffe9a8}.answer-status.good{color:#7ef0b2}}
+.pq-check{margin-top:16px;border-radius:14px;padding:18px;display:none;border:2px solid var(--line)}
+.pq-check.show{display:block}
+.pq-check.bad{background:#fff1f0;border-color:#e94f37;color:#4a120b}
+.pq-check.mid{background:#fff7e0;border-color:#f0d48a;color:#5c4300}
+.pq-check.good{background:#e6f7f3;border-color:#1a9e6b;color:#064e42}
+@media(prefers-color-scheme:dark){.pq-check.bad{background:#2b100d;color:#ffd9d2}.pq-check.mid{background:#2e2507;color:#ffe9a8}.pq-check.good{background:#0a2e28;color:#dffcf4}}
+.pq-check h4{margin:0 0 6px;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:1.08rem}
+.pq-verdict{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:1.15rem;font-weight:800;margin:4px 0 8px}
+.check-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.check-list li{border-radius:10px;padding:11px 12px;display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.07);color:var(--ink)}
+@media(prefers-color-scheme:dark){.check-list li{background:rgba(255,255,255,.06);color:var(--ink)}}
+.check-list li .ic{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;font-size:.9rem}
+.check-list li.got .ic{background:var(--green)}
+.check-list li.missed .ic{background:var(--red)}
+.check-list li.missed{border-color:rgba(233,79,55,.45)}
+.check-list li small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+.wrong-flag{background:#6b1a12;color:#ffe0d6;border-radius:10px;padding:11px 12px;margin-top:10px;font-weight:700}
+.mark-points li.got{border-color:rgba(26,158,107,.5)}
+.mark-points li.missed{border-color:rgba(233,79,55,.55);background:#fff1f0}
+@media(prefers-color-scheme:dark){.mark-points li.missed{background:#2b100d}}
+.mark-points li.got::before{content:"✓";color:var(--green)}
+.mark-points li.missed::before{content:"✗";color:var(--red)}
+.mark-points li .tag{margin-left:auto;flex:0 0 auto;font-size:.72rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase}
+.mark-points li.got .tag{color:var(--green)}.mark-points li.missed .tag{color:var(--red)}
 .word-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.88rem;margin:8px 0 0}
 .mark-guide{margin-top:16px;border-radius:14px;padding:18px;background:#e6f7f3;border:1px solid #9adfd2;color:#123b34;display:none}
 .mark-guide.show{display:block}
 @media(prefers-color-scheme:dark){.mark-guide{background:#0a2e28;border-color:#17594d;color:#dffcf4}}
-.mark-guide h4{margin:0 0 8px;font-family:Sora}
+.mark-guide h4{margin:0 0 8px;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
 .mark-points{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
 .mark-points li{background:rgba(255,255,255,.65);border:1px solid rgba(0,0,0,.06);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start}
 @media(prefers-color-scheme:dark){.mark-points li{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}}
@@ -268,19 +357,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .self-mark.show{display:block}
 .self-mark .row{margin-top:8px}
 .timer-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px}
-.timer-display{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:1.1rem}
+.timer-display{font-family:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;font-weight:700;font-size:1.1rem}
 
 /* SCORE CHECK — 100 QUESTION AUTO-MARKED TEST */
 .sc-panel{background:var(--navy);color:#eaf6f8;border-radius:22px;padding:22px;margin-bottom:18px;border:2px solid var(--teal);box-shadow:var(--card-shadow)}
 .sc-panel h3{font-size:1.45rem;color:#fff;margin-bottom:6px}
 .sc-panel p.sub{color:#a9c6d1;margin:0 0 14px}
-.sc-label{font-family:"JetBrains Mono";font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#7ef0dd;font-weight:700;margin:14px 0 8px}
+.sc-label{font-family:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#7ef0dd;font-weight:700;margin:14px 0 8px}
 .sc-choices{display:flex;gap:8px;flex-wrap:wrap}
 .sc-choice{border:2px solid #2a526b;background:#0f2d42;color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;min-width:56px}
 .sc-choice.sel{background:var(--teal);color:#03211d;border-color:var(--teal)}
 .sc-choice.small{min-width:auto;font-size:.92rem}
 .sc-qbox{background:#0f2d42;border:1px solid #2a526b;border-radius:16px;padding:18px;margin-top:14px}
-.sc-qtext{font-size:1.12rem;font-weight:700;line-height:1.45;font-family:Sora;color:#fff;margin:8px 0 14px}
+.sc-qtext{font-size:1.12rem;font-weight:700;line-height:1.45;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:#fff;margin:8px 0 14px}
 .sc-opt{width:100%;text-align:left;padding:14px;border-radius:12px;border:2px solid #2a526b;background:#081a26;color:#fff;font-weight:600;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start}
 .sc-opt:hover{border-color:var(--teal)}
 .sc-opt.correct{background:#0f5132!important;border-color:#2ecc71!important}
@@ -292,12 +381,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .sc-feedback.good{background:#0f5132;color:#d1fae5;border:1px solid #2ecc71}
 .sc-feedback.bad{background:#451a14;color:#ffe0d6;border:1px solid #e94f37}
 .sc-result-hero{background:#fff;border-radius:16px;padding:20px;color:#0b1c26;text-align:center;margin-top:16px}
-.sc-result-hero b.big{font-family:Sora;font-size:2.6rem;display:block;line-height:1}
+.sc-result-hero b.big{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:2.6rem;display:block;line-height:1}
 .sc-review{display:grid;gap:10px;margin-top:14px}
 .sc-review-item{background:#fff;color:#0b1c26;border-radius:14px;padding:16px;border-left:6px solid #ccc;text-align:left}
 .sc-review-item.right{border-left-color:#1a9e6b}
 .sc-review-item.wrongItem{border-left-color:#e94f37}
-.sc-review-item h4{margin:0 0 6px;font-family:Sora;font-size:.98rem;line-height:1.4}
+.sc-review-item h4{margin:0 0 6px;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:.98rem;line-height:1.4}
 .sc-review-item p{margin:4px 0;font-size:.92rem;color:#334155}
 .sc-badge{display:inline-block;padding:4px 9px;border-radius:999px;font-size:.78rem;font-weight:800}
 .sc-badge.ok{background:#dff5ec;color:#065f46}.sc-badge.no{background:#ffe0d6;color:#7a160c}.sc-badge.aimB{background:#e6eef7;color:#173a5e}
@@ -305,15 +394,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 /* PAGES */
 .page-tabbar{position:sticky;top:61px;z-index:49;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.06)}
-.page-tabbar-inner{max-width:1180px;margin:0 auto;padding:8px 12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.page-tabbar-inner{max-width:1180px;margin:0 auto;padding:8px 12px;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .page-tabbar-inner::-webkit-scrollbar{display:none}
-.ptab{flex:1 0 auto;border:0;background:transparent;color:var(--muted);padding:11px 16px;border-radius:999px;font-weight:800;font-family:Sora,sans-serif;font-size:.92rem;min-height:48px;white-space:nowrap}
+.ptab{flex:1 0 auto;border:0;background:transparent;color:var(--muted);padding:11px 16px;border-radius:999px;font-weight:800;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:.92rem;min-height:48px;white-space:nowrap;text-align:center}
 .ptab:hover{background:var(--surface2);color:var(--ink)}
 .ptab.active{background:var(--navy);color:#fff}
 @media(prefers-color-scheme:dark){.ptab.active{background:var(--teal);color:#04201c}}
 .nav a.active{background:var(--teal);color:#03211d !important}
 .ticker{background:#b42318;color:#fff;overflow:hidden;white-space:nowrap}
-.ticker-track{display:inline-block;padding:9px 0;font-family:"JetBrains Mono",monospace;font-size:.84rem;font-weight:700;animation:tick 28s linear infinite}
+.ticker-track{display:inline-block;padding:9px 0;font-family:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;font-size:.84rem;font-weight:700;animation:tick 28s linear infinite}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
 .mission{background:#fff1f0;border:2px solid #f1a49c;border-radius:20px;padding:22px;display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center}
@@ -341,7 +430,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(233,79,55,.5)}70%{box-shadow:0 0 0 9px rgba(233,79,55,0)}100%{box-shadow:0 0 0 0 rgba(233,79,55,0)}}
 @media(prefers-reduced-motion:reduce){.pulse{animation:none}}
 
-@media(max-width:640px){.page-tabbar-inner{flex-wrap:wrap;overflow-x:visible}.ptab{flex:1 1 30%;white-space:normal}}
+/* Tabs stay in ONE line across the top on every device — phone, tablet & computer.
+   The bar itself scrolls sideways if a narrow screen needs it; the page never does. */
+@media(max-width:1024px){
+  .page-tabbar-inner{flex-wrap:nowrap;overflow-x:auto}
+  .ptab{flex:0 0 auto;padding:11px 13px;font-size:.88rem}
+  .nav a{padding:9px 10px;font-size:.88rem}
+}
+@media(max-width:640px){
+  .page-tabbar-inner{flex-wrap:nowrap;overflow-x:auto;padding:6px 8px;gap:4px}
+  .ptab{flex:0 0 auto;padding:10px 11px;font-size:.84rem;min-height:44px}
+  .topbar-inner{flex-wrap:wrap;gap:8px}
+  .nav{order:3;flex:1 1 100%;margin-left:0}
+  .xp-pill-wrap{min-width:0;flex:1 1 auto}
+}
 </style>
 </head>
 <body>
@@ -352,7 +454,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <nav class="nav" aria-label="Main">
       <a href="#home" data-nav="home" class="active" onclick="goPage('home');return false;">Home</a><a href="#learn" data-nav="learn" onclick="goPage('learn');return false;">Learn</a><a href="#response" data-nav="response" onclick="goPage('response');return false;">Response</a><a href="#play" data-nav="play" onclick="goPage('play');return false;">Games</a><a href="#practice" data-nav="practice" onclick="goPage('practice');return false;">Exam Practice</a><a href="#tips" data-nav="tips" onclick="goPage('tips');return false;">Exam Tips</a><a href="#glossary" data-nav="glossary" onclick="goPage('glossary');return false;">Glossary</a>
     </nav>
-    <div class="xp-pill">⭐ XP: <b id="xp">0</b> &nbsp;•&nbsp; Level <b id="level">1</b></div>
+    <div class="xp-pill xp-pill-wrap" aria-label="Your saved progress"><span>⭐ <span id="learnerChip">Learner</span> &nbsp;•&nbsp; XP: <b id="xp">0</b> &nbsp;•&nbsp; Level <b id="level">1</b> — <b id="levelTitle" style="color:#7ef0dd">Cyber Recruit</b></span><span class="xp-bar" aria-hidden="true"><i id="xpBar"></i></span><span class="xp-next" id="xpNext">100 XP to Level 2</span></div>
   </div>
 </header>
 
@@ -396,6 +498,73 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <main class="wrap">
 
+<!-- YOUR JOURNEY — REMEMBERED LEVELS -->
+<section data-page="home" style="padding-top:22px" aria-label="Your level and progress">
+  <div class="journey" id="journeyPanel">
+    <div class="label">// Your Journey — It Remembers You</div>
+    <div class="journey-top">
+      <div>
+        <h2 id="welcomeHeading">Welcome — let’s save your progress</h2>
+        <p id="welcomeText">Add your first name below and this device will remember you. When you come back, you’ll pick up at the same Level and XP — no starting again from Level 1. There are now <strong>12 levels to climb</strong>, and after that the levels <strong>never run out</strong> — Legend ranks keep going for as long as you keep earning XP, so there is always a next level in sight. Each level unlocks a bigger test, a longer quiz, more flashcards, harder challenges and a longer revision mission.</p>
+        <div id="nameSetup">
+          <div class="name-row">
+            <label for="learnerNameInput" class="hidden">Your first name</label>
+            <input class="name-input" id="learnerNameInput" type="text" maxlength="24" placeholder="Your first name — e.g. Alex" autocomplete="given-name">
+            <button class="btn btn-teal" onclick="saveLearnerName()">Remember me →</button>
+          </div>
+          <p style="font-size:.84rem;margin-top:8px">Saves on this device &amp; browser only — use the same phone / computer / browser to continue your levels. Clearing browser data resets it.</p>
+        </div>
+        <div id="returnBox" class="hidden">
+          <p style="margin-top:10px"><strong style="color:var(--ink)" id="returnText"></strong></p>
+          <div class="row">
+            <button class="btn btn-teal" onclick="goPage('practice')">Continue — today’s test →</button>
+            <button class="btn btn-ghost" onclick="goPage('play')">Continue in Games →</button>
+            <button class="btn btn-ghost" id="changeNameBtn" onclick="showNameEditor()">Change name</button>
+          </div>
+          <div id="nameEditor" class="hidden">
+            <div class="name-row">
+              <input class="name-input" id="learnerNameEdit" type="text" maxlength="24" placeholder="New first name">
+              <button class="btn btn-teal" onclick="saveEditedName()">Save name</button>
+            </div>
+          </div>
+        </div>
+        <div class="level-up-banner" id="levelUpBanner" role="status"></div>
+      </div>
+      <div class="level-hero" aria-label="Current level">
+        <span style="font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#a9c6d1;font-weight:700">Your current level</span>
+        <span class="big-level">Level <span id="jLevel">1</span></span>
+        <span class="lvl-title" id="jLevelTitle">Cyber Recruit</span>
+        <div class="journey-bar"><i id="journeyBar"></i></div>
+        <p style="color:#c7dde5;font-size:.9rem;margin:0" id="journeyNext">Earn 100 XP to reach Level 2 — Threat Spotter.</p>
+        <p style="color:#7ef0dd;font-size:.82rem;margin:8px 0 0;font-weight:700">12 levels to climb + endless Legend ranks after Level 12 — there is always a next level.</p>
+        <div class="journey-stats">
+          <div class="jstat"><b id="jXP">0</b><span>Total XP</span></div>
+          <div class="jstat"><b id="jVisits">1</b><span>Visits saved</span></div>
+          <div class="jstat"><b id="jBest">—</b><span>Best Score Check</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:20px;font-size:1.1rem">How levelling up works — 12 levels, then endless Legend ranks</h3>
+    <p style="font-size:.94rem">You earn XP in every game, flashcard, written answer and Score Check. As your XP grows, your level grows with it — and so does your workload, just like a real exam build-up. Work through <strong>Levels 1–12</strong> from Cyber Recruit to Cyber Master, then keep going: every <strong>850 XP</strong> after Level 12 earns a new <strong>Cyber Legend rank (Level 13, 14, 15…)</strong>. The ladder never ends, so you can always see your progress and always have a next level to chase:</p>
+    <div class="roadmap" id="roadmap"></div>
+    <div class="always-next" role="status"><span aria-hidden="true" style="font-size:1.4rem">🏆</span><div><strong id="alwaysNextTitle">Your next level is always in sight</strong><br><span id="alwaysNextText">Earn 100 XP to reach Level 2 — Threat Spotter.</span></div></div>
+
+    <h3 style="margin-top:20px;font-size:1.1rem">Coming up next — what your next 3 levels unlock</h3>
+    <p style="font-size:.94rem">See exactly what you are working towards. Finish a level and this preview rolls forward — there is always another reward ahead:</p>
+    <div class="next-rewards" id="nextRewards"></div>
+
+    <h3 style="margin-top:20px;font-size:1.1rem">Today’s revision mission — <span id="missionCountLabel">3 tasks at Level 1</span></h3>
+    <p style="font-size:.94rem">Your mission gets longer at every level. Tap <strong>Done</strong> when you’ve finished a task to earn XP. Missions reset each day, but your Level and XP stay saved.</p>
+    <div class="mission-list" id="missionList"></div>
+
+    <div class="row" style="margin-top:16px">
+      <button class="btn btn-ghost" id="resetBtn" onclick="resetProgress()">Reset my progress</button>
+      <span style="color:var(--muted);font-size:.88rem;align-self:center" id="lastVisitLabel"></span>
+    </div>
+  </div>
+</section>
+
 <!-- AIMS -->
 <section id="aims" data-page="home">
   <div class="section-head"><div class="label">// The Unit at a Glance</div><h2>What Unit 11 actually covers</h2><p>Tap a learning aim to jump straight to its notes. Examiners love linking aims together — e.g. a threat (A), the defence that stops it (B), and what you do when it gets through anyway (C &amp; D).</p></div>
@@ -417,7 +586,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-teal" onclick="goPage('response')">Learn the 6-stage response</button><button class="btn btn-ghost" onclick="goPage('tips')">See how marks are won →</button></div>
     </div>
     <div class="threat-meter">
-      <div style="display:flex;justify-content:space-between;gap:10px"><strong style="font-family:Sora">Today's threat level</strong><strong style="color:#b42318">HIGH</strong></div>
+      <div style="display:flex;justify-content:space-between;gap:10px"><strong style="font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif">Today's threat level</strong><strong style="color:#b42318">HIGH</strong></div>
       <div class="meter" style="margin:10px 0"><i id="threatBar"></i></div>
       <p style="margin:0;color:var(--muted);font-size:.92rem">Phishing, ransomware and unpatched systems are the top risks in exam scenarios. All three are covered first on the Learn page — start there.</p>
     </div>
@@ -453,9 +622,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <button class="btn btn-teal" onclick="goPage('practice')">Practise exam questions →</button>
     </div>
     <div class="threat-meter">
-      <strong style="font-family:Sora">What you get</strong>
+      <strong style="font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif">What you get</strong>
       <ul style="margin:10px 0 0;padding-left:18px;color:var(--muted)">
-        <li><strong>NEW: 100 auto-marked questions</strong> — choose 10, 20, 30, 50 or 100, get told right / wrong instantly, and see your full score + review at the end</li>
+        <li><strong>100 auto-marked questions — you pick how many</strong> — choose 10, 20, 30, 50 or the full 100 at any level. Get told right / wrong instantly, and see your full score + review at the end</li>
         <li>14 written questions covering Aims A–D, including risk assessment</li>
         <li>2, 4, 6 and 8-mark questions</li>
         <li>Model answers &amp; marking points for every written question</li>
@@ -601,10 +770,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="games-grid">
     <!-- QUIZ -->
     <article class="game" aria-label="Quiz game">
-      <div class="score-row"><span class="pill">GAME 1 • QUICK-FIRE QUIZ</span><span class="pill">Score <b id="qScore">0</b> / <span id="qTotal">10</span></span></div>
+      <div class="score-row"><span class="pill">GAME 1 • QUICK-FIRE QUIZ</span><span class="pill">Score <b id="qScore">0</b> / <span id="qTotal">6</span></span></div>
+      <p class="sub" id="quizLevelNote" style="margin-top:8px">Level 1 quiz: 6 questions. Level up to unlock a longer quiz.</p>
       <div class="progress"><i id="qProg"></i></div>
       <div id="quizBox">
-        <p class="qtext" id="qText">Press start for 10 exam-style questions.</p>
+        <p class="qtext" id="qText">Press start — your quiz length grows with your level (6 questions at Level 1, up to 14).</p>
         <div class="opts" id="qOpts"></div>
         <div class="feedback" id="qFeed"></div>
         <div class="row"><button class="btn btn-teal" id="qBtn" onclick="nextQuestion()">▶ Start quiz</button></div>
@@ -615,6 +785,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <article class="game light" aria-label="Flashcards">
       <div class="score-row"><span class="pill">GAME 2 • FLASHCARDS</span><span class="pill">Card <b id="fIdx">1</b> / <span id="fTotal"></span> • Known: <b id="fKnown">0</b></span></div>
       <p class="sub">Tap the card to flip it. Say the definition out loud <em>before</em> you flip — that's the revision trick.</p>
+      <p class="sub" id="flashLevelNote">Level 1 deck: first 8 cards. Level up to unlock more cards.</p>
       <div class="flash" id="flash" onclick="flipCard()"><div class="flash-inner">
         <div class="face front"><span class="mono" style="color:#7ef0dd;font-size:.8rem">TERM — tap to reveal</span><b id="fFront"></b></div>
         <div class="face back"><b style="font-size:1rem">Definition</b><p id="fBack"></p></div>
@@ -698,12 +869,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <!-- EXAM PRACTICE -->
 <section id="practice" data-page="practice">
-  <div class="section-head"><div class="label">// Exam Practice — Write, Check, Improve</div><h2>Practise Unit 11 exam questions</h2><p>Two ways to practise: <strong>1) Score Check</strong> — 100 auto-marked questions where you choose how many to answer (10–100), the site tells you instantly if you are right or wrong, and you get a full right / wrong review and overall score at the end. <strong>2) Written practice</strong> — read the scenario, spot the command word, write Point → Explain → Link, then reveal the marking points.</p></div>
+  <div class="section-head"><div class="label">// Exam Practice — Write, Check, Improve</div><h2>Practise Unit 11 exam questions</h2><p>Two ways to practise: <strong>1) Score Check</strong> — 100 auto-marked questions where <strong>you pick how many you want</strong>: 10, 20, 30, 50 or the full 100, at any level. The site tells you instantly if you are right or wrong, and you get a full right / wrong review and overall score at the end. <strong>2) Written practice</strong> — read the scenario, spot the command word, write Point → Explain → Link, then press <strong>Check my answer</strong>: the site reads what you wrote in the box and shows you in red exactly which marking points you missed or got wrong (not just the correct answer), before you compare with the model.</p></div>
 
   <div class="practice-hero">
     <div>
       <h3>How to use this page</h3>
-      <p><strong style="color:#fff">1.</strong> Pick a learning aim or shuffle all questions &nbsp; <strong style="color:#fff">2.</strong> Write your answer under timed conditions — roughly 1 minute per mark &nbsp; <strong style="color:#fff">3.</strong> Reveal the marking points and mark yourself honestly &nbsp; <strong style="color:#fff">4.</strong> Rewrite one sentence you missed. That rewrite is where the marks are won.</p>
+      <p><strong style="color:#fff">1.</strong> Pick a learning aim or shuffle all questions &nbsp; <strong style="color:#fff">2.</strong> Write your answer under timed conditions — roughly 1 minute per mark &nbsp; <strong style="color:#fff">3.</strong> Press <strong style="color:#fff">Check my answer</strong> — the site marks what you wrote and shows you in red what’s wrong or missing &nbsp; <strong style="color:#fff">4.</strong> Fix the red points, check again, then compare with the model answer. That rewrite is where the marks are won.</p>
       <div class="row" style="margin-top:14px"><button class="btn btn-teal" onclick="startMock()">⏱️ Start timed mock (5 questions)</button><button class="btn btn-outline" onclick="shufflePractice()">🔀 Shuffle questions</button></div>
     </div>
     <div class="practice-stats">
@@ -720,16 +891,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="sc-panel" id="scoreCheck">
     <div class="label" style="color:#7ef0dd">// New — Check Your Score • Auto-Marked</div>
     <h3>Want to know your score? Take the 100-question check ✓</h3>
-    <p class="sub">Pick how many questions you want — 10 for a quick check or all 100 for a full test. Answer, and the site tells you <strong style="color:#fff">straight away</strong> if you are right or wrong, with the reason. At the end you get your overall score, your percentage, and a full review of <strong style="color:#fff">every question you got right and wrong</strong> — so you know exactly what to revise.</p>
+    <p class="sub">Pick any test size you want — 10, 20, 30, 50 or the full 100 — at any level: tap the size you want, then start. Answer, and the site tells you <strong style="color:#fff">straight away</strong> if you are right or wrong, with the reason. At the end you get your overall score, your percentage, and a full review of <strong style="color:#fff">every question you got right and wrong</strong> — so you know exactly what to revise.</p>
 
     <div id="scSetup">
       <div class="sc-label">1 — How many questions?</div>
       <div class="sc-choices" id="scCountChoices" role="group" aria-label="Choose number of questions">
-        <button class="sc-choice" onclick="scSetCount(10,this)">10</button>
-        <button class="sc-choice sel" onclick="scSetCount(20,this)">20</button>
-        <button class="sc-choice" onclick="scSetCount(30,this)">30</button>
-        <button class="sc-choice" onclick="scSetCount(50,this)">50</button>
-        <button class="sc-choice" onclick="scSetCount(100,this)">100 — Full bank</button>
+        <button class="sc-choice sel" data-count="10" onclick="scSetCount(10,this)">10</button>
+        <button class="sc-choice" data-count="20" onclick="scSetCount(20,this)">20</button>
+        <button class="sc-choice" data-count="30" onclick="scSetCount(30,this)">30</button>
+        <button class="sc-choice" data-count="50" onclick="scSetCount(50,this)">50</button>
+        <button class="sc-choice" data-count="100" onclick="scSetCount(100,this)">100 — Full bank</button>
       </div>
       <div class="sc-label">2 — Which topics?</div>
       <div class="sc-choices" id="scAimChoices" role="group" aria-label="Choose topic">
@@ -739,7 +910,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <button class="sc-choice small" onclick="scSetAim('C',this)">C — Response</button>
         <button class="sc-choice small" onclick="scSetAim('D',this)">D — Review, Law &amp; Risk</button>
       </div>
-      <p style="color:#a9c6d1;font-size:.92rem;margin:14px 0 0" id="scPoolNote">20 questions will be picked at random from the full bank of 100. No two tests are the same.</p>
+      <p style="color:#ffd166;font-size:.94rem;margin:14px 0 0;font-weight:700" id="scLevelNote">Pick any size you like — 10, 20, 30, 50 or the full 100 questions. Every size is open at every level.</p>
+      <p style="color:#a9c6d1;font-size:.92rem;margin:8px 0 0" id="scPoolNote">10 questions will be picked at random from the full bank of 100. No two tests are the same.</p>
       <div class="row" style="margin-top:14px"><button class="btn btn-teal" style="font-size:1.05rem;padding:14px 24px" onclick="startScoreCheck()">▶ Start my test — check my answers as I go</button></div>
     </div>
 
@@ -763,7 +935,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <p style="margin:8px 0 0;color:var(--muted)" id="scBreakdown"></p>
         <div class="row" style="justify-content:center;margin-top:14px"><button class="btn btn-teal" onclick="restartScoreCheckSetup()">↺ Take another test</button><button class="btn btn-ghost" onclick="document.getElementById('scReview').scrollIntoView({behavior:'smooth'})">Review my answers ↓</button></div>
       </div>
-      <h4 style="color:#fff;font-family:Sora;margin:20px 0 4px;font-size:1.1rem">What you got right — and what you got wrong</h4>
+      <h4 style="color:#fff;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;margin:20px 0 4px;font-size:1.1rem">What you got right — and what you got wrong</h4>
       <p style="color:#a9c6d1;margin:0;font-size:.94rem">Green = correct. Red = wrong — your answer and the correct answer are both shown, with why, so you can fix it before the real exam.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-ghost" onclick="filterReview('all')">Show all</button><button class="btn" style="background:#1a9e6b;color:#fff" onclick="filterReview('right')">✓ Only correct</button><button class="btn" style="background:#e94f37;color:#fff" onclick="filterReview('wrong')">✗ Only wrong — revise these</button></div>
       <div class="sc-review" id="scReview"></div>
@@ -774,7 +946,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div style="text-align:center;color:var(--muted);font-size:.92rem;margin:6px 0 14px">— or practise <strong>written</strong> exam answers below, with marking points and model answers —</div>
 
   <div class="timer-bar" id="mockBar" style="display:none">
-    <div><strong style="font-family:Sora">⏱️ Mock mode</strong> <span style="color:var(--muted)">— 5 questions, no marking points until the end of each answer. Keep moving!</span></div>
+    <div><strong style="font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif">⏱️ Mock mode</strong> <span style="color:var(--muted)">— 5 questions, no marking points until the end of each answer. Keep moving!</span></div>
     <div class="timer-display" id="mockTimer">25:00</div>
     <button class="btn btn-ghost" onclick="stopMock()">End mock</button>
   </div>
@@ -799,26 +971,37 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
     <div class="scenario-box" id="pqScenario"></div>
     <p class="pq-question" id="pqQuestion"></p>
-    <label for="pqAnswer" style="font-weight:700;font-family:Sora;display:block;margin-bottom:8px">Your answer</label>
+    <label for="pqAnswer" style="font-weight:700;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;display:block;margin-bottom:8px">Your answer — write it, then check it</label>
     <textarea class="answer-box" id="pqAnswer" placeholder="Write your answer here in full sentences. Use the scenario — name the organisation, its data and its users. Point → Explain → Link to impact…" oninput="updateWordCount()"></textarea>
     <div class="word-row"><span id="pqWords">0 words</span><span>Tip: for Explain / Discuss, every point needs a “because / so that…”</span></div>
+    <p class="answer-status" id="pqStatus" role="status"></p>
 
     <div class="row">
       <button class="btn btn-ghost" onclick="prevPractice()">← Previous</button>
-      <button class="btn btn-teal" id="pqRevealBtn" onclick="revealMarking()">Show marking points &amp; model answer</button>
+      <button class="btn" style="background:var(--red);color:#fff;font-size:1.02rem" onclick="checkWrittenAnswer()">✗ Check my answer — show me what’s wrong</button>
+      <button class="btn btn-teal" id="pqRevealBtn" onclick="revealMarking()">Then show marking points &amp; model answer</button>
       <button class="btn btn-ghost" onclick="nextPractice()">Next question →</button>
     </div>
 
+    <div class="pq-check" id="pqCheck" aria-live="polite">
+      <h4>Checking YOUR answer — not just the correct one</h4>
+      <p class="pq-verdict" id="pqVerdict"></p>
+      <p style="margin:0;font-size:.94rem" id="pqCheckSummary"></p>
+      <div id="pqWrongFlags"></div>
+      <ul class="check-list" id="pqCheckList"></ul>
+      <p style="margin:12px 0 0;font-size:.92rem"><strong>Fix the red ✗ points in your answer above, then check again.</strong> The box border turns red when points are missing or wrong, amber when you’re part-way there, and green when you’ve covered enough for full marks. Only look at the model answer after you’ve tried fixing it.</p>
+    </div>
+
     <div class="mark-guide" id="pqGuide">
-      <h4>Marking points — did you include these?</h4>
-      <p style="margin:0;font-size:.94rem">Tick them off in your head as you re-read your answer. Examiners can only award marks for points you actually wrote down.</p>
+      <h4>Marking points — what YOU got, and what YOU missed</h4>
+      <p style="margin:0;font-size:.94rem">Each point is marked against your answer above: <strong style="color:var(--green)">✓ You wrote this</strong> or <strong style="color:var(--red)">✗ You missed this — this is what was wrong</strong>. Examiners can only award marks for points you actually wrote down — compare the red points with your answer, don’t just copy the model.</p>
       <ul class="mark-points" id="pqPoints"></ul>
       <div class="model-box"><strong>Model answer (one way to score full marks):</strong><p id="pqModel" style="margin:6px 0 0"></p></div>
       <div class="exam-link" style="margin-top:12px"><strong>Examiner tip:</strong> <span id="pqTip"></span></div>
     </div>
 
     <div class="self-mark" id="pqSelf">
-      <strong style="font-family:Sora">Mark yourself honestly — how did you do?</strong>
+      <strong style="font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif">Mark yourself honestly — how did you do?</strong>
       <div class="row">
         <button class="btn" style="background:var(--green);color:#fff" onclick="selfMark('full')">🏆 Full / nearly full marks (+20 XP)</button>
         <button class="btn btn-amber" onclick="selfMark('part')">↗️ Partly — I missed some points (+10 XP)</button>
@@ -865,14 +1048,182 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div style="height:30px"></div>
 </main>
 
-<footer><div class="wrap"><div><strong style="color:#fff;font-family:Sora">Unit 11 Cyber Lab</strong><br>BTEC Level 3 Information Technology — Cyber Security &amp; Incident Management. For revision practice; always check your Pearson specification and teacher's materials for the exact assessment details.</div><div class="mono" style="font-size:.85rem">STAY SAFE • STAY CURIOUS • BACK IT UP</div></div></footer>
+<footer><div class="wrap"><div><strong style="color:#fff;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif">Unit 11 Cyber Lab</strong><br>BTEC Level 3 Information Technology — Cyber Security &amp; Incident Management. For revision practice; always check your Pearson specification and teacher's materials for the exact assessment details.</div><div class="mono" style="font-size:.85rem">STAY SAFE • STAY CURIOUS • BACK IT UP</div></div></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-/* ---------- XP (in-session only) ---------- */
-var xp=0;
-function addXP(n,msg){ xp+=n; document.getElementById('xp').textContent=xp; document.getElementById('level').textContent=Math.floor(xp/100)+1; if(msg) toast(msg+'  +'+n+' XP'); }
-function toast(t){ var el=document.getElementById('toast'); el.textContent=t; el.classList.add('show'); setTimeout(function(){el.classList.remove('show')},2600); }
+/* ---------- LEVELS & REMEMBERED PROGRESS (saved on this device) ---------- */
+var LEVELS=[
+ {level:1,title:"Cyber Recruit",need:0,scMax:10,quizQ:6,flash:8,missions:3,unlock:"6-question quiz • First 8 flashcards • Score Check — pick 10, 20, 30, 50 or 100 • 3-task mission"},
+ {level:2,title:"Threat Spotter",need:100,scMax:20,quizQ:8,flash:12,missions:4,unlock:"8-question quiz • 12 flashcards • Score Check — pick 10, 20, 30, 50 or 100 • 4-task mission"},
+ {level:3,title:"Defender",need:250,scMax:30,quizQ:10,flash:16,missions:5,unlock:"10-question quiz • Full 16-card deck • Score Check — pick 10, 20, 30, 50 or 100 • 5-task mission"},
+ {level:4,title:"Responder",need:450,scMax:50,quizQ:12,flash:16,missions:6,unlock:"12-question quiz • Full deck • Score Check — pick 10, 20, 30, 50 or 100 • 6-task mission"},
+ {level:5,title:"Investigator",need:700,scMax:100,quizQ:14,flash:16,missions:7,unlock:"Full 14-question quiz • Full deck • Score Check — pick 10, 20, 30, 50 or 100 • 7-task mission"},
+ {level:6,title:"Incident Lead",need:1000,scMax:100,quizQ:14,flash:16,missions:8,unlock:"Everything unlocked • Full 100-question test • 8-task mission • Timed mock-paper challenge"},
+ {level:7,title:"Cyber Analyst",need:1350,scMax:100,quizQ:14,flash:16,missions:9,unlock:"Expert mixed Aims A–D quiz rounds • 9-task mission • Beat-your-best Score Check challenge"},
+ {level:8,title:"Security Specialist",need:1750,scMax:100,quizQ:14,flash:16,missions:10,unlock:"Distinction drills: 8-mark written answers • 10-task mission • Harder scenario mix in every game"},
+ {level:9,title:"Incident Commander",need:2200,scMax:100,quizQ:14,flash:16,missions:10,unlock:"Lead a full response start to finish • Timed mock under exam conditions • 10-task mission"},
+ {level:10,title:"Threat Hunter",need:2750,scMax:100,quizQ:14,flash:16,missions:11,unlock:"Weak-topic hunter: replay only the Aims you miss • 11-task mission • Timed Score Check sprints"},
+ {level:11,title:"Cyber Guardian",need:3400,scMax:100,quizQ:14,flash:16,missions:12,unlock:"Full 12-task mission • Teach-it-back challenges • Distinction answer building"},
+ {level:12,title:"Cyber Master — Distinction Ready",need:4150,scMax:100,quizQ:14,flash:16,missions:12,unlock:"Top named rank • Full 12-task mission • Distinction-ready across Aims A–D • Legend ranks unlock next"}
+];
+/* After Level 12 the ladder never ends: every LEGEND_STEP XP earns a new Legend rank (Level 13, 14, 15…) */
+var LEGEND_STEP=850;
+function legendDef(lvl){
+ var rank=lvl-12;
+ return {level:lvl,title:"Cyber Legend — Rank "+rank,need:LEVELS[LEVELS.length-1].need+rank*LEGEND_STEP,scMax:100,quizQ:14,flash:16,missions:12,unlock:"Legend rank "+rank+" • Full 100-question test • Full 12-task mission • Beat-your-best & timed distinction drills • Next Legend rank in 850 XP",legend:true};
+}
+function defForLevelNumber(n){ if(n<=LEVELS.length) return LEVELS[n-1]; return legendDef(n); }
+var STORE_KEY="unit11_progress_v2";
+var ALL_MISSIONS=[
+ {t:"Read one Learn topic and say the key points out loud",page:"learn"},
+ {t:"Play the Quick-Fire Quiz once",page:"play"},
+ {t:"Flip 5 flashcards and mark the ones you knew",page:"play"},
+ {t:"Put the 6 response stages in order (Game 3)",page:"play"},
+ {t:"Take a Score Check test — pick your own size (10, 20, 30, 50 or 100)",page:"practice"},
+ {t:"Write one written exam answer and check what’s wrong",page:"practice"},
+ {t:"Play Risk Assessor and rate likelihood × impact",page:"play"},
+ {t:"Build one full-marks explanation in Game 6 and read the Exam Tips page",page:"tips"},
+ {t:"Search the glossary for 5 terms you find hardest and test yourself on them",page:"glossary"},
+ {t:"Do one timed written answer — set the timer and write without notes",page:"practice"},
+ {t:"Retake a Score Check and beat your best score",page:"practice"},
+ {t:"Say the 6 response stages out loud, in order, from memory",page:"response"}
+];
+function todayStr(){ var d=new Date(); var m=d.getMonth()+1; var day=d.getDate(); return d.getFullYear()+"-"+(m<10?"0"+m:m)+"-"+(day<10?"0"+day:day); }
+function defaultProgress(){ return {name:"",xp:0,visits:0,lastVisit:"",bestScore:null,missionsDate:"",missionsDone:{}}; }
+var progress=defaultProgress();
+function loadProgress(){
+ try{ var raw=localStorage.getItem(STORE_KEY); if(raw){ var p=JSON.parse(raw); if(p && typeof p==="object"){ progress=Object.assign(defaultProgress(),p); } } }catch(e){}
+ var isReturn = progress.visits>0;
+ progress.visits=(progress.visits||0)+1;
+ progress.lastVisit=todayStr();
+ if(progress.missionsDate!==todayStr()){ progress.missionsDate=todayStr(); progress.missionsDone={}; }
+ saveProgress();
+ return isReturn;
+}
+function saveProgress(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(progress)); }catch(e){} }
+var wasReturningUser=loadProgress();
+var xp=progress.xp||0;
+function levelDefForXP(x){
+ var top=LEVELS[LEVELS.length-1];
+ if(x>=top.need){ var extra=Math.floor((x-top.need)/LEGEND_STEP); return extra<=0?top:legendDef(top.level+extra); }
+ var cur=LEVELS[0]; for(var i=0;i<LEVELS.length;i++){ if(x>=LEVELS[i].need) cur=LEVELS[i]; } return cur;
+}
+function nextLevelDef(){ var cur=levelDefForXP(xp); return defForLevelNumber(cur.level+1); }
+function currentLevelDef(){ return levelDefForXP(xp); }
+function toast(t){ var el=document.getElementById('toast'); el.textContent=t; el.classList.add('show'); setTimeout(function(){el.classList.remove('show')},2800); }
+function addXP(n,msg){
+ var before=levelDefForXP(xp).level;
+ xp+=n; progress.xp=xp; saveProgress();
+ renderProgress();
+ var after=levelDefForXP(xp).level;
+ if(after>before){ onLevelUp(after); }
+ else if(msg) toast(msg+"  +"+n+" XP");
+}
+function onLevelUp(newLevel){
+ var def=levelDefForXP(xp);
+ var banner=document.getElementById('levelUpBanner');
+ if(banner){ banner.textContent="🎉 Level up! You are now Level "+def.level+" — "+def.title+". New unlocks: "+def.unlock+". Your next test and mission are now bigger."; banner.classList.add('show'); }
+ toast("🎉 LEVEL UP! Level "+def.level+" — "+def.title+"  •  "+def.unlock);
+ renderJourney(); applyLevelGates();
+ if(typeof scUpdateNote==="function"){ try{scUpdateNote();}catch(e){} }
+}
+function renderProgress(){
+ var def=currentLevelDef(); var nxt=nextLevelDef();
+ document.getElementById('xp').textContent=xp;
+ document.getElementById('level').textContent=def.level;
+ var lt=document.getElementById('levelTitle'); if(lt) lt.textContent=def.title;
+ var chip=document.getElementById('learnerChip'); if(chip) chip.textContent=progress.name?progress.name:"Learner";
+ var pct, nextText;
+ if(nxt){ var span=nxt.need-def.need; var done=xp-def.need; pct=Math.max(0,Math.min(100,Math.round(done/span*100))); nextText=(nxt.need-xp)+" XP to Level "+nxt.level; }
+ else { pct=100; nextText="Legend rank — keep climbing 🏆"; }
+ var bar=document.getElementById('xpBar'); if(bar) bar.style.width=pct+"%";
+ var xn=document.getElementById('xpNext'); if(xn) xn.textContent=nextText;
+ var jl=document.getElementById('jLevel'); if(jl) jl.textContent=def.level;
+ var jt=document.getElementById('jLevelTitle'); if(jt) jt.textContent=def.title;
+ var jb=document.getElementById('journeyBar'); if(jb) jb.style.width=pct+"%";
+ var jn=document.getElementById('journeyNext'); if(jn) jn.textContent=nxt?("Earn "+(nxt.need-xp)+" more XP to reach Level "+nxt.level+" — "+nxt.title+". Unlocks: "+nxt.unlock+"."):"Keep earning XP — a new Legend rank is always ahead of you.";
+ var ant=document.getElementById('alwaysNextText'); if(ant && nxt) ant.textContent="You are "+pct+"% of the way through Level "+def.level+". Earn "+(nxt.need-xp)+" more XP to reach Level "+nxt.level+" — "+nxt.title+": "+nxt.unlock+". After Level 12, Legend ranks (13, 14, 15…) keep coming every 850 XP — the levels never run out.";
+ var anh=document.getElementById('alwaysNextTitle'); if(anh) anh.textContent="Level "+def.level+" of 12 — plus endless Legend ranks ahead";
+ if(typeof renderNextRewards==="function"){ try{renderNextRewards();}catch(e){} }
+ var jx=document.getElementById('jXP'); if(jx) jx.textContent=xp;
+ var jv=document.getElementById('jVisits'); if(jv) jv.textContent=progress.visits;
+ var jbest=document.getElementById('jBest'); if(jbest) jbest.textContent=(progress.bestScore===null||progress.bestScore===undefined)?"—":progress.bestScore+"%";
+ var lv=document.getElementById('lastVisitLabel'); if(lv) lv.textContent=progress.name?("Saved for "+progress.name+" • Visit "+progress.visits+" • Last saved "+progress.lastVisit):"";
+}
+function renderRoadmap(){
+ var box=document.getElementById('roadmap'); if(!box) return; box.innerHTML="";
+ var cur=currentLevelDef().level;
+ LEVELS.forEach(function(L){
+  var d=document.createElement('div'); d.className="lvl-card "+(L.level===cur?"current":L.level<cur?"done":"locked");
+  var badge=L.level===cur?"You are here":L.level<cur?"✓ Done":"🔒 "+L.need+" XP";
+  d.innerHTML='<div class="lvl-top"><h3>Level '+L.level+' — '+L.title+'</h3><span class="lvl-badge">'+badge+'</span></div><p>'+L.unlock+'</p><p style="margin-top:6px"><strong>Starts at '+L.need+' XP</strong></p>';
+  box.appendChild(d);
+ });
+ var lg=legendDef(13);
+ var isLegend=cur>=13;
+ var ld=document.createElement('div'); ld.className="lvl-card legend "+(isLegend?"current":cur>12?"done":"locked");
+ var lbadge=isLegend?("You are here — Level "+cur):"🔒 "+lg.need+" XP";
+ ld.innerHTML='<div class="lvl-top"><h3>Level 13+ — Cyber Legend</h3><span class="lvl-badge">'+lbadge+'</span></div><p>Levels never run out. After Cyber Master, every 850 XP earns a new Legend rank — Level 13, 14, 15 and beyond — with the full test, full 12-task mission and beat-your-best distinction drills. There is always a next level to chase.</p><p style="margin-top:6px"><strong>Starts at '+lg.need+' XP, then +850 XP per rank</strong></p>';
+ box.appendChild(ld);
+}
+function renderNextRewards(){
+ var box=document.getElementById('nextRewards'); if(!box) return; box.innerHTML="";
+ var cur=currentLevelDef();
+ for(var k=1;k<=3;k++){
+  var L=defForLevelNumber(cur.level+k);
+  var d=document.createElement('div'); d.className="next-card";
+  d.innerHTML='<div class="nr-top"><h4>Next: Level '+L.level+' — '+L.title+'</h4><span class="nr-xp">'+(L.need-xp)+' XP to go</span></div><p>'+L.unlock+'</p><p style="margin-top:6px"><strong>Unlocks at '+L.need+' XP</strong></p>';
+  box.appendChild(d);
+ }
+}
+function renderMissions(){
+ var def=currentLevelDef(); var list=document.getElementById('missionList'); if(!list) return; list.innerHTML="";
+ var label=document.getElementById('missionCountLabel'); if(label) label.textContent=def.missions+" tasks at Level "+def.level;
+ ALL_MISSIONS.slice(0,def.missions).forEach(function(m,i){
+  var done=!!progress.missionsDone[i];
+  var row=document.createElement('div'); row.className="mission-item"+(done?" done":"");
+  row.innerHTML='<span>'+(i+1)+". "+m.t+'</span>';
+  var b=document.createElement('button'); b.className=done?"btn btn-ghost":"btn btn-teal"; b.textContent=done?"✓ Done today":"Done +10 XP";
+  b.disabled=done; if(done) b.style.opacity=".7";
+  b.onclick=function(){ completeMission(i,m.page); };
+  var go=document.createElement('button'); go.className="btn btn-ghost"; go.textContent="Go →"; go.onclick=function(){ goPage(m.page); };
+  var wrap=document.createElement('div'); wrap.style.display="flex"; wrap.style.gap="8px"; wrap.style.flexWrap="wrap"; wrap.appendChild(go); wrap.appendChild(b);
+  row.appendChild(wrap); list.appendChild(row);
+ });
+}
+function completeMission(i,page){ if(progress.missionsDone[i]) return; progress.missionsDone[i]=1; progress.missionsDate=todayStr(); saveProgress(); renderMissions(); addXP(10,"Mission task done"); }
+function renderJourney(){
+ renderProgress(); renderRoadmap(); renderNextRewards(); renderMissions();
+ var hasName=!!(progress.name && progress.name.trim());
+ var setup=document.getElementById('nameSetup'); var ret=document.getElementById('returnBox');
+ var head=document.getElementById('welcomeHeading'); var txt=document.getElementById('welcomeText'); var retText=document.getElementById('returnText');
+ if(hasName){
+  if(setup) setup.classList.add('hidden'); if(ret) ret.classList.remove('hidden');
+  if(head) head.textContent=wasReturningUser?("Welcome back, "+progress.name+" 👋"):("Welcome, "+progress.name+" 👋");
+  if(txt) txt.textContent=wasReturningUser?("Good to see you again — we remembered you. You are on Visit "+progress.visits+", at Level "+currentLevelDef().level+" ("+currentLevelDef().title+") with "+xp+" XP. Your test, quiz and mission below are already set to your level — they get bigger every time you level up."):"You are saved on this device now. Every time you come back you will start at this level — earn XP in the games and exam practice to level up and unlock more questions and revision.";
+  if(retText) retText.textContent="Level "+currentLevelDef().level+" unlocks: "+currentLevelDef().unlock+".";
+ } else {
+  if(setup) setup.classList.remove('hidden'); if(ret) ret.classList.add('hidden');
+  if(head) head.textContent="Welcome — let’s save your progress";
+ }
+}
+function showNameEditor(){ var ed=document.getElementById('nameEditor'); if(ed) ed.classList.remove('hidden'); var inp=document.getElementById('learnerNameEdit'); if(inp){ inp.value=progress.name||""; inp.focus(); } }
+function saveLearnerName(){ var inp=document.getElementById('learnerNameInput'); var v=(inp.value||"").trim().slice(0,24); if(!v){ toast("Add your first name first — then we can remember you."); inp.focus(); return; } progress.name=v; saveProgress(); wasReturningUser=false; renderJourney(); toast("Saved — welcome, "+v+"! We’ll remember you on this device."); }
+function saveEditedName(){ var inp=document.getElementById('learnerNameEdit'); var v=(inp.value||"").trim().slice(0,24); if(!v){ toast("Name can’t be empty."); return; } progress.name=v; saveProgress(); document.getElementById('nameEditor').classList.add('hidden'); renderJourney(); toast("Name updated to "+v); }
+var resetArmed=false;
+function resetProgress(){ var btn=document.getElementById('resetBtn'); if(!resetArmed){ resetArmed=true; btn.textContent="Tap again to confirm — this clears XP, level & name"; setTimeout(function(){ resetArmed=false; btn.textContent="Reset my progress"; },4000); return; } try{ localStorage.removeItem(STORE_KEY); }catch(e){} progress=defaultProgress(); progress.visits=1; progress.lastVisit=todayStr(); progress.missionsDate=todayStr(); xp=0; saveProgress(); resetArmed=false; btn.textContent="Reset my progress"; var ni=document.getElementById('learnerNameInput'); if(ni) ni.value=""; renderJourney(); applyLevelGates(); toast("Progress reset — you are back at Level 1."); window.scrollTo({top:0,behavior:'smooth'}); }
+function quizLength(){ return currentLevelDef().quizQ; }
+function flashLimit(){ return Math.min(currentLevelDef().flash, (typeof cards!=="undefined"?cards.length:16)); }
+renderJourney();
+function applyLevelGates(){
+ var def=currentLevelDef();
+ var qn=document.getElementById('quizLevelNote'); if(qn) qn.textContent="Level "+def.level+" quiz: "+def.quizQ+" questions. "+(def.quizQ<14?"Level up to unlock a longer quiz.":def.level<7?"Full quiz unlocked — keep climbing for expert & distinction challenges at Level 7+.":def.level<12?"Full quiz + expert mixed Aims A–D rounds — keep climbing, Legend ranks wait after Level 12.":"Full quiz + Legend distinction drills — every 850 XP earns another rank.");
+ var qt=document.getElementById('qTotal'); if(qt && (typeof qPos==="undefined" || qPos===-1)) qt.textContent=def.quizQ;
+ var fn=document.getElementById('flashLevelNote'); if(fn) fn.textContent="Level "+def.level+" deck: first "+def.flash+" cards. "+(def.flash>=16?"Full deck unlocked — your level still keeps rising with every XP you earn.":"Level up to unlock more cards.");
+ var ft=document.getElementById('fTotal'); if(ft) ft.textContent=def.flash;
+ if(typeof refreshScoreCheckLocks==="function") refreshScoreCheckLocks();
+}
 
 /* ---------- Typing terminal ---------- */
 var lines=["> alert: phishing email detected in inbox…","> isolating workstation WS-014 from network… OK","> scanning for malware… 1 threat quarantined","> evidence preserved • chain of custody started","> lesson learned: staff training updated ✓"];
@@ -928,7 +1279,7 @@ function spot(btn){
   else { feed.textContent='Red flag found! Found: '+c+' / 3 - keep looking.'; addXP(5); }
 }
 function notClue(){ toast('That bit looks normal - look for the sender, the urgency, and the link.'); }
-(function(){ var h=(location.hash||'#home').slice(1); goPage(PAGES.indexOf(h)>-1?h:'home'); })();
+(function(){ var h='home'; try{ h=(location.hash||'#home').slice(1); }catch(e){} goPage(PAGES.indexOf(h)>-1?h:'home'); })();
 
 /* ---------- QUIZ ---------- */
 var quizBank=[
@@ -950,13 +1301,13 @@ var quizBank=[
 var qOrder=[], qPos=-1, qScoreVal=0, qAnswered=false;
 function shuffleArr(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a; }
 function nextQuestion(){
-  if(qPos===-1 || qPos>=qOrder.length){ qOrder=shuffleArr(quizBank.slice()).slice(0,10); qPos=0; qScoreVal=0; document.getElementById('qScore').textContent='0'; }
+  if(qPos===-1 || qPos>=qOrder.length){ var qlen=quizLength(); qOrder=shuffleArr(quizBank.slice()).slice(0,qlen); qPos=0; qScoreVal=0; document.getElementById('qScore').textContent='0'; document.getElementById('qTotal').textContent=qOrder.length; }
   else if(!qAnswered){ return; } else { qPos++; }
-  if(qPos>=qOrder.length){ document.getElementById('qText').textContent='Quiz complete! You scored '+qScoreVal+' / 10.'; document.getElementById('qOpts').innerHTML=''; document.getElementById('qFeed').className='feedback show'; document.getElementById('qFeed').innerHTML= qScoreVal>=8 ? '🏆 Exam-ready on this round! Try the scenario game next.' : qScoreVal>=5 ? 'Good progress — re-read the explanations for the ones you missed and try again.' : 'Keep going — revisit the notes above, then retake. Every attempt builds recall.'; document.getElementById('qBtn').textContent='↺ Play again'; document.getElementById('qProg').style.width='100%'; qPos=-1; if(qScoreVal>=8) addXP(50,'Quiz smashed'); return; }
+  if(qPos>=qOrder.length){ var qtotal=qOrder.length; var qpct=qtotal? qScoreVal/qtotal:0; document.getElementById('qText').textContent='Quiz complete! You scored '+qScoreVal+' / '+qtotal+' at Level '+currentLevelDef().level+'.'; document.getElementById('qOpts').innerHTML=''; document.getElementById('qFeed').className='feedback show'; document.getElementById('qFeed').innerHTML= qpct>=0.8 ? '🏆 Exam-ready on this round! Try the scenario game next — or level up for a longer quiz.' : qpct>=0.5 ? 'Good progress — re-read the explanations for the ones you missed and try again.' : 'Keep going — revisit the notes above, then retake. Every attempt builds recall.'; document.getElementById('qBtn').textContent='↺ Play again'; document.getElementById('qProg').style.width='100%'; qPos=-1; if(qpct>=0.8) addXP(50,'Quiz smashed'); return; }
   qAnswered=false;
   var item=qOrder[qPos];
   document.getElementById('qText').textContent='Q'+(qPos+1)+'. '+item.q;
-  document.getElementById('qProg').style.width=(qPos/10*100)+'%';
+  document.getElementById('qProg').style.width=(qPos/Math.max(1,qOrder.length)*100)+'%';
   document.getElementById('qFeed').className='feedback';
   var box=document.getElementById('qOpts'); box.innerHTML='';
   item.o.forEach(function(opt,i){ var b=document.createElement('button'); b.className='opt'; b.textContent=opt; b.onclick=function(){ answerQ(b,i,item); }; box.appendChild(b); });
@@ -969,7 +1320,7 @@ function answerQ(btn,i,item){
   if(i===item.a){ qScoreVal++; addXP(10); } else { btn.classList.add('wrong'); }
   document.getElementById('qScore').textContent=qScoreVal;
   var f=document.getElementById('qFeed'); f.className='feedback show'; f.innerHTML=(i===item.a?'✅ <strong>Correct!</strong> ':'❌ <strong>Not quite.</strong> ')+item.e;
-  document.getElementById('qBtn').textContent = qPos===9 ? 'See my result →' : 'Next question →';
+  document.getElementById('qBtn').textContent = qPos===qOrder.length-1 ? 'See my result →' : 'Next question →';
 }
 
 /* ---------- FLASHCARDS ---------- */
@@ -992,11 +1343,11 @@ var cards=[
  ["Control / Mitigation","A measure chosen to stop or reduce a specific risk, e.g. MFA for credential theft, patching for known vulnerabilities."]
 ];
 var fPos=0, knownSet={};
-document.getElementById('fTotal').textContent=cards.length;
-function renderCard(){ document.getElementById('fFront').textContent=cards[fPos][0]; document.getElementById('fBack').textContent=cards[fPos][1]; document.getElementById('fIdx').textContent=fPos+1; document.getElementById('flash').classList.remove('flipped'); }
+document.getElementById('fTotal').textContent=flashLimit();
+function renderCard(){ if(fPos>=flashLimit()) fPos=0; document.getElementById('fTotal').textContent=flashLimit(); document.getElementById('fFront').textContent=cards[fPos][0]; document.getElementById('fBack').textContent=cards[fPos][1]; document.getElementById('fIdx').textContent=fPos+1; document.getElementById('flash').classList.remove('flipped'); }
 function flipCard(){ document.getElementById('flash').classList.toggle('flipped'); }
-function moveCard(d){ fPos=(fPos+d+cards.length)%cards.length; renderCard(); }
-function shuffleCards(){ shuffleArr(cards); fPos=0; renderCard(); toast('Deck shuffled 🔀'); }
+function moveCard(d){ var lim=flashLimit(); fPos=(fPos+d+lim)%lim; renderCard(); }
+function shuffleCards(){ var lim=flashLimit(); var unlocked=cards.slice(0,lim); shuffleArr(unlocked); for(var i=0;i<lim;i++) cards[i]=unlocked[i]; fPos=0; renderCard(); toast('Deck shuffled 🔀 — '+lim+' cards at your level'); }
 function markKnown(){ if(!knownSet[fPos]){ knownSet[fPos]=1; document.getElementById('fKnown').textContent=Object.keys(knownSet).length; addXP(10,'Card mastered'); } moveCard(1); }
 renderCard();
 
@@ -1208,15 +1559,93 @@ function renderPractice(){
   document.getElementById('pqScenario').innerHTML='<strong>Scenario:</strong> '+item.scenario;
   document.getElementById('pqQuestion').textContent=item.q+' ('+item.marks+' marks)';
   document.getElementById('pqAnswer').value='';
+  document.getElementById('pqAnswer').className='answer-box';
   document.getElementById('pqWords').textContent='0 words';
   document.getElementById('pqGuide').classList.remove('show');
   document.getElementById('pqSelf').classList.remove('show');
+  var pc=document.getElementById('pqCheck'); if(pc){ pc.className='pq-check'; }
+  var ps=document.getElementById('pqStatus'); if(ps){ ps.className='answer-status'; ps.textContent=''; }
 }
 function updateWordCount(){ var v=document.getElementById('pqAnswer').value.trim(); document.getElementById('pqWords').textContent=(v? v.split(/\s+/).length:0)+' words'; }
+/* ----- Written-answer checker: marks what YOU wrote, point by point ----- */
+/* One entry per practiceBank question, in the same order. Each check is a marking point in short form plus words that show the student actually wrote it. */
+var pqChecks=[
+ [{l:"Sender address doesn't match the real college / helpdesk domain",t:["sender","domain","email address","does not match","doesn't match","not the real","lookalike address","fake address","helpdesk address"]},{l:"Urgency / threat — 'act now or lose access'",t:["urgent","urgency","lose access","losing access","threat","act now","immediately","avoid losing","will be deleted","deleted"]},{l:"Link goes to a lookalike / unfamiliar website",t:["link","url","website address","lookalike","unfamiliar","fake website","fake site"]},{l:"Generic greeting, spelling/grammar errors, or asking for a password",t:["greeting","spelling","grammar","generic","password","errors"]}],
+ [{l:"It is a DDoS attack using a botnet",t:["ddos","distributed denial","denial of service","botnet"]},{l:"Traffic overwhelms the server so real customers can't be served",t:["flood","overwhelm","traffic","requests","bandwidth","legitimate"]},{l:"Availability is damaged",t:["availability"]},{l:"Financial and/or reputational impact on the retailer",t:["lost sales","financial","lose money","reputation","trust","competitor","lose customers","lost customers"]}],
+ [{l:"Asset + threat: student data threatened by unauthorised access",t:["student","personal data","asset","unauthorised","unauthorized","credential"]},{l:"Vulnerability: weak passwords and no MFA",t:["weak password","no mfa","no multi","vulnerab"]},{l:"Likelihood is high — with a reason",t:["likelihood"]},{l:"Impact is high — confidentiality, ICO, fines, trust — so overall risk is high",t:["impact"]}],
+ [{l:"VPN / encryption in transit — intercepted data can't be read",t:["vpn","encrypt"]},{l:"MFA — a stolen password alone can't be used to log in",t:["mfa","multi-factor","multi factor","two-factor","two factor","second factor","authenticator"]},{l:"Access controls / least privilege — only the files the job needs",t:["access control","least privilege","only access","permission"]},{l:"Another valid measure: encryption at rest, secure remote access or auto-locking",t:["encryption at rest","locking","remote access policy","secure remote"]}],
+ [{l:"Anti-malware helps: detects / quarantines malware",t:["anti-malware","antimalware","anti-virus","antivirus","quarantine","detects"]},{l:"Its limit: it can't stop a user typing a password into a fake page (no malware involved)",t:["fake website","fake page","typing","types their password","no malware","typed"]},{l:"Its limit: zero-day / new malware may be missed",t:["zero-day","zero day","new malware","not recognised","not recognized","bypass"]},{l:"Layer: email filtering blocks phishing before it reaches staff",t:["filtering","filter"]},{l:"More layers: staff training and MFA limit the damage if a phish gets through",t:["training","mfa","multi-factor"]},{l:"A justified conclusion — layered defences cover each other's weaknesses",t:["layer","conclusion","overall","cover each other"]}],
+ [{l:"Contain first: isolate affected computers / shared drive from the network",t:["contain","isolat","disconnect","remove from the network","off the network"]},{l:"Activate the IRP — report / escalate to the response team and senior staff",t:["incident response plan","irp","escalat","report","response team","senior"]},{l:"Preserve evidence — don't wipe, delete or pay yet",t:["evidence","preserve","do not delete","don't delete","not pay","do not pay"]},{l:"Why it matters: containment limits damage / spread",t:["spread","limit the damage","limits damage","stop it spreading","stops the ransomware"]}],
+ [{l:"Contain + preserve evidence",t:["contain","isolat"]},{l:"Assess severity / activate the IRP and response team",t:["assess","classify","severity","irp","incident response plan","response team"]},{l:"Eradicate, then recover from clean, tested backups — in that order",t:["eradicat","backup"]},{l:"Legal / communication duties: ICO within 72 hours, tell customers, police / Action Fraud",t:["ico","72 hour","action fraud","police","inform","tell customers","notify"]},{l:"Don't pay the ransom — with a reason",t:["not pay","don't pay","do not pay","no guarantee","fund"]},{l:"Lessons-learned review afterwards",t:["lessons learned","lessons-learned","review","lessons"]}],
+ [{l:"Chain of custody wasn't kept — no record of who handled evidence",t:["chain of custody"]},{l:"Worked on originals without imaging / write blockers — evidence could be altered",t:["imaging","image","write blocker","original"]},{l:"No hashing — can't prove files weren't changed",t:["hash"]},{l:"Overwritten logs — evidence incomplete, so a court can challenge it",t:["overwritten","incomplete","inadmissible","rejected","challenge","not be usable","may not be used","unusable"]}],
+ [{l:"UK GDPR / DPA: report a personal data breach to the ICO within 72 hours",t:["ico","72 hour","gdpr","data protection"]},{l:"ICO can investigate / fine the clinic for failing to protect data",t:["fine","investigat","enforcement"]},{l:"Attacker: Computer Misuse Act offence (this applies to the attacker, not the clinic)",t:["computer misuse"]},{l:"Inform affected people / possible compensation and reputation harm",t:["inform","compensation","reputation","tell patients","notify"]}],
+ [{l:"Insiders have legitimate access — they don't need to defeat the perimeter",t:["legitimate access","already have access","have access","insider"]},{l:"Insider harm can be accidental as well as malicious",t:["accidental","malicious","disgruntled","careless"]},{l:"External threats are also serious (phishing, ransomware, at scale)",t:["external","phishing","ransomware"]},{l:"Controls differ: least privilege / leavers process for insiders; firewalls / filtering / patching for external",t:["least privilege","leavers","firewall","filtering","patching","monitoring"]},{l:"A balanced conclusion — prioritise both by risk assessment (likelihood × impact)",t:["conclusion","overall","risk assessment","both","likelihood"]}],
+ [{l:"Shared logins — actions can't be traced, password widely known",t:["shared login","shared account","trace","traced","widely known"]},{l:"Screens visible to the public — shoulder surfing / unauthorised viewing",t:["screen","shoulder","public","visible","waiting area"]},{l:"Another linked weakness clearly stated (no auto-lock, no privacy screens, no access levels)",t:["locking","privacy screen","access level"]}],
+ [{l:"Lessons learned missed — the same weakness stays unfixed",t:["lessons","review","repeat","same incident"]},{l:"Evidence / records destroyed — needed for investigation, ICO, insurance or prosecution",t:["evidence","chain of custody","investigat","prosecution"]},{l:"Reporting duties missed or undermined",t:["ico","report","breach"]},{l:"Plan, training and controls won't be updated — repeat risk stays high",t:["update","training","plan","controls"]}],
+ [{l:"Recovery doesn't undo the breach — copying data damaged confidentiality",t:["confidentiality","copied","copied data"]},{l:"Legal duty: ICO within 72 hours + inform people at high risk",t:["ico","72 hour"]},{l:"Residents can't protect themselves if they aren't told",t:["protect themselves","fraud","change passwords","watch for"]},{l:"Trust / reputation: being found out later is worse than honest disclosure",t:["trust","reputation"]},{l:"Counterpoint considered (check facts first) — but that only justifies a short delay",t:["panic","confirm","check the facts","accurate","delay"]},{l:"A clear, justified conclusion",t:["conclusion","overall","therefore","wrong","should have"]}],
+ [{l:"Email filtering — reduces likelihood by blocking phishing before it arrives",t:["filtering","filter"]},{l:"Training — users spot and report phishing, reducing likelihood",t:["training","train"]},{l:"MFA — a stolen password alone is useless, reducing likelihood / impact",t:["mfa","multi-factor","multi factor"]},{l:"A valid alternative: backups reduce impact; least privilege limits what one account can reach",t:["backup","least privilege"]},{l:"Each control linked to likelihood OR impact (the link is where the marks are)",t:["likelihood","impact"]}]
+];
+function pqHas(text,terms){ for(var i=0;i<terms.length;i++){ if(text.indexOf(terms[i])!==-1) return true; } return false; }
+function pqNegated(text,idx){ var s=text.slice(Math.max(0,idx-40),idx+40); return /(not|n't|never|no guarantee|should not)/.test(s); }
+function analyseWritten(item){
+  var raw=document.getElementById('pqAnswer').value;
+  var text=' '+raw.toLowerCase().replace(/[’]/g,"'")+' ';
+  var words=raw.trim()? raw.trim().split(/\s+/).length:0;
+  var bi=practiceBank.indexOf(item); var checks=(bi>-1&&pqChecks[bi])?pqChecks[bi]:null;
+  var results=[], covered=0;
+  if(checks){ checks.forEach(function(c){ var got=pqHas(text,c.t); if(got) covered++; results.push({l:c.l,got:got}); }); }
+  else { item.points.forEach(function(p){ results.push({l:p,got:false}); }); }
+  var flags=[];
+  var payIdx=text.indexOf('pay the ransom'); if(payIdx===-1) payIdx=text.indexOf('paying the ransom');
+  if(payIdx!==-1 && !pqNegated(text,payIdx)) flags.push("You wrote about paying the ransom as if it's the answer. That's wrong — payment doesn't guarantee recovery or deletion of stolen data, and it funds crime. Write that the organisation should NOT pay, and why.");
+  if(bi===5){ var rI=text.indexOf('restore'), cI=Math.min.apply(null,['contain','isolat','disconnect'].map(function(w){var i=text.indexOf(w);return i===-1?9999:i;})); if(rI!==-1 && cI!==9999 && rI<cI) flags.push("Order problem in your answer: you put restoring before containing. That's wrong — if you restore while ransomware is still spreading, the clean systems just get infected again. Contain / isolate FIRST."); if(rI!==-1 && cI===9999) flags.push("Your answer jumps to restoring but never says to contain / isolate the affected machines. That's the wrong first move — the ransomware would still be spreading."); }
+  if(bi===11 && /(delet|just move on)/.test(text) && /(is fine|is good|is correct|is right|good idea)/.test(text)) flags.push("You've agreed with deleting the logs and moving on — that's the wrong position for this question. The question asks you to explain why it is POOR practice: evidence is destroyed and the lessons-learned stage is skipped.");
+  if((item.cmd==='Explain'||item.cmd==='Discuss'||item.cmd==='Evaluate') && words>25 && !/(because|so that|therefore|which means|this means|leads to|results in|so the|so it)/.test(text)) flags.push("You haven't explained anything — there is no 'because / so that / therefore…' in your answer. For "+item.cmd+" questions, a list of points with no explanation stays in the low band, however many points you name.");
+  if(words>0 && words < Math.max(15,item.marks*7)) flags.push("Your answer is very short for a "+item.marks+"-mark question ("+words+" words). At roughly a minute per mark, an examiner would expect about "+(item.marks)+" developed points — short answers almost always mean missing marks, even if what you wrote is correct.");
+  var target=checks? Math.min(checks.length, Math.max(item.marks,1)) : item.points.length;
+  if(item.marks>=6 && checks) target=checks.length;
+  var est= target? Math.round(Math.min(1,covered/target)*item.marks) : 0;
+  if(!words) est=0;
+  return {words:words,results:results,covered:covered,total:results.length,flags:flags,est:est};
+}
+function checkWrittenAnswer(){
+  var item=pList[pPos]; var a=analyseWritten(item);
+  var box=document.getElementById('pqCheck'); var list=document.getElementById('pqCheckList'); var verdict=document.getElementById('pqVerdict'); var summary=document.getElementById('pqCheckSummary'); var flagBox=document.getElementById('pqWrongFlags'); var status=document.getElementById('pqStatus'); var ta=document.getElementById('pqAnswer');
+  list.innerHTML=''; flagBox.innerHTML='';
+  a.results.forEach(function(r){
+    var li=document.createElement('li'); li.className=r.got?'got':'missed';
+    var ic=document.createElement('span'); ic.className='ic'; ic.textContent=r.got?'✓':'✗'; li.appendChild(ic);
+    var div=document.createElement('div'); var b=document.createElement('strong'); b.textContent=r.got?'You wrote this: ':'WRONG / MISSING in your answer: '; div.appendChild(b); div.appendChild(document.createTextNode(r.l));
+    if(!r.got){ var sm=document.createElement('small'); sm.textContent="Your answer doesn't mention this — an examiner can't award this mark. Add a sentence about it, in your own words, linked to the scenario."; div.appendChild(sm); }
+    li.appendChild(div); list.appendChild(li);
+  });
+  a.flags.forEach(function(f){ var d=document.createElement('div'); d.className='wrong-flag'; d.textContent='⚠️ What’s wrong: '+f; flagBox.appendChild(d); });
+  var cls, vtxt, stxt;
+  if(!a.words){ cls='bad'; vtxt='✗ Not marked yet — the box is empty, so this would score 0 / '+item.marks+'.'; stxt='Write an answer in the box first — checking an empty box can only score 0.'; }
+  else if(a.est<=Math.floor(item.marks/2)){ cls='bad'; vtxt='✗ This answer is wrong / incomplete — about '+a.est+' / '+item.marks+' marks as written.'; stxt='You covered '+a.covered+' of the '+a.total+' marking points we checked for. The red ✗ points below are what is wrong or missing in YOUR answer — fix those first, don’t just read the model answer.'; }
+  else if(a.est<item.marks){ cls='mid'; vtxt='◐ Part-way there — about '+a.est+' / '+item.marks+' marks as written.'; stxt='You covered '+a.covered+' of the '+a.total+' marking points we checked for. What you wrote isn’t all wrong — but the red ✗ points below are still missing, and they are exactly the marks you would lose.'; }
+  else { cls='good'; vtxt='✓ This covers the marking points — about '+a.est+' / '+item.marks+' marks.'; stxt='You covered '+a.covered+' of the '+a.total+' marking points we checked for, and no wrong moves were spotted. Now compare your wording with the model answer to sharpen it.'; }
+  if(a.flags.length && a.words) vtxt+=' There’s also a specific mistake flagged below.';
+  box.className='pq-check show '+cls; verdict.textContent=vtxt; summary.textContent=stxt;
+  status.className='answer-status show '+(cls==='bad'?'bad':cls==='mid'?'mid':'good'); status.textContent=vtxt;
+  ta.classList.remove('is-wrong','is-partial','is-good'); ta.classList.add(cls==='bad'?'is-wrong':cls==='mid'?'is-partial':'is-good');
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  return a;
+}
 function revealMarking(){
   var item=pList[pPos];
+  var a=analyseWritten(item);
+  /* Run the checker too, so revealing doesn't just dump the correct answer — it first shows what was wrong in theirs. */
+  if(document.getElementById('pqAnswer').value.trim()) checkWrittenAnswer();
   var ul=document.getElementById('pqPoints'); ul.innerHTML='';
-  item.points.forEach(function(pt){ var liEl=document.createElement('li'); liEl.textContent=pt; ul.appendChild(liEl); });
+  item.points.forEach(function(pt,idx){
+    var liEl=document.createElement('li');
+    var res=a.results[idx]; var got=res?res.got:false;
+    liEl.className=document.getElementById('pqAnswer').value.trim()?(got?'got':'missed'):'';
+    var span=document.createElement('span'); span.textContent=pt; liEl.appendChild(span);
+    if(document.getElementById('pqAnswer').value.trim()){ var tg=document.createElement('span'); tg.className='tag'; tg.textContent=got?'✓ You wrote this':'✗ You missed this'; liEl.appendChild(tg); }
+    ul.appendChild(liEl);
+  });
   document.getElementById('pqModel').textContent=item.model;
   document.getElementById('pqTip').textContent=item.tip;
   document.getElementById('pqGuide').classList.add('show');
@@ -1359,10 +1788,32 @@ var examBank100=[
 {aim:"D",q:"In a risk assessment, an asset is…",o:["The attacker","What you are protecting — data, systems, people, money or reputation","The vulnerability","The control you choose last"],a:1,e:"Start every risk assessment with the asset, then threat, vulnerability, likelihood, impact, risk, control."},
 {aim:"D",q:"What is the difference between a threat and a vulnerability?",o:["There is no difference","A threat is something that could cause harm; a vulnerability is the weakness it exploits","A vulnerability is the attacker; a threat is the defence","A threat is always internal"],a:1,e:"Threat × Vulnerability × Impact creates risk. E.g. threat = ransomware, vulnerability = unpatched server, asset = learner files."}
 ];
-var scCount=20, scAimFilter='all', scTestList=[], scPos=0, scAnswers=[], scAnsweredCurrent=false;
+var scCount=10, scAimFilter='all', scTestList=[], scPos=0, scAnswers=[], scAnsweredCurrent=false;
 function scPool(){ return scAimFilter==='all' ? examBank100.slice() : examBank100.filter(function(x){return x.aim===scAimFilter}); }
-function scUpdateNote(){ var pool=scPool(); var n=Math.min(scCount,pool.length); document.getElementById('scPoolNote').textContent=n+' questions will be picked at random from '+(scAimFilter==='all'?'the full bank of 100':('Aim '+scAimFilter+' — '+pool.length+' questions available'))+'. No two tests are the same.'; if(scCount>pool.length){ document.getElementById('scPoolNote').textContent+=' (You chose '+scCount+', so you will get all '+pool.length+' available for this topic.)'; } }
-function scSetCount(n,btn){ scCount=n; document.querySelectorAll('#scCountChoices .sc-choice').forEach(function(b){b.classList.remove('sel')}); btn.classList.add('sel'); scUpdateNote(); }
+function refreshScoreCheckLocks(){
+ // Score Check size is NEVER locked by level — every learner can pick 10, 20, 30, 50 or 100 at any level.
+ document.querySelectorAll('#scCountChoices .sc-choice').forEach(function(b){
+  b.classList.remove('locked');
+  b.disabled=false;
+  b.removeAttribute('aria-disabled');
+  b.style.textDecoration='none';
+  b.style.opacity='1';
+  b.style.cursor='pointer';
+ });
+ var hasSel=false;
+ document.querySelectorAll('#scCountChoices .sc-choice').forEach(function(b){ if(parseInt(b.getAttribute('data-count')||"0",10)===scCount){ b.classList.add('sel'); hasSel=true; } });
+ if(!hasSel){
+  var first=document.querySelector('#scCountChoices .sc-choice');
+  if(first){ scCount=parseInt(first.getAttribute('data-count')||"10",10); first.classList.add('sel'); }
+ }
+ var note=document.getElementById('scLevelNote');
+ if(note){
+  var def=currentLevelDef();
+  note.textContent="Pick any size you like — 10, 20, 30, 50 or the full 100 questions. Every size is open at every level — you are Level "+def.level+" ("+def.title+"), and that never locks your test size.";
+ }
+}
+function scUpdateNote(){ refreshScoreCheckLocks(); var pool=scPool(); var n=Math.min(scCount,pool.length); document.getElementById('scPoolNote').textContent='You picked '+scCount+' questions — '+n+' will be picked at random from '+(scAimFilter==='all'?'the full bank of 100':('Aim '+scAimFilter+' — '+pool.length+' questions available'))+'. No two tests are the same.'; if(scCount>pool.length){ document.getElementById('scPoolNote').textContent+=' (You chose '+scCount+', so you will get all '+pool.length+' available for this topic.)'; } }
+function scSetCount(n,btn){ scCount=n; document.querySelectorAll('#scCountChoices .sc-choice').forEach(function(b){ b.classList.remove('sel'); b.classList.remove('locked'); b.disabled=false; b.removeAttribute('aria-disabled'); }); if(btn){ btn.classList.add('sel'); } else { document.querySelectorAll('#scCountChoices .sc-choice').forEach(function(b){ if(parseInt(b.getAttribute('data-count')||"0",10)===n) b.classList.add('sel'); }); } scUpdateNote(); }
 function scSetAim(a,btn){ scAimFilter=a; document.querySelectorAll('#scAimChoices .sc-choice').forEach(function(b){b.classList.remove('sel')}); btn.classList.add('sel'); scUpdateNote(); }
 function startScoreCheck(){
   var pool=shuffleArr(scPool());
@@ -1427,6 +1878,7 @@ function finishSC(early){
   var byAim={}; scAnswers.forEach(function(a){ if(!byAim[a.item.aim]) byAim[a.item.aim]={c:0,t:0}; byAim[a.item.aim].t++; if(a.correct) byAim[a.item.aim].c++; });
   var parts=[]; ['A','B','C','D'].forEach(function(k){ if(byAim[k]) parts.push('Aim '+k+': '+byAim[k].c+'/'+byAim[k].t); });
   document.getElementById('scBreakdown').textContent=(early?'Test ended early — score is for the '+total+' questions you answered. ':'')+parts.join('  •  ')+'  •  Wrong answers to revise: '+(total-score);
+  if(total>0 && (progress.bestScore===null || progress.bestScore===undefined || pct>progress.bestScore)){ progress.bestScore=pct; saveProgress(); renderProgress(); }
   if(pct>=80 && !early) addXP(50,'Score Check smashed');
   renderReview('all');
   document.getElementById('scoreCheck').scrollIntoView({behavior:'smooth',block:'start'});
@@ -1491,6 +1943,8 @@ var gg=document.getElementById('glossGrid');
 function renderGlossary(list){ gg.innerHTML=''; list.forEach(function(g){ var d=document.createElement('div'); d.className='term'; d.innerHTML='<b>'+g[0]+'</b><p>'+g[1]+'</p>'; gg.appendChild(d); }); document.getElementById('gEmpty').classList.toggle('hidden', list.length>0); }
 function filterGlossary(){ var q=document.getElementById('gSearch').value.toLowerCase(); renderGlossary(glossary.filter(function(g){ return (g[0]+' '+g[1]).toLowerCase().indexOf(q)>-1; })); }
 renderGlossary(glossary);
+/* Final sync once every game is defined — show the saved level everywhere */
+renderJourney(); applyLevelGates(); try{ scUpdateNote(); }catch(e){}
 </script>
 </body>
 </html>
