@@ -297,6 +297,39 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .model-para{background:#e6f7f3;border:1px solid #9adfd2;color:#064e42;border-radius:14px;padding:16px;margin-top:12px;display:none}
 .model-para.show{display:block}
 @media(prefers-color-scheme:dark){.model-para{background:#0a2e28;border-color:#17594d;color:#baf5e8}}
+/* FUN RISK DETECTIVE ADDITIONS */
+.workit{background:var(--navy);color:#fff;border-radius:16px;padding:18px;margin-top:14px}
+.workit h4{margin:0 0 6px;font-size:1.05rem}
+.workit p{color:#c7dde5;margin:0;font-size:.94rem}
+.workit-step{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:13px 14px;margin-top:10px;display:none}
+.workit-step.show{display:block}
+.workit-step b{color:#7ef0dd}
+.clue-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:640px){.clue-cols{grid-template-columns:1fr}}
+.clue-col{border-radius:14px;padding:16px;border:1px solid var(--line)}
+.clue-col.like{background:#eef6ff;border-color:#a9c6e8}
+.clue-col.impact{background:#fff1f0;border-color:#f1a49c}
+@media(prefers-color-scheme:dark){.clue-col.like{background:#122a3c}.clue-col.impact{background:#2b100d}}
+.clue-col h4{margin:0 0 8px;font-size:.98rem}
+.clue-col ul{margin:0;padding-left:18px}
+.clue-col li{margin:6px 0;font-size:.92rem}
+.live-calc{margin-top:12px;background:#04121b;border:1px solid #2a526b;border-radius:14px;padding:14px 16px;color:#fff;text-align:center}
+.game.light .live-calc{background:var(--navy)}
+.live-calc .calc-big{font-family:ui-monospace,Consolas,monospace;font-size:1.25rem;font-weight:800;color:#7ef0dd}
+.live-calc p{margin:4px 0 0;color:#c7dde5;font-size:.9rem}
+.clue-panel{display:none;margin-top:12px;background:rgba(255,255,255,.07);border:1px dashed var(--amber);border-radius:14px;padding:14px}
+.clue-panel.show{display:block}
+.clue-panel h4{margin:0 0 6px;font-size:.95rem}
+.clue-panel ul{margin:0 0 10px;padding-left:18px}
+.rush-matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.rush-cell{border:2px solid #2a526b;background:#0f2d42;color:#fff;border-radius:12px;padding:12px 8px;font-weight:800;text-align:center;min-height:64px}
+.rush-cell small{display:block;font-weight:600;font-size:.78rem;color:#a9c6d1;margin-top:2px}
+.rush-cell.correct{background:#0f5132!important;border-color:#2ecc71!important;color:#fff!important}
+.rush-cell.wrong{background:#6b1a12!important;border-color:#e94f37!important;color:#fff!important}
+.rush-cell.dim{opacity:.55}
+.rush-given{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rush-given span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 11px;font-weight:700;font-size:.9rem}
+.fun-badge{display:inline-block;background:var(--amber);color:#2b1a00;border-radius:999px;padding:6px 10px;font-weight:800;font-size:.82rem}
 
 /* EXAM PRACTICE */
 .practice-hero{background:var(--navy);color:#fff;border-radius:20px;padding:22px;display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center;margin-bottom:16px}
@@ -582,7 +615,7 @@ body.is-hidden .ticker-track,body.is-hidden .pulse,body.is-hidden .cursor{animat
         <div class="stat"><b>4</b><span>Learning aims A–D</span></div>
         <div class="stat"><b>6</b><span>Response stages</span></div>
         <div class="stat"><b>40+</b><span>Key terms to master</span></div>
-        <div class="stat"><b>6</b><span>Games to play</span></div>
+        <div class="stat"><b>7</b><span>Games to play</span></div>
       </div>
     </div>
     <div class="hero-img"><svg viewBox="0 0 1200 900" role="img" aria-label="Illustration of a cyber security operations scene: a shield, padlock, warning sign and monitors showing network alerts" xmlns="http://www.w3.org/2000/svg"><title>Cyber security operations — shield, locks and network alerts on monitors</title><defs><pattern id="heroDots" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3" fill="#ffffff" opacity="0.05"/></pattern></defs><rect width="1200" height="900" fill="#0d2a3d"/><rect width="1200" height="900" fill="url(#heroDots)"/><g stroke="#00a8cc" stroke-width="3" opacity="0.45"><line x1="150" y1="150" x2="330" y2="95"/><line x1="330" y1="95" x2="470" y2="200"/><line x1="730" y1="200" x2="950" y2="120"/><line x1="950" y1="120" x2="1040" y2="250"/><line x1="150" y1="150" x2="185" y2="300"/><line x1="1040" y1="250" x2="1010" y2="400"/></g><g><circle cx="150" cy="150" r="13" fill="#00b4a2"/><circle cx="330" cy="95" r="10" fill="#00a8cc"/><circle cx="950" cy="120" r="13" fill="#00a8cc"/><circle cx="185" cy="300" r="10" fill="#00b4a2"/><circle cx="1040" cy="250" r="12" fill="#e94f37"/></g><path d="M600 105 L745 155 V295 C745 405 675 470 600 505 C525 470 455 405 455 295 V155 Z" fill="#00b4a2"/><path d="M525 295 L585 355 L685 235" fill="none" stroke="#04201c" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/><g><path d="M152 432 V392 a43 43 0 0 1 86 0 V432" fill="none" stroke="#f5a623" stroke-width="22"/><rect x="118" y="428" width="154" height="122" rx="18" fill="#f5a623"/><circle cx="195" cy="478" r="14" fill="#2b1a00"/><rect x="188" y="484" width="14" height="26" rx="7" fill="#2b1a00"/></g><g><path d="M1010 415 L1112 592 L908 592 Z" fill="#f5a623"/><rect x="1001" y="478" width="18" height="56" rx="9" fill="#2b1a00"/><circle cx="1010" cy="560" r="11" fill="#2b1a00"/></g><g><rect x="90" y="640" width="300" height="170" rx="14" fill="#081a26" stroke="#2a526b" stroke-width="4"/><rect x="450" y="640" width="300" height="170" rx="14" fill="#081a26" stroke="#2a526b" stroke-width="4"/><rect x="810" y="640" width="300" height="170" rx="14" fill="#081a26" stroke="#2a526b" stroke-width="4"/><rect x="215" y="810" width="50" height="22" fill="#2a526b"/><rect x="575" y="810" width="50" height="22" fill="#2a526b"/><rect x="935" y="810" width="50" height="22" fill="#2a526b"/><circle cx="240" cy="722" r="38" fill="none" stroke="#00d9c0" stroke-width="8"/><path d="M218 722 L234 738 L264 704" fill="none" stroke="#00d9c0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M578 700 V682 a22 22 0 0 1 44 0 V700" fill="none" stroke="#f5a623" stroke-width="11"/><rect x="562" y="698" width="76" height="58" rx="10" fill="#f5a623"/><circle cx="600" cy="722" r="8" fill="#2b1a00"/><rect x="855" y="678" width="180" height="13" rx="6" fill="#00a8cc"/><rect x="855" y="708" width="138" height="13" rx="6" fill="#00a8cc" opacity="0.7"/><rect x="855" y="738" width="205" height="13" rx="6" fill="#e94f37"/></g><rect x="60" y="842" width="1080" height="10" rx="5" fill="#2a526b"/></svg></div>
@@ -771,7 +804,7 @@ body.is-hidden .ticker-track,body.is-hidden .pulse,body.is-hidden .cursor{animat
         <li><strong>Threat + vulnerability</strong> — what could attack it, and the weakness it exploits.</li>
         <li><strong>Likelihood × Impact = Risk</strong> — judge both, don't guess: use evidence (past incidents, how common the attack is, how easy the weakness is to exploit; and CIA damage, cost, downtime, fines).</li>
         <li><strong>Control + residual risk</strong> — choose a defence matched to that threat, then state the risk that remains and review it regularly.</li></ul>
-      <p style="margin:8px 0 0">Practise this for real in <strong>Game 5: Risk Assessor</strong> and <strong>Game 6: Explain the Threat</strong> on the Games page.</p></div></div>
+      <p style="margin:8px 0 0">Practise this for real on the Games page: <strong>Game 5: Risk Detective</strong> (hunt clues, rate, work it out), <strong>Game 6: Explain the Threat</strong>, and <strong>Game 7: Risk Rush</strong> (tap the matrix square against the clock).</p></div></div>
     <div class="exam-link"><strong>Exam link:</strong> Don't just name a threat — explain <em>how it works</em> and <em>what it damages</em> (confidentiality, integrity or availability). That turns a 2-mark answer into a 4-mark answer.</div>
   </div>
 
@@ -835,13 +868,27 @@ body.is-hidden .ticker-track,body.is-hidden .pulse,body.is-hidden .cursor{animat
 
 <!-- GAMES -->
 <section id="play" data-page="play">
-  <div class="section-head"><div class="label">// Games — Active Revision</div><h2>Play to revise 🎮</h2><p>Earn XP across all six games — including the new Risk Assessor and Explain the Threat games below. Getting a question wrong and reading the explanation teaches you more than getting it right by guessing — so don't fear mistakes here.</p></div>
+  <div class="section-head"><div class="label">// Games — Active Revision</div><h2>Play to revise 🎮</h2><p>Earn XP across all seven games. <strong>Risk assessment is a big part of the exam — and the bit learners say they “just can’t work out”.</strong> So Games 5, 6 and the new Game 7 turn it into a detective game: hunt for clues, work out Likelihood × Impact on the matrix, then pick the control that stops it. No guessing — every case shows you <em>how</em> the answer is worked out. Getting one wrong and reading why teaches you more than getting it right by luck.</p></div>
 
   <!-- LEARN: RISK ASSESSMENT -->
   <div class="risk-learn" aria-label="Learn what a risk assessment is">
-    <div class="label">// Learn First — Risk Assessment</div>
-    <h3 style="font-size:1.35rem;margin-bottom:8px">What a risk assessment should be — and do</h3>
-    <p style="color:var(--muted);margin:0">A <strong style="color:var(--ink)">risk assessment</strong> is a structured way of deciding <em>what could go wrong, how likely it is, how bad it would be, and what to do about it — before it happens</em>. Organisations do it to protect assets (data, systems, people, money, reputation) and to spend time and money on the biggest risks first, not the scariest-sounding ones. In the exam, a good risk assessment answer always names the asset, the threat, the vulnerability, likelihood, impact, the overall risk, and a control that actually stops or reduces that specific threat.</p>
+    <div class="label">// Learn First — Risk Assessment • Big Exam Topic</div>
+    <h3 style="font-size:1.35rem;margin-bottom:8px">Become a Risk Detective — learn to work it out, step by step</h3>
+    <p style="color:var(--muted);margin:0">Stuck on risk assessment? You are not alone — it is one of the biggest, most-marked parts of the exam, and it feels hard because it looks like maths. It isn’t. It is <strong style="color:var(--ink)">detective work</strong>: find the clues in the scenario, turn them into two numbers, multiply them, and you have the answer. A <strong style="color:var(--ink)">risk assessment</strong> decides <em>what could go wrong, how likely it is, how bad it would be, and what to do about it — before it happens</em>. A good exam answer always names the asset, the threat, the vulnerability, likelihood, impact, the overall risk, and a control that actually stops that specific threat.</p>
+    <div class="clue-cols" aria-label="How to decide likelihood and impact">
+      <div class="clue-col like"><h4>🔵 Likelihood clues — “Will it probably happen here?”</h4><ul><li>Has it <strong>happened before</strong> here, or is it happening a lot elsewhere?</li><li>Is the weakness <strong>easy to exploit</strong> — weak passwords, no training, no filtering, missing patches?</li><li>Are attackers <strong>actively targeting</strong> schools, colleges or this type of organisation?</li><li>If YES to most of these → <strong>High (3)</strong>. Some clues → <strong>Medium (2)</strong>. Hard to exploit + strong defences already → <strong>Low (1)</strong>.</li></ul></div>
+      <div class="clue-col impact"><h4>🔴 Impact clues — “How bad if it DOES happen?”</h4><ul><li>What CIA damage? <strong>Confidentiality</strong> (data leaked), <strong>Integrity</strong> (data changed), <strong>Availability</strong> (systems down).</li><li>Is it <strong>personal / sensitive data</strong>? That brings ICO reporting in 72 hours, fines and compensation.</li><li>How much <strong>downtime, cost and reputation damage</strong>? Whole network down = High. One isolated, low-value device = Low.</li><li>Many people + sensitive data + long downtime → <strong>High (3)</strong>. Limited damage → <strong>Medium (2)</strong>. Isolated + no personal data → <strong>Low (1)</strong>.</li></ul></div>
+    </div>
+    <div class="workit" aria-label="Worked example — work one out together">
+      <h4>▶ Work one out with me — tap “Next step” and say each answer out loud first</h4>
+      <p><strong style="color:#fff">Case:</strong> A college stores exam results. Staff have had no phishing training, there is no MFA, and phishing attacks on colleges have risen this year.</p>
+      <div class="workit-step" data-workit="0"><b>Step 1 — Asset, threat, vulnerability:</b> Asset = exam results &amp; student data. Threat = phishing stealing logins. Vulnerability = no training + no MFA.</div>
+      <div class="workit-step" data-workit="1"><b>Step 2 — Likelihood:</b> No training, no MFA, and attacks are rising — an attacker would find this easy. That is <b>High = 3</b>.</div>
+      <div class="workit-step" data-workit="2"><b>Step 3 — Impact:</b> Exam &amp; personal data leaked = confidentiality broken, ICO 72-hour reporting, fines and loss of trust. That is <b>High = 3</b>.</div>
+      <div class="workit-step" data-workit="3"><b>Step 4 — Work it out:</b> 3 × 3 = <b>9 = CRITICAL</b>. On the matrix, top-right corner. This cannot wait — act now.</div>
+      <div class="workit-step" data-workit="4"><b>Step 5 — Stop it + residual risk:</b> Training + email filtering + MFA. Training and filtering cut likelihood, MFA makes a stolen password useless. Risk drops — but it is not zero, so review it. <strong style="color:#fff">That 5-step chain is a full-marks exam answer.</strong> Now try it yourself in Games 5 and 7 below.</div>
+      <div class="row" style="margin-top:12px"><button class="btn btn-teal" id="workitBtn" onclick="nextWorked()">Next step →</button><button class="btn btn-outline" onclick="resetWorked()">↺ Start again</button><span style="align-self:center;color:#a9c6d1;font-size:.9rem" id="workitCount">Step 0 / 5 revealed</span></div>
+    </div>
     <div class="risk-steps">
       <div class="risk-step"><span class="n">STEP 1</span><b>Identify the assets</b><span>What are we protecting? Student records, exam data, finance systems, the network, staff logins.</span></div>
       <div class="risk-step"><span class="n">STEP 2</span><b>Identify threats &amp; vulnerabilities</b><span>What could attack it (phishing, ransomware, insider) and what weakness lets it in (weak passwords, no training, unpatched software)?</span></div>
@@ -917,11 +964,13 @@ body.is-hidden .ticker-track,body.is-hidden .pulse,body.is-hidden .cursor{animat
   <div class="games-grid">
     <!-- RISK ASSESSOR -->
     <article class="game" aria-label="Risk assessment game" style="grid-column:1/-1">
-      <div class="score-row"><span class="pill">GAME 5 • RISK ASSESSOR 🧭</span><span class="pill">Case <b id="raIdx">1</b> / 6 • Score <b id="raScore">0</b></span></div>
-      <h3 style="margin-top:10px">Assess the risk — then stop it</h3>
-      <p class="sub">Work like a real risk assessor: break the case into asset, threat and vulnerability, rate likelihood and impact, get the overall risk from the matrix, then choose the control that actually stops it.</p>
+      <div class="score-row"><span class="pill">GAME 5 • RISK DETECTIVE 🧭</span><span class="pill">Case <b id="raIdx">1</b> / 6 • Score <b id="raScore">0</b> • Streak <b id="raStreak">0</b> 🔥</span></div>
+      <h3 style="margin-top:10px">Risk Detective — assess it, work it out, stop it</h3>
+      <p class="sub">You are the detective. <strong style="color:#fff">1)</strong> Read the case. <strong style="color:#fff">2)</strong> Tap “Hunt for clues” if you get stuck — it sorts the clues into Likelihood and Impact for you. <strong style="color:#fff">3)</strong> Rate both, watch the calculation build live underneath, then <strong style="color:#fff">4)</strong> pick the control that stops THIS threat. Get both ratings right for a streak bonus.</p>
       <div class="progress"><i id="raProg" style="width:0%"></i></div>
       <p class="qtext" id="raScenario"></p>
+      <div class="row"><button class="btn btn-amber" onclick="toggleRaClues()">🔍 Hunt for clues — sort them for me</button></div>
+      <div class="clue-panel" id="raCluePanel" aria-live="polite"><h4 style="color:#ffd166">🔵 Likelihood clues in this case</h4><ul id="raCluesL"></ul><h4 style="color:#ffb4a8">🔴 Impact clues in this case</h4><ul id="raCluesI"></ul><p style="margin:0;font-size:.9rem;color:#c7dde5">Use the clues, don’t guess: lots of strong clues on a side = 3, some = 2, weak / isolated = 1.</p></div>
       <div class="ra-breakdown">
         <div><b>Asset — what is at risk?</b><span id="raAsset"></span></div>
         <div><b>Threat — what could attack it?</b><span id="raThreat"></span></div>
@@ -935,6 +984,7 @@ body.is-hidden .ticker-track,body.is-hidden .pulse,body.is-hidden .cursor{animat
           <button class="rate-btn" onclick="setRate('I',1,this)">Low (1)</button><button class="rate-btn" onclick="setRate('I',2,this)">Medium (2)</button><button class="rate-btn" onclick="setRate('I',3,this)">High (3)</button>
         </div></div>
       </div>
+      <div class="live-calc" aria-live="polite"><span class="calc-big" id="raLiveCalc">Likelihood ? × Impact ? = ?</span><p id="raLiveHint">Tap a Likelihood and an Impact above — your calculation and matrix level will appear here as you work it out.</p></div>
       <div class="row"><button class="btn btn-teal" id="raCheckBtn" onclick="checkRisk()">Calculate my risk rating →</button></div>
       <div class="feedback" id="raFeed"></div>
       <div id="raControlBox" class="hidden">
@@ -957,6 +1007,30 @@ body.is-hidden .ticker-track,body.is-hidden .pulse,body.is-hidden .cursor{animat
     <div class="feedback" id="exFeed" style="background:var(--surface2);color:var(--ink)"></div>
     <div class="model-para" id="exModel"><strong>Your full-marks paragraph:</strong><p id="exModelText" style="margin:6px 0 0"></p></div>
     <div class="row"><button class="btn btn-teal" onclick="nextExplain()">Next threat →</button><button class="btn btn-ghost" onclick="resetExplain()">↺ Rebuild this one</button></div>
+  </article>
+
+  <div style="height:16px"></div>
+  <!-- RISK RUSH -->
+  <article class="game" aria-label="Risk Rush matrix game">
+    <div class="score-row"><span class="pill">GAME 7 • RISK RUSH ⚡ MATRIX DASH</span><span class="pill">Round <b id="rushIdx">–</b> / 10 • Score <b id="rushScore">0</b> • Streak <b id="rushStreak">0</b> 🔥 • <span id="rushTimer">0:00</span></span></div>
+    <h3 style="margin-top:10px">Risk Rush — tap the right square on the matrix, fast</h3>
+    <p class="sub">This is the fun bit that makes the working-out automatic. Each round gives you a mini-case with its Likelihood and Impact already worked out. <strong style="color:#fff">Multiply them in your head, find that square on the 3 × 3 matrix, and tap it.</strong> Example: Likelihood High (3) × Impact Medium (2) = 6 → tap the “6 — HIGH” square. Ten rounds, against the clock — beat your own time and keep your streak alive.</p>
+    <div id="rushStartBox">
+      <p class="qtext">Ready? Say it out loud each round: “3 times 2 is 6 — that’s HIGH.” That sentence is exactly what to write in the exam.</p>
+      <div class="row"><button class="btn btn-teal" style="font-size:1.05rem" onclick="startRush()">▶ Start Risk Rush — 10 rounds</button></div>
+    </div>
+    <div id="rushPlayBox" class="hidden">
+      <p class="qtext" id="rushText"></p>
+      <div class="rush-given"><span id="rushLike"></span><span id="rushImp"></span><span class="fun-badge" id="rushSay">Say it: ? × ? = ?</span></div>
+      <div class="rush-matrix" id="rushMatrix" role="group" aria-label="Risk matrix — tap the correct square"></div>
+      <div class="feedback" id="rushFeed"></div>
+      <div class="row"><button class="btn btn-amber" id="rushNextBtn" onclick="nextRush()" disabled style="opacity:.5">Tap a square first…</button><button class="btn btn-outline" onclick="quitRush()">End Rush</button></div>
+    </div>
+    <div id="rushResultBox" class="hidden">
+      <p class="qtext" id="rushResultText"></p>
+      <div class="feedback show" id="rushResultDetail"></div>
+      <div class="row"><button class="btn btn-teal" onclick="startRush()">↺ Play again — beat your time</button></div>
+    </div>
   </article>
 </section>
 
@@ -1175,7 +1249,7 @@ var ALL_MISSIONS=[
  {t:"Put the 6 response stages in order (Game 3)",page:"play"},
  {t:"Take a Score Check test — pick your own size (10, 20, 30, 50 or 100)",page:"practice"},
  {t:"Write one written exam answer and check what’s wrong",page:"practice"},
- {t:"Play Risk Assessor and rate likelihood × impact",page:"play"},
+ {t:"Play Risk Detective (Game 5) — hunt clues, rate likelihood × impact, then beat Risk Rush (Game 7)",page:"play"},
  {t:"Build one full-marks explanation in Game 6 and read the Exam Tips page",page:"tips"},
  {t:"Search the glossary for 5 terms you find hardest and test yourself on them",page:"glossary"},
  {t:"Do one timed written answer — set the timer and write without notes",page:"practice"},
@@ -1506,6 +1580,18 @@ function answerS(btn,i,s){
 function nextScenario(){ sPos=(sPos+1)%scenarios.length; renderScenario(); }
 renderScenario();
 
+/* ---------- WORKED EXAMPLE: WORK ONE OUT WITH ME ---------- */
+var workedPos=0;
+function nextWorked(){
+  var steps=document.querySelectorAll('[data-workit]');
+  if(workedPos>=steps.length){ toast('Worked example complete — now try Game 5 yourself!'); return; }
+  steps[workedPos].classList.add('show'); workedPos++;
+  var c=document.getElementById('workitCount'); if(c) c.textContent='Step '+workedPos+' / '+steps.length+' revealed';
+  var b=document.getElementById('workitBtn'); if(b) b.textContent=workedPos>=steps.length?'✓ Finished — now try Game 5 ↓':'Next step →';
+  if(workedPos===steps.length) addXP(10,'Worked a risk example');
+}
+function resetWorked(){ workedPos=0; document.querySelectorAll('[data-workit]').forEach(function(s){s.classList.remove('show')}); var c=document.getElementById('workitCount'); if(c) c.textContent='Step 0 / 5 revealed'; var b=document.getElementById('workitBtn'); if(b) b.textContent='Next step →'; }
+
 /* ---------- GAME 5: RISK ASSESSOR ---------- */
 var raBank=[
  {title:"Case 1 — The college inbox",scenario:"A college holds student personal data and exam entries. Staff regularly receive convincing fake login emails, nobody has had phishing training, there is no email filtering, and passwords are used on their own — no MFA.",asset:"Student personal data, exam entries and staff login credentials",threat:"Phishing / social engineering leading to credential theft and a data breach",vuln:"Untrained staff, no email filtering, single-factor passwords",L:3,I:3,Lwhy:"Phishing is one of the most common attacks and untrained staff with no filtering are very likely to click.",Iwhy:"Personal data loss damages confidentiality, triggers the ICO 72-hour rule and possible fines, and destroys trust.",controls:["Staff phishing training + email filtering + MFA on all accounts","Change the Wi-Fi password once a year","Buy faster computers so emails load quicker","Tell staff to delete any email they do not like the look of"],ca:0,ce:"Training reduces people clicking, filtering stops many phishing emails arriving, and MFA means a stolen password alone is not enough to log in. Together they cut likelihood sharply — the residual risk is lower, but training and filtering must be kept up to date."},
@@ -1515,8 +1601,31 @@ var raBank=[
  {title:"Case 5 — The old library laptops",scenario:"A public library has six old laptops for browsing. They hold no personal data, sit on a separate network from staff systems, but no longer receive security updates.",asset:"Public browsing laptops (low-value, isolated)",threat:"Malware infection of unsupported, unpatched devices",vuln:"Out-of-support operating system with no patches",L:2,I:1,Lwhy:"Unpatched devices are regularly scanned and infected, so infection is plausible over time.",Iwhy:"Impact is low: no personal data, an isolated network, and the laptops can be re-imaged or replaced without affecting staff services.",controls:["Shut the library service immediately and treat it as critical","Plan replacement / patching, keep the laptops isolated, re-image them regularly and monitor","Do nothing at all — old laptops cannot be infected","Give the laptops access to the staff network so IT can watch them"],ca:1,ce:"This is a LOW risk (2 × 1 = 2), so a planned, proportionate response is right: schedule replacement, keep isolation, and monitor. Risk assessment stops you wasting critical-level effort on a low-level risk."},
  {title:"Case 6 — The leaver who never left",scenario:"A retailer's customer database can be reached with an admin account belonging to someone who left three months ago. The account is still active, has full access, and its activity is not reviewed.",asset:"Customer database (names, addresses, order history)",threat:"Insider / unauthorised access using a dormant admin account",vuln:"No leavers process, excessive privileges, no log review",L:2,I:3,Lwhy:"The account exists and works — anyone who knows or guesses it, including the ex-employee, could use it at any time.",Iwhy:"Full admin access to all customer data risks a major confidentiality breach, fraud, ICO action and reputational damage.",controls:["Change the database name so the ex-employee cannot find it","Ask the ex-employee nicely not to log in","Disable leavers' accounts immediately, apply least privilege, and review access logs","Give every manager admin access so more people can watch the account"],ca:2,ce:"Disabling the account removes the threat route, least privilege limits what any one account can reach, and log review detects misuse. This is an organisational control — the weakness was a process, not just technology."}
 ];
-var raPos=0, raScoreVal=0, raSelL=0, raSelI=0, raRated=false, raControlled=false;
+var raPos=0, raScoreVal=0, raSelL=0, raSelI=0, raRated=false, raControlled=false, raStreakVal=0;
+var raClues=[
+ {l:["Fake login emails arrive regularly — the attack is already being tried","No phishing training — staff have not been taught to spot it","No email filtering — nothing stops the emails arriving","Password-only logins — one click can hand over the keys"],i:["Student personal data + exam entries — sensitive and valuable","A breach breaks confidentiality and triggers ICO reporting in 72 hours","Fines, compensation and loss of trust would follow"]},
+ {l:["Ransomware is common, and missing patches give it a way in","Flat network — if it gets in, it can reach everything","But it still needs that first way in, so not certain — Medium, not High"],i:["ALL learner work is on this one server","Backups are on the same server — they would be encrypted too","Availability would be lost completely: teaching stops, work may be gone for good"]},
+ {l:["Short, guessable passwords like team names","Passwords reused on sites that have already been breached — attackers already have lists","No lockout — a computer can try thousands of guesses","No MFA — a guessed password is all an attacker needs"],i:["One staff account could expose customer financial data and allow fraud","Serious — but at first it is one account, not the whole network at once, so Medium impact"]},
+ {l:["USB sticks have already been found twice this term — it is really happening","Any USB is allowed — plugging one in is easy","Staff were reminded last year, so a plug-in is plausible but not certain"],i:["Malware could steal logins or spread from one classroom PC","Anti-malware and limits on the network may contain some of the damage, so Medium"]},
+ {l:["No security updates — infection is plausible over time","Attackers scan for exactly these old, unpatched devices"],i:["No personal data on these laptops","Separate network — staff systems are not reachable from them","Worst case: re-image or replace a laptop — Low impact"]},
+ {l:["The account is still active and has full admin access right now","The ex-employee knows it exists — and anyone who guesses it could use it","No log review — misuse might not even be spotted"],i:["Full access to ALL customer data — names, addresses, orders","Major confidentiality breach, fraud risk, ICO action and reputation damage — High"]}
+];
 function riskLevel(score){ return score>=9?["CRITICAL","#e94f37"]:score>=6?["HIGH","#e67e22"]:score>=3?["MEDIUM","#b8860b"]:["LOW","#1a9e6b"]; }
+function updateRaLive(){
+  var calc=document.getElementById('raLiveCalc'), hint=document.getElementById('raLiveHint'); if(!calc) return;
+  if(!raSelL&&!raSelI){ calc.textContent='Likelihood ? × Impact ? = ?'; hint.textContent='Tap a Likelihood and an Impact above — your calculation and matrix level will appear here as you work it out.'; return; }
+  if(!raSelL||!raSelI){ calc.textContent='Likelihood '+(raSelL||'?')+' × Impact '+(raSelI||'?')+' = ?'; hint.textContent='Good start — now pick the other rating. Remember: clues first, number second.'; return; }
+  var s=raSelL*raSelI, lvl=riskLevel(s)[0];
+  calc.textContent=raSelL+' × '+raSelI+' = '+s+'  —  '+lvl;
+  hint.textContent='Say it as an exam sentence: “Likelihood is '+['','low','medium','high'][raSelL]+' and impact is '+['','low','medium','high'][raSelI]+', so the overall risk is '+lvl+'.” Now press Calculate to check it.';
+}
+function toggleRaClues(){
+  var panel=document.getElementById('raCluePanel'); if(!panel) return;
+  var cl=raClues[raPos]; if(!cl) return;
+  var ul=document.getElementById('raCluesL'); ul.innerHTML=''; cl.l.forEach(function(t){ var li=document.createElement('li'); li.textContent=t; ul.appendChild(li); });
+  var ui=document.getElementById('raCluesI'); ui.innerHTML=''; cl.i.forEach(function(t){ var li=document.createElement('li'); li.textContent=t; ui.appendChild(li); });
+  panel.classList.toggle('show');
+}
 function renderRisk(){
   var c=raBank[raPos]; raSelL=0; raSelI=0; raRated=false; raControlled=false;
   document.getElementById('raIdx').textContent=raPos+1;
@@ -1529,12 +1638,14 @@ function renderRisk(){
   document.getElementById('raFeed').className='feedback'; document.getElementById('raFeed').innerHTML='';
   document.getElementById('raControlBox').classList.add('hidden');
   document.getElementById('raCheckBtn').textContent='Calculate my risk rating →';
+  var cp=document.getElementById('raCluePanel'); if(cp) cp.classList.remove('show');
+  updateRaLive();
 }
 function setRate(kind,val,btn){
   if(raRated) return;
   if(kind==='L'){ raSelL=val; document.querySelectorAll('#raLikeBtns .rate-btn').forEach(function(b){b.classList.remove('sel')}); }
   else { raSelI=val; document.querySelectorAll('#raImpBtns .rate-btn').forEach(function(b){b.classList.remove('sel')}); }
-  btn.classList.add('sel');
+  btn.classList.add('sel'); updateRaLive();
 }
 function checkRisk(){
   var f=document.getElementById('raFeed');
@@ -1543,8 +1654,10 @@ function checkRisk(){
   var c=raBank[raPos]; raRated=true;
   var myScore=raSelL*raSelI, trueScore=c.L*c.I, myLvl=riskLevel(myScore), trueLvl=riskLevel(trueScore);
   var likeOk=raSelL===c.L, impOk=raSelI===c.I;
-  if(likeOk&&impOk){ raScoreVal+=2; addXP(15,'Risk rated correctly'); }
+  if(likeOk&&impOk){ raScoreVal+=2; raStreakVal++; if(raStreakVal>=3){ raScoreVal+=1; } addXP(15,'Risk rated correctly'); }
   else if(myLvl[0]===trueLvl[0]){ raScoreVal+=1; addXP(5,'Right risk level'); }
+  else { raStreakVal=0; }
+  var rs=document.getElementById('raStreak'); if(rs) rs.textContent=raStreakVal;
   document.getElementById('raScore').textContent=raScoreVal;
   f.className='feedback show';
   f.innerHTML='<strong>Your rating: '+raSelL+' × '+raSelI+' = '+myScore+' ('+myLvl[0]+')</strong> &nbsp;•&nbsp; <strong>Assessor rating: '+c.L+' × '+c.I+' = '+trueScore+' ('+trueLvl[0]+')</strong><br>'+
@@ -1566,8 +1679,92 @@ function answerControl(btn,i,c){
   document.getElementById('raProg').style.width=((raPos+1)/raBank.length*100)+'%';
 }
 function nextRisk(){ raPos=(raPos+1)%raBank.length; renderRisk(); if(raPos===0){ toast('Cases restarted — score kept. Try to beat it!'); } }
-function resetRisk(){ raPos=0; raScoreVal=0; document.getElementById('raScore').textContent='0'; renderRisk(); }
+function resetRisk(){ raPos=0; raScoreVal=0; raStreakVal=0; var rs=document.getElementById('raStreak'); if(rs) rs.textContent='0'; document.getElementById('raScore').textContent='0'; renderRisk(); }
 renderRisk();
+
+/* ---------- GAME 7: RISK RUSH — MATRIX DASH ---------- */
+var rushBank=[
+ {t:"Phishing wave hits untrained staff; student personal data is at stake.",L:3,I:3},
+ {t:"Old, isolated library laptops with no personal data might catch malware.",L:2,I:1},
+ {t:"Weak, reused passwords with no MFA guard customer accounts.",L:3,I:2},
+ {t:"A found USB stick could be plugged into one classroom PC.",L:2,I:2},
+ {t:"Unpatched server holds all learner work, and backups sit on the same server.",L:2,I:3},
+ {t:"A rare, hard-to-reach test machine with no sensitive data has a minor flaw.",L:1,I:1},
+ {t:"A leaver's active admin account can reach the whole customer database.",L:2,I:3},
+ {t:"A very unlikely glitch might briefly hide one low-value web page.",L:1,I:2},
+ {t:"Attackers are actively exploiting a common flaw that would shut the whole network.",L:3,I:3},
+ {t:"A plausible phishing click might expose one shared, non-sensitive inbox.",L:3,I:1}
+];
+var rushOrder=[], rushPos=0, rushScoreVal=0, rushStreakVal=0, rushAnswered=false, rushStartTime=0, rushTimerInt=null, rushBest=null;
+function rushFmt(s){ var m=Math.floor(s/60), ss=s%60; return m+':'+(ss<10?'0':'')+ss; }
+function startRush(){
+  rushOrder=shuffleArr(rushBank.slice()); rushPos=0; rushScoreVal=0; rushStreakVal=0;
+  document.getElementById('rushScore').textContent='0'; document.getElementById('rushStreak').textContent='0';
+  document.getElementById('rushStartBox').classList.add('hidden'); document.getElementById('rushResultBox').classList.add('hidden'); document.getElementById('rushPlayBox').classList.remove('hidden');
+  rushStartTime=Date.now();
+  if(rushTimerInt) clearInterval(rushTimerInt);
+  rushTimerInt=setInterval(function(){ var el=document.getElementById('rushTimer'); if(el) el.textContent=rushFmt(Math.floor((Date.now()-rushStartTime)/1000)); },500);
+  renderRush();
+}
+function renderRush(){
+  rushAnswered=false; var c=rushOrder[rushPos]; if(!c) return;
+  document.getElementById('rushIdx').textContent=rushPos+1;
+  document.getElementById('rushText').textContent='Round '+(rushPos+1)+': '+c.t;
+  var names=['','Low (1)','Medium (2)','High (3)'];
+  document.getElementById('rushLike').textContent='Likelihood: '+names[c.L];
+  document.getElementById('rushImp').textContent='Impact: '+names[c.I];
+  document.getElementById('rushSay').textContent='Say it: '+c.L+' × '+c.I+' = ?';
+  document.getElementById('rushFeed').className='feedback'; document.getElementById('rushFeed').innerHTML='';
+  var nb=document.getElementById('rushNextBtn'); nb.disabled=true; nb.style.opacity='.5'; nb.textContent='Tap a square first…';
+  var grid=document.getElementById('rushMatrix'); grid.innerHTML='';
+  /* Rows = Likelihood 3,2,1 (top to bottom, like the printed matrix); Cols = Impact 1,2,3 */
+  [3,2,1].forEach(function(L){
+    [1,2,3].forEach(function(I){
+      var s=L*I, lvl=riskLevel(s)[0];
+      var b=document.createElement('button'); b.className='rush-cell'; b.setAttribute('data-l',L); b.setAttribute('data-i',I);
+      b.innerHTML=s+' — '+lvl+'<small>L'+L+' × I'+I+'</small>';
+      b.onclick=function(){ pickRush(b,L,I,c); };
+      grid.appendChild(b);
+    });
+  });
+}
+function pickRush(btn,L,I,c){
+  if(rushAnswered) return; rushAnswered=true;
+  var correct=(L===c.L&&I===c.I), s=c.L*c.I, lvl=riskLevel(s)[0];
+  document.querySelectorAll('.rush-cell').forEach(function(cell){
+    if(+cell.getAttribute('data-l')===c.L&&+cell.getAttribute('data-i')===c.I) cell.classList.add('correct'); else cell.classList.add('dim');
+  });
+  var f=document.getElementById('rushFeed'); f.className='feedback show';
+  document.getElementById('rushSay').textContent='Say it: '+c.L+' × '+c.I+' = '+s+' — '+lvl;
+  if(correct){ rushScoreVal++; rushStreakVal++; addXP(10,'Matrix square hit'); f.innerHTML='⚡ <strong>Got it!</strong> '+c.L+' × '+c.I+' = '+s+' = '+lvl+'. '+(rushStreakVal>=3?'Streak of '+rushStreakVal+' — you are flying! Keep going.':'That is the exact working-out to write in the exam.'); }
+  else { btn.classList.remove('dim'); btn.classList.add('wrong'); rushStreakVal=0; f.innerHTML='❌ <strong>Not that square.</strong> Work it out: Likelihood '+c.L+' × Impact '+c.I+' = '+s+', which is '+lvl+' — the green square. Find the row for Likelihood '+c.L+', then across to Impact '+c.I+'.'; }
+  document.getElementById('rushScore').textContent=rushScoreVal; document.getElementById('rushStreak').textContent=rushStreakVal;
+  var nb=document.getElementById('rushNextBtn'); nb.disabled=false; nb.style.opacity='1'; nb.textContent=rushPos>=rushOrder.length-1?'See my result →':'Next round →';
+}
+function nextRush(){
+  if(!rushAnswered){ toast('Tap a matrix square first — work out '+rushOrder[rushPos].L+' × '+rushOrder[rushPos].I+'.'); return; }
+  rushPos++;
+  if(rushPos>=rushOrder.length){ finishRush(); return; }
+  renderRush();
+}
+function finishRush(){
+  if(rushTimerInt){ clearInterval(rushTimerInt); rushTimerInt=null; }
+  var secs=Math.floor((Date.now()-rushStartTime)/1000);
+  var isBest=rushBest===null||secs<rushBest||rushScoreVal>(rushBestScore||0);
+  if(rushScoreVal>=(rushBestScore||0)){ rushBestScore=rushScoreVal; }
+  if(rushBest===null||secs<rushBest) rushBest=secs;
+  document.getElementById('rushPlayBox').classList.add('hidden'); document.getElementById('rushResultBox').classList.remove('hidden');
+  var msg=rushScoreVal>=9?'🏆 Risk Rush champion! You can work out a matrix without thinking — that is exam-ready.':rushScoreVal>=7?'⚡ Fast and mostly right — one more run and this will feel automatic in the exam.':rushScoreVal>=5?'Good — you are getting the method. Replay and say “L × I = …” out loud every round.':'Keep going — go back to the worked example above, then try again slowly. The method is: find the Likelihood row, find the Impact column, multiply.';
+  document.getElementById('rushResultText').textContent='Finished: '+rushScoreVal+' / 10 in '+rushFmt(secs)+'.';
+  document.getElementById('rushResultDetail').innerHTML=msg+'<br><strong>Your exam sentence every time:</strong> “Likelihood is [low/medium/high] and impact is [low/medium/high], so [L] × [I] = [score], meaning the overall risk is [level].”';
+  if(rushScoreVal>=7) addXP(40,'Risk Rush cleared');
+}
+var rushBestScore=0;
+function quitRush(){
+  if(rushTimerInt){ clearInterval(rushTimerInt); rushTimerInt=null; }
+  document.getElementById('rushPlayBox').classList.add('hidden'); document.getElementById('rushResultBox').classList.add('hidden'); document.getElementById('rushStartBox').classList.remove('hidden');
+  document.getElementById('rushIdx').textContent='–'; document.getElementById('rushTimer').textContent='0:00';
+}
 
 /* ---------- GAME 6: EXPLAIN THE THREAT BUILDER ---------- */
 var exBank=[
