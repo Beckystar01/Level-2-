@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>Cyber Incident Response</title>
-<meta name="description" content="BTEC Level 3 IT Unit 11 revision: read-through notes on threats, defences, incident response and forensics, seven revision games including Cyber Snap — a YES / NO cyber picture game — and exam practice with a 100-question auto-marked Score Check. Works on phone, tablet and computer.">
+<meta name="description" content="BTEC Level 3 IT Unit 11 revision: read-through notes on threats, defences, incident response and forensics, seven revision games including Cyber Snap — a YES / NO cyber picture game — and exam practice with a 120-question auto-marked Score Check plus real past-paper set tasks. Works on phone, tablet and computer.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cyber Incident Response">
 <meta property="og:description" content="Learn it, play it, pass it: Unit 11 notes, games, the Cyber Snap YES / NO picture game and exam practice — pick 10, 20, 30, 50 or 100 questions.">
@@ -577,6 +577,59 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .sc-badge.ok{background:#dff5ec;color:#065f46}.sc-badge.no{background:#ffe0d6;color:#7a160c}.sc-badge.aimB{background:#e6eef7;color:#173a5e}
 @media(prefers-color-scheme:dark){.sc-result-hero{background:#0c1e2b;color:#e8f4f7}.sc-review-item{background:#0c1e2b;color:#e8f4f7}.sc-review-item p{color:#cbd5e1}}
 
+/* MARATHON MODE + COUNTDOWN TIMER */
+.mq-box{margin-top:22px;border:2px dashed #ffd166;border-radius:16px;padding:18px;background:rgba(255,209,102,.06)}
+.mq-custom{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.mq-custom input{width:140px;padding:11px 14px;border-radius:999px;border:2px solid #2a526b;background:#0f2d42;color:#fff;font:inherit;font-weight:700;min-height:48px}
+.sc-timewarn{display:none;margin-top:10px;background:#6b1a12;color:#ffe0d6;border:1px solid #e94f37;border-radius:12px;padding:12px 14px;font-weight:700;font-size:.94rem}
+.sc-timewarn.show{display:block}
+#scTimerPill.warn{background:#e94f37!important;color:#fff!important}
+#scTimerPill.warn5{background:#ffd166!important;color:#3a2f08!important}
+
+/* PAST PAPERS — REAL SET TASKS */
+.pp-guide{background:var(--navy);color:#eaf6f8;border-radius:22px;padding:22px;margin-bottom:18px;border:2px solid var(--teal);box-shadow:var(--card-shadow)}
+.pp-guide h3{font-size:1.45rem;color:#fff;margin-bottom:6px}
+.pp-guide p.sub{color:#a9c6d1;margin:0 0 14px}
+.marks-table{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:.93rem}
+.marks-table th,.marks-table td{border:1px solid #2a526b;padding:9px 10px;text-align:left;vertical-align:top}
+.marks-table th{background:#0f2d42;color:#7ef0dd;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif}
+.marks-table td{background:rgba(255,255,255,.04);color:#eaf6f8}
+.marks-table td b{color:#fff}
+.tmpl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+@media(max-width:820px){.tmpl-grid{grid-template-columns:1fr}}
+.tmpl-card{background:#0f2d42;border:1px solid #2a526b;border-radius:14px;padding:16px}
+.tmpl-card h4{color:#fff;margin:0 0 4px;font-size:1rem}
+.tmpl-card .fname{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;color:#ffd166;font-weight:700}
+.tmpl-card p,.tmpl-card li{color:#c7dde5;font-size:.9rem}
+.tmpl-card ul{margin:8px 0 0;padding-left:18px}
+.tmpl-card li{margin-bottom:4px}
+.matrix-wrap{overflow-x:auto;margin-top:10px}
+.matrix-table{border-collapse:collapse;font-size:.92rem;min-width:340px}
+.matrix-table th,.matrix-table td{border:1px solid #2a526b;padding:9px 12px;text-align:center}
+.matrix-table th{background:#0f2d42;color:#7ef0dd}
+.matrix-table td{font-weight:800;color:#0b1c26}
+.matrix-table td.lv-low{background:#bfe8cf}.matrix-table td.lv-med{background:#ffe9a8}.matrix-table td.lv-high{background:#ffc49b}.matrix-table td.lv-ext{background:#ff9d8f}
+.pp-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--card-shadow);margin-bottom:16px;overflow:hidden}
+.pp-head{width:100%;text-align:left;background:var(--surface);border:0;padding:20px 22px;display:flex;gap:14px;align-items:flex-start;cursor:pointer;color:var(--ink)}
+.pp-head:hover{background:var(--surface2)}
+.pp-head .pp-series{font-family:ui-monospace,Consolas,monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.pp-head h3{margin:2px 0 4px;font-size:1.3rem}
+.pp-head p{margin:0;color:var(--muted);font-size:.93rem}
+.pp-head .chev{margin-left:auto;flex:0 0 auto;font-weight:900;font-size:1.2rem;color:var(--accent)}
+.pp-body{display:none;border-top:1px solid var(--line);padding:20px 22px}
+.pp-body.open{display:block}
+.pp-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
+@media(max-width:820px){.pp-cols{grid-template-columns:1fr}}
+.pp-brief{background:var(--surface2);border-radius:14px;padding:16px}
+.pp-brief h4{margin:0 0 8px;font-size:1rem}
+.pp-brief ul{margin:0;padding-left:18px}
+.pp-brief li{margin-bottom:5px;font-size:.94rem}
+.pp-act{border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px;background:var(--bg)}
+.pp-act-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.pp-act h4{margin:0;font-size:1.08rem}
+.pp-template{font-family:ui-monospace,Consolas,monospace;font-size:.78rem;background:#fff1c9;color:#6b4e00;border-radius:999px;padding:5px 10px;font-weight:700}
+@media(prefers-color-scheme:dark){.pp-template{background:#3a2f08;color:#ffe9a8}}
+
 /* PAGES */
 .page-tabbar{position:static;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.06)}
 .page-tabbar-inner{max-width:1180px;margin:0 auto;padding:8px 12px;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -888,7 +941,7 @@ body.is-hidden .ticker-track,body.is-hidden .pulse,body.is-hidden .cursor{animat
     <div class="threat-meter">
       <strong style="font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif">What you get</strong>
       <ul style="margin:10px 0 0;padding-left:18px;color:var(--muted)">
-        <li><strong>100 auto-marked questions — you pick how many</strong> — choose 10, 20, 30, 50 or the full 100 at any level. Get told right / wrong instantly, and see your full score + review at the end</li>
+        <li><strong>120 auto-marked questions — you pick how many</strong> — choose 10, 20, 30, 50, 100 or the full 120 at any level, or go through every question in order in Marathon mode. Get told right / wrong instantly, and see your full score + review at the end</li>
         <li>14 written questions covering Aims A–D, including risk assessment</li>
         <li>2, 4, 6 and 8-mark questions</li>
         <li>Model answers &amp; marking points for every written question</li>
@@ -1313,13 +1366,13 @@ body.is-hidden .ticker-track,body.is-hidden .pulse,body.is-hidden .cursor{animat
 
 <!-- EXAM PRACTICE -->
 <section id="practice" data-page="practice">
-  <div class="section-head"><div class="label">// Exam Practice — Write, Check, Improve</div><h2>Practise exam questions</h2><p>Two ways to practise: <strong>1) Score Check</strong> — 100 auto-marked questions where <strong>you pick how many you want</strong>: 10, 20, 30, 50 or the full 100, at any level. The site tells you instantly if you are right or wrong, and you get a full right / wrong review and overall score at the end. <strong>2) Written practice</strong> — read the scenario, spot the command word, write Point → Explain → Link, then press <strong>Check my answer</strong>: the site reads what you wrote in the box and shows you in red exactly which marking points you missed or got wrong (not just the correct answer), before you compare with the model.</p></div>
+  <div class="section-head"><div class="label">// Exam Practice — Write, Check, Improve</div><h2>Practise exam questions</h2><p>Three ways to practise: <strong>1) Score Check</strong> — 120 auto-marked questions where <strong>you pick how many you want</strong>: 10, 20, 30, 50, 100 or the full 120, at any level — or use <strong>Marathon mode</strong> to go through <strong>every question in order</strong> with a question limit and time limit you set yourself. The site tells you instantly if you are right or wrong, and you get a full right / wrong review and overall score at the end. <strong>2) Written practice</strong> — read the scenario, spot the command word, write Point → Explain → Link, then press <strong>Check my answer</strong>: the site reads what you wrote in the box and shows you in red exactly which marking points you missed or got wrong (not just the correct answer), before you compare with the model. <strong>3) Past Papers — Real Set Tasks</strong>, further down this page: the real Pearson set tasks (January 2022, May 2022, January 2023 and June 2023), with all five activities from each paper as written practice.</p></div>
 
   <div class="practice-hero">
     <div>
       <h3>How to use this page</h3>
       <p><strong style="color:#fff">1.</strong> Pick a learning aim or shuffle all questions &nbsp; <strong style="color:#fff">2.</strong> Write your answer under timed conditions — roughly 1 minute per mark &nbsp; <strong style="color:#fff">3.</strong> Press <strong style="color:#fff">Check my answer</strong> — the site marks what you wrote and shows you in red what’s wrong or missing &nbsp; <strong style="color:#fff">4.</strong> Fix the red points, check again, then compare with the model answer. That rewrite is where the marks are won.</p>
-      <div class="row" style="margin-top:14px"><button class="btn btn-teal" onclick="startMock()">⏱️ Start timed mock (5 questions)</button><button class="btn btn-outline" onclick="shufflePractice()">🔀 Shuffle questions</button></div>
+      <div class="row" style="margin-top:14px"><button class="btn btn-teal" onclick="startMock()">⏱️ Start timed mock (5 questions)</button><button class="btn btn-outline" onclick="shufflePractice()">🔀 Shuffle questions</button><button class="btn btn-outline" onclick="document.getElementById('pastPapers').scrollIntoView({behavior:'auto'})">📄 Past Papers — real set tasks ↓</button></div>
     </div>
     <div class="practice-stats">
       <div class="pstat"><b id="pTotalCount">12</b><span>Questions</span></div>
@@ -1334,18 +1387,12 @@ body.is-hidden .ticker-track,body.is-hidden .pulse,body.is-hidden .cursor{animat
   <!-- SCORE CHECK: 100 AUTO-MARKED QUESTIONS -->
   <div class="sc-panel" id="scoreCheck">
     <div class="label" style="color:#7ef0dd">// New — Check Your Score • Auto-Marked</div>
-    <h3>Want to know your score? Take the 100-question check ✓</h3>
-    <p class="sub">Pick any test size you want — 10, 20, 30, 50 or the full 100 — at any level: tap the size you want, then start. Answer, and the site tells you <strong style="color:#fff">straight away</strong> if you are right or wrong, with the reason. At the end you get your overall score, your percentage, and a full review of <strong style="color:#fff">every question you got right and wrong</strong> — so you know exactly what to revise.</p>
+    <h3>Want to know your score? Take the 120-question check ✓</h3>
+    <p class="sub">Pick any test size you want — 10, 20, 30, 50, 100 or the full bank (currently 120 questions: the original 100 plus 20 new questions from the real past papers; the size buttons are built from the bank itself, so the full-bank option always matches how many questions there are) — at any level: tap the size you want, then start. Answer, and the site tells you <strong style="color:#fff">straight away</strong> if you are right or wrong, with the reason. At the end you get your overall score, your percentage, and a full review of <strong style="color:#fff">every question you got right and wrong</strong> — so you know exactly what to revise.</p>
 
     <div id="scSetup">
       <div class="sc-label">1 — How many questions?</div>
-      <div class="sc-choices" id="scCountChoices" role="group" aria-label="Choose number of questions">
-        <button class="sc-choice sel" data-count="10" onclick="scSetCount(10,this)">10</button>
-        <button class="sc-choice" data-count="20" onclick="scSetCount(20,this)">20</button>
-        <button class="sc-choice" data-count="30" onclick="scSetCount(30,this)">30</button>
-        <button class="sc-choice" data-count="50" onclick="scSetCount(50,this)">50</button>
-        <button class="sc-choice" data-count="100" onclick="scSetCount(100,this)">100 — Full bank</button>
-      </div>
+      <div class="sc-choices" id="scCountChoices" role="group" aria-label="Choose number of questions"></div>
       <div class="sc-label">2 — Which topics?</div>
       <div class="sc-choices" id="scAimChoices" role="group" aria-label="Choose topic">
         <button class="sc-choice small sel" onclick="scSetAim('all',this)">All Aims A–D</button>
@@ -1354,14 +1401,39 @@ body.is-hidden .ticker-track,body.is-hidden .pulse,body.is-hidden .cursor{animat
         <button class="sc-choice small" onclick="scSetAim('C',this)">C — Response</button>
         <button class="sc-choice small" onclick="scSetAim('D',this)">D — Review, Law &amp; Risk</button>
       </div>
-      <p style="color:#ffd166;font-size:.94rem;margin:14px 0 0;font-weight:700" id="scLevelNote">Pick any size you like — 10, 20, 30, 50 or the full 100 questions. Every size is open at every level.</p>
-      <p style="color:#a9c6d1;font-size:.92rem;margin:8px 0 0" id="scPoolNote">10 questions will be picked at random from the full bank of 100. No two tests are the same.</p>
+      <p style="color:#ffd166;font-size:.94rem;margin:14px 0 0;font-weight:700" id="scLevelNote">Pick any size you like — every size is open at every level.</p>
+      <p style="color:#a9c6d1;font-size:.92rem;margin:8px 0 0" id="scPoolNote">Questions will be picked at random from the full bank. No two tests are the same.</p>
       <div class="row" style="margin-top:14px"><button class="btn btn-teal" style="font-size:1.05rem;padding:14px 24px" onclick="startScoreCheck()">▶ Start my test — check my answers as I go</button></div>
+
+      <div class="mq-box">
+        <div class="label" style="color:#ffd166">// Marathon Mode — Go Through ALL Questions</div>
+        <h4 style="color:#fff;margin:0 0 6px;font-size:1.15rem">🏃 Go through all questions — in order, with your own limits</h4>
+        <p style="color:#a9c6d1;margin:0 0 4px;font-size:.94rem">No random picking here: you work through the bank <strong style="color:#fff">in order, from Question 1</strong>, and <strong style="color:#fff">you set the limits</strong> — how many questions to do, and how long you've got. A countdown timer and progress bar run while you work, and you'll get a warning when time is nearly up. When you hit your limit — or finish — you get your score and a full right / wrong review, just like a normal test.</p>
+        <div class="sc-label">1 — How many questions? (in order, from Question 1)</div>
+        <div class="sc-choices" id="mqCountChoices" role="group" aria-label="Marathon question limit"></div>
+        <div class="mq-custom">
+          <label for="mqCustomCount" style="font-weight:700;color:#fff">Or type your own number:</label>
+          <input type="number" id="mqCustomCount" min="1" step="1" inputmode="numeric" placeholder="e.g. 75" onkeydown="if(event.key==='Enter'){event.preventDefault();mqApplyCustom();}">
+          <button class="sc-choice small" onclick="mqApplyCustom()">Set my number</button>
+          <span style="color:#a9c6d1;font-size:.9rem" id="mqCustomHint"></span>
+        </div>
+        <div class="sc-label">2 — Your time limit</div>
+        <div class="sc-choices" id="mqTimeChoices" role="group" aria-label="Marathon time limit">
+          <button class="sc-choice small sel" onclick="mqSetTime(0,this)">No time limit</button>
+          <button class="sc-choice small" onclick="mqSetTime(10,this)">10 minutes</button>
+          <button class="sc-choice small" onclick="mqSetTime(20,this)">20 minutes</button>
+          <button class="sc-choice small" onclick="mqSetTime(30,this)">30 minutes</button>
+          <button class="sc-choice small" onclick="mqSetTime(60,this)">60 minutes</button>
+        </div>
+        <p style="color:#a9c6d1;font-size:.92rem;margin:10px 0 0" id="mqNote">Marathon set: all questions, in order, no time limit. Change the limits above to make it your own challenge.</p>
+        <div class="row" style="margin-top:12px"><button class="btn" style="background:#ffd166;color:#3a2f08;font-size:1.05rem;padding:14px 24px;font-weight:800" onclick="startMarathon()">🏃 Start Marathon — Question 1, in order</button></div>
+      </div>
     </div>
 
     <div id="scTest" class="hidden">
-      <div class="score-row"><span class="pill">Question <b id="scIdx">1</b> / <span id="scTotalLabel">20</span></span><span class="pill">Score so far: <b id="scLiveScore">0</b> correct</span><span class="pill" id="scLiveWrong">0 wrong</span></div>
+      <div class="score-row"><span class="pill">Question <b id="scIdx">1</b> / <span id="scTotalLabel">20</span></span><span class="pill">Score so far: <b id="scLiveScore">0</b> correct</span><span class="pill" id="scLiveWrong">0 wrong</span><span class="pill" id="scModePill" style="display:none;background:#ffd166;color:#3a2f08;font-weight:800">🏃 Marathon — in order</span><span class="pill" id="scTimerPill" style="display:none">⏱️ Time left: <b id="scTimerText">--:--</b></span></div>
       <div class="progress"><i id="scProg"></i></div>
+      <div class="sc-timewarn" id="scTimeWarn" role="alert">⚠️ Time is nearly up — less than a minute left. Finish the question you're on: when the timer hits zero, the test ends and you'll see your score and review.</div>
       <div class="sc-qbox">
         <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge badge-aim" id="scAimBadge">Aim A</span><span class="badge badge-time" id="scQNum">Question 1</span></div>
         <p class="sc-qtext" id="scQText"></p>
@@ -1458,6 +1530,111 @@ body.is-hidden .ticker-track,body.is-hidden .pulse,body.is-hidden .cursor{animat
   <div class="tips" style="grid-template-columns:1fr 1fr">
     <div class="tip"><h3>📝 What a full mock paper feels like</h3><p>The Unit 11 assessment mixes short Identify / Describe questions with longer Explain and Discuss / Evaluate questions based on a scenario. Practise moving on when time is up — in the mock above you get 5 questions and 25 minutes, just like working at roughly 1 minute per mark plus reading time.</p></div>
     <div class="tip"><h3>🎯 Before you reveal any answer</h3><ul><li>Underline the command word and the marks.</li><li>Plan one distinct point per mark (plus development for longer questions).</li><li>Use names, data and systems from the scenario — never write a generic answer.</li><li>Finish with impact: confidentiality, integrity, availability, cost, reputation or the law.</li></ul></div>
+  </div>
+
+  <!-- PAST PAPERS — REAL SET TASKS -->
+  <div id="pastPapers" style="margin-top:34px">
+    <div class="section-head"><div class="label">// Past Papers — Real Set Tasks</div><h2>Past Papers — Real Set Tasks 📄</h2><p>These are the <strong>real Pearson BTEC Level 3 IT Unit 11 set tasks</strong> (paper reference <strong>20158K</strong>) from four past series. The briefs below are <strong>paraphrased in short form for revision</strong> — not the papers word-for-word — but the scenarios, incidents, evidence and activities are the real ones. Each series works exactly like the real assessment: <strong>Part A (43 marks, 5 supervised hours)</strong> — design security for a system that hasn't been attacked yet — then <strong>Part B (37 marks, 4 supervised hours)</strong> — forensically analyse a real incident at the same organisation and report on it. <strong>43 + 37 = 80 marks in total.</strong> Tap a series to open it, then write each activity in the box and check it exactly like the written practice above. <strong>Inside each activity you will only see the question itself, the scenario, the marks and the time</strong> — no model approach, no marking points and no examiner tip until <em>after</em> your answer has been marked, when “How to answer” unlocks for that activity.</p></div>
+
+    <div class="pp-guide">
+      <div class="label" style="color:#7ef0dd">// How To Answer A Set Task</div>
+      <h3>How to answer a set task — read this first 🧭</h3>
+      <p class="sub">Every series has the <strong style="color:#fff">same five activities in the same order</strong>. Learn the shape of the assessment once, and every paper — including the one you'll sit — becomes familiar. You work under supervised conditions, with <strong style="color:#fff">no internet access</strong>, and you may <strong style="color:#fff">only</strong> use threats, vulnerabilities and protection measures that are <strong style="color:#fff">implied or specified in that paper's brief</strong> — inventing extra threats earns nothing.</p>
+      <table class="marks-table" aria-label="Set task parts, activities, marks and times">
+        <tr><th>Part</th><th>Activity</th><th>Marks</th><th>Time guide</th></tr>
+        <tr><td rowspan="4"><b>Part A</b><br>43 marks<br>5 hours supervised</td><td><b>Activity 1</b> — Risk assessment of the networked system (template: Risk_Assessment.rtf)</td><td><b>8</b></td><td>1 hour 30 minutes</td></tr>
+        <tr><td><b>Activity 2</b> — Cyber security plan for the networked system (template: Security_Plan.rtf)</td><td><b>20</b></td><td>2 hours 30 minutes</td></tr>
+        <tr><td><b>Activity 3</b> — Management report justifying the solution</td><td><b>12</b></td><td>1 hour</td></tr>
+        <tr><td>Technical language in Part A</td><td><b>3</b></td><td>—</td></tr>
+        <tr><td rowspan="3"><b>Part B</b><br>37 marks<br>4 hours supervised</td><td><b>Activity 4</b> — Forensic incident analysis (template: Forensic_Analysis.rtf)</td><td><b>14</b></td><td>2 hours</td></tr>
+        <tr><td><b>Activity 5</b> — Security report: improvements to prevent a similar incident</td><td><b>20</b></td><td>2 hours</td></tr>
+        <tr><td>Technical language in Part B</td><td><b>3</b></td><td>—</td></tr>
+        <tr><td colspan="2"><b>Total for the set tasks</b></td><td colspan="2"><b>80 marks</b> (43 + 37)</td></tr>
+      </table>
+      <p style="color:#a9c6d1;font-size:.92rem;margin:8px 0 0">In the real assessment your work is saved as PDFs and submitted — Activity 1, 2 and 3 for Part A; Activity 4 and 5 for Part B. Part A must be finished and handed in <strong style="color:#fff">before</strong> you start Part B, and you can't go back to it.</p>
+
+      <h4 style="color:#fff;margin:20px 0 4px;font-size:1.12rem">The three templates — and how to use them</h4>
+      <p style="color:#a9c6d1;margin:0;font-size:.94rem">Pearson gives you three electronic templates. Using their exact headings is not optional decoration — the headings <em>are</em> the marking structure. Examiners award marks under each heading, so a missing heading usually means missing marks.</p>
+      <div class="tmpl-grid">
+        <div class="tmpl-card">
+          <span class="fname">Risk_Assessment.rtf</span>
+          <h4>Activity 1 — Risk assessment</h4>
+          <p>Start with the <strong style="color:#fff">risk severity matrix</strong> (below), then repeat the same block for <strong style="color:#fff">every threat</strong>:</p>
+          <ul>
+            <li><strong style="color:#fff">Threat number</strong> — number threats 1, 2, 3… Activity 2 refers back to these numbers</li>
+            <li><strong style="color:#fff">Risk severity</strong> — read it off the matrix, don't guess it</li>
+            <li><strong style="color:#fff">Threat title</strong> — short and specific</li>
+            <li><strong style="color:#fff">Probability</strong> — Very likely / Likely / Unlikely</li>
+            <li><strong style="color:#fff">Size of loss</strong> — Minor / Moderate / Major</li>
+            <li><strong style="color:#fff">Explanation in context</strong> — why THIS threat matters to THIS organisation, using details from the brief</li>
+          </ul>
+        </div>
+        <div class="tmpl-card">
+          <span class="fname">Security_Plan.rtf</span>
+          <h4>Activity 2 — Cyber security plan</h4>
+          <p>Repeat these <strong style="color:#fff">eight headings for every protection measure</strong>:</p>
+          <ul>
+            <li><strong style="color:#fff">1)</strong> Threat(s) addressed — use your Activity 1 threat numbers</li>
+            <li><strong style="color:#fff">2)</strong> Details of action(s) to be taken</li>
+            <li><strong style="color:#fff">3)</strong> Reasons for the actions</li>
+            <li><strong style="color:#fff">4)</strong> Constraints — technical <em>and</em> financial</li>
+            <li><strong style="color:#fff">5)</strong> Legal responsibilities</li>
+            <li><strong style="color:#fff">6)</strong> Usability of the system</li>
+            <li><strong style="color:#fff">7)</strong> Cost-benefit</li>
+            <li><strong style="color:#fff">8)</strong> Test plan — test number, description, expected outcome, possible further action</li>
+          </ul>
+        </div>
+        <div class="tmpl-card">
+          <span class="fname">Forensic_Analysis.rtf</span>
+          <h4>Activity 4 — Forensic incident analysis</h4>
+          <p>Repeat these <strong style="color:#fff">five headings for every evidence item</strong> in Part B:</p>
+          <ul>
+            <li><strong style="color:#fff">Evidence item</strong> — name it</li>
+            <li><strong style="color:#fff">Method of acquiring it</strong> — how it was obtained</li>
+            <li><strong style="color:#fff">Evidence detail</strong> — what it actually shows</li>
+            <li><strong style="color:#fff">Evidence reliability</strong> — how far can it be trusted, and why?</li>
+            <li><strong style="color:#fff">Conclusions</strong> — what this item, on its own, points to</li>
+            <li>Then finish with an <strong style="color:#fff">overall conclusion</strong> — the most likely cause, weighing ALL the items together</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4 style="color:#fff;margin:20px 0 4px;font-size:1.12rem">The risk severity matrix (Activity 1 — use it exactly like this)</h4>
+      <div class="matrix-wrap">
+        <table class="matrix-table" aria-label="Risk severity matrix: probability against size of loss">
+          <tr><th>Probability ↓ \ Size of loss →</th><th>Minor</th><th>Moderate</th><th>Major</th></tr>
+          <tr><th>Very likely</th><td class="lv-med">Medium</td><td class="lv-high">High</td><td class="lv-ext">Extreme</td></tr>
+          <tr><th>Likely</th><td class="lv-low">Low</td><td class="lv-med">Medium</td><td class="lv-high">High</td></tr>
+          <tr><th>Unlikely</th><td class="lv-low">Low</td><td class="lv-low">Low</td><td class="lv-med">Medium</td></tr>
+        </table>
+      </div>
+      <p style="color:#a9c6d1;font-size:.92rem;margin:8px 0 0">Example: a threat that is <strong style="color:#fff">Likely</strong> to happen and would cause a <strong style="color:#fff">Major</strong> loss has severity <strong style="color:#fff">High</strong>. <strong style="color:#fff">Extreme</strong> only happens in one square: Very likely + Major.</p>
+
+      <h4 style="color:#fff;margin:20px 0 6px;font-size:1.12rem">Golden rules that win marks in every series</h4>
+      <ul style="color:#c7dde5;margin:0;padding-left:20px;font-size:.95rem">
+        <li style="margin-bottom:5px"><strong style="color:#fff">Number your threats in Activity 1 and use those numbers everywhere else</strong> — Activity 2 measures and Activity 3 justifications should all point back to them.</li>
+        <li style="margin-bottom:5px"><strong style="color:#fff">Stay inside the brief.</strong> Only threats, evidence and measures implied or specified in the scenario count. Real-world knowledge helps you explain, but invented scenario facts don't earn marks.</li>
+        <li style="margin-bottom:5px"><strong style="color:#fff">Technical language earns 3 marks in each Part (6 of the 80).</strong> Use the proper terms — vulnerability, severity, containment, chain of custody, reliability — accurately, throughout.</li>
+        <li style="margin-bottom:5px"><strong style="color:#fff">In Activity 4, reliability is where weaker answers die.</strong> For every item ask: who produced it, could it have been altered, does anything contradict it? Then let your overall conclusion follow the <em>most reliable</em> evidence, not the loudest.</li>
+        <li><strong style="color:#fff">In Activity 5, every improvement must say how it would have prevented THIS incident</strong> — and cover forensic procedures, the current protection measures, and the security documentation, not just new technology.</li>
+      </ul>
+
+      <h4 style="color:#fff;margin:20px 0 6px;font-size:1.12rem">What the examiners themselves say — their general advice, in plain language</h4>
+      <p style="color:#a9c6d1;margin:0 0 8px;font-size:.94rem">After every series, Pearson's examiners publish a report on how learners actually did. The same advice comes up again and again — each series card below has a <strong style="color:#fff">“What the examiners said”</strong> panel with the details for that paper. The general lessons:</p>
+      <ul style="color:#c7dde5;margin:0;padding-left:20px;font-size:.95rem">
+        <li style="margin-bottom:5px"><strong style="color:#fff">Learn the templates before the exam.</strong> They are the same every series — if you already know the headings, you start every activity with the structure marks in the bag.</li>
+        <li style="margin-bottom:5px"><strong style="color:#fff">Learn to set out a formal report:</strong> title, introduction, clear sections, conclusions. Layout is part of what separates the mark bands.</li>
+        <li style="margin-bottom:5px"><strong style="color:#fff">Read the scenario carefully</strong> for the specific threats and the specific worries the organisation names — your answers must grow out of those, not out of a textbook list.</li>
+        <li style="margin-bottom:5px"><strong style="color:#fff">Do NOT pre-plan answers from previous papers.</strong> Examiners spot recycled answers instantly — each series has a different system, and last series' threats (and hardware) may not exist in this one.</li>
+        <li style="margin-bottom:5px"><strong style="color:#fff">Make risk severity plausible.</strong> Use the matrix properly and sanity-check the result: not everything is Extreme, and not everything is Low.</li>
+        <li style="margin-bottom:5px"><strong style="color:#fff">Look at ALL the evidence — including the Part A brief.</strong> Details from the brief often decide which explanation fits.</li>
+        <li style="margin-bottom:5px"><strong style="color:#fff">Draw a conclusion for each evidence item separately, then an overall conclusion.</strong> Skipping the overall conclusion caps Activity 4 in the lower bands.</li>
+        <li><strong style="color:#fff">When you recommend changing the incident management policy, refer to specific sub-sections</strong> of it — “update the policy” on its own earns very little.</li>
+      </ul>
+    </div>
+
+    <div id="ppList"></div>
+    <div class="exam-link"><strong>How the checking works here:</strong> each activity below is marked the same way as the written practice at the top of this page — write your answer, press <strong>Check my answer</strong>, and the site shows which marking points you got, which you missed, an estimated mark, and flags any specific mistakes. Only after that marking does “How to answer” unlock for that activity, revealing the marking points in full, the model approach and the examiner tip — and the “What the examiners said” panel for that paper opens too. The full real papers run to many pages of evidence; here each brief is shortened so you can practise the <em>skills</em> — in the real thing, work from the full evidence items in the paper.</div>
   </div>
 </section>
 
@@ -2893,10 +3070,38 @@ var examBank100=[
 {aim:"D",q:"Residual risk is…",o:["The risk before any controls","The risk that remains after controls have been put in place","A risk that has already happened","A risk with no impact"],a:1,e:"Controls reduce risk, they rarely remove it completely. Residual risk must be accepted, monitored and reviewed."},
 {aim:"D",q:"Which control is correctly matched to credential theft by phishing?",o:["CCTV in the car park","MFA, so a stolen password alone cannot be used to log in","A larger server","Renaming shared folders"],a:1,e:"Match the control to the threat: MFA directly reduces the value of a stolen password."},
 {aim:"D",q:"In a risk assessment, an asset is…",o:["The attacker","What you are protecting — data, systems, people, money or reputation","The vulnerability","The control you choose last"],a:1,e:"Start every risk assessment with the asset, then threat, vulnerability, likelihood, impact, risk, control."},
-{aim:"D",q:"What is the difference between a threat and a vulnerability?",o:["There is no difference","A threat is something that could cause harm; a vulnerability is the weakness it exploits","A vulnerability is the attacker; a threat is the defence","A threat is always internal"],a:1,e:"Threat × Vulnerability × Impact creates risk. E.g. threat = ransomware, vulnerability = unpatched server, asset = learner files."}
+{aim:"D",q:"What is the difference between a threat and a vulnerability?",o:["There is no difference","A threat is something that could cause harm; a vulnerability is the weakness it exploits","A vulnerability is the attacker; a threat is the defence","A threat is always internal"],a:1,e:"Threat × Vulnerability × Impact creates risk. E.g. threat = ransomware, vulnerability = unpatched server, asset = learner files."},
+/* --- 20 NEW QUESTIONS FROM THE REAL PAST PAPERS (5 per series) --- */
+{aim:"B",q:"Past paper — Hotela Ĉeno (Jan 2022): the main system controls IoT lighting and air conditioning, and guests must NOT be able to access the IoT systems. Why?",o:["Because IoT devices use too much bandwidth","Because if guests could reach the IoT controls they could disrupt lighting, heating and other hotel systems — the guest network must be separated from the IoT network","Because IoT only works on wired connections","Because guests would have to pay extra"],a:1,e:"Guest WiFi is for guests' own devices. The IoT network runs the hotel's systems, so it must be segmented away — nobody on guest WiFi should have a route to IoT controls."},
+{aim:"A",q:"Past paper — Hotela Ĉeno (Jan 2022): the chief executive is specifically concerned about the vulnerability of WiFi links. What is the main risk with free public WiFi?",o:["WiFi signals can be intercepted, and attackers can set up rogue access points or eavesdrop on unencrypted traffic","WiFi is always slower than cable","WiFi uses too much electricity","Guests might use too much data"],a:0,e:"Wireless traffic travels through the air, where anyone in range can try to intercept it. Free public WiFi is a classic interception and rogue-access-point risk — hence encryption and network separation."},
+{aim:"B",q:"Past paper — Hotela Ĉeno (Jan 2022): the new hotel requires at least 99% uptime. Which CIA element is that requirement mainly about?",o:["Confidentiality","Integrity","Availability — systems must be working and usable almost all of the time","Non-repudiation"],a:2,e:"Uptime = availability. Even 99% allows roughly 3.65 days of downtime a year, so the security plan has to show how failures, backups and recovery keep the hotel's services running."},
+{aim:"D",q:"Past paper — Hotela Ĉeno (Jan 2022): the rogue casino advert appeared on a Windows laptop, two Android tablets AND the Linux consoles in the Teens' Club. Why does that matter forensically?",o:["It proves the guests caused it","It weakens the 'one guest's browser helper object did it' theory — the consoles had no BHO, so a shared source (the app / ad-serving script) is more likely","Linux consoles cannot show adverts","It proves the advert came from the casino"],a:1,e:"Good forensic analysis tests a theory against ALL the evidence. The BHO was only found on guest devices; the consoles showed the advert without it, pointing investigators at the shared ad system instead."},
+{aim:"D",q:"Past paper — Hotela Ĉeno (Jan 2022): the app's ad-rotator list had one odd entry pointing to an external Google Drive host, which returned a 404 when tried. What is the best conclusion?",o:["Ignore it — a 404 means it never existed","Investigate it properly: an unexplained external entry in the ad list suggests the list or script was altered or an unauthorised source added — a 404 now doesn't prove it was harmless then","It proves the app developer wrote the casino advert","It proves a guest uploaded it"],a:1,e:"Dismissing evidence on an assumption is a classic Activity 4 weakness. The entry is unexplained, external, and sits in the exact system that serves the adverts — it needed proper investigation."},
+{aim:"A",q:"Past paper — Gangala Aventurparko (May 2022): the payment wristbands use RFID with NFC. What is NFC?",o:["A long-range satellite link","Near Field Communication — very short-range wireless, working over a few centimetres","A type of encryption","A backup system"],a:1,e:"NFC works over tiny distances — Gangala's drinks-station readers have a 30 cm range. That short range is itself a security fact: a wristband cannot be read from across the park."},
+{aim:"D",q:"Past paper — Gangala Aventurparko (May 2022): logs show the SAME chip ID used at two drinks stations at the same time, and CCTV shows the family were at neither. What does this most strongly suggest?",o:["The family are lying","The chip ID was cloned — copied and used elsewhere — because one physical wristband cannot be in two places at once","The CCTV must be wrong","The drinks were free"],a:1,e:"One physical wristband can't be read in two places simultaneously. Identical chip IDs in two places at once point to cloning — the attack the examiners highlighted for this paper."},
+{aim:"B",q:"Past paper — Gangala Aventurparko (May 2022): managers discussed adding a PIN to wristband payments but decided against it. Why would a PIN have helped?",o:["A PIN makes the RFID signal stronger","A PIN is a second factor: a cloned chip alone would not be enough — the thief would also need something only the visitor knows","A PIN encrypts the drinks","A PIN means CCTV is not needed"],a:1,e:"Possession (the chip) + knowledge (the PIN) = two factors. Cloning copies the chip but not the PIN — which is why the examiners kept returning to the refused PIN in Activity 5."},
+{aim:"B",q:"Past paper — Gangala Aventurparko (May 2022): a station only dispenses when a drink is selected AND a cup is detected AND a wristband is in range with credit. Why didn't that stop the false charges?",o:["Because the machines were unplugged","Because the checks prove that A wristband is present — not that it is the genuine, uncloned one belonging to the person standing there","Because the cups were the wrong size","Because the WiFi was off"],a:1,e:"The controls authenticate the chip ID, not the chip's genuineness or the person. A cloned ID passes every check — the weakness is in identification/authentication, not in the dispenser."},
+{aim:"A",q:"Past paper — Gangala Aventurparko (May 2022): what is the biggest vulnerability in the payment design as described?",o:["The optical fibre backbone","Payment relies on the wristband chip alone — no PIN or second check — so a copied chip ID can spend from a visitor's account","The CAT6 cabling","Visitors getting free WiFi"],a:1,e:"Single-factor payment based on an easily copied identifier is the core weakness. The fibre, CAT6 and guest WiFi are not where this incident happened."},
+{aim:"B",q:"Past paper — Guiding Lighting (Jan 2023): the IoT devices form a Zigbee mesh network. What does 'mesh' mean here?",o:["Every device must connect directly to the internet","Devices connect to each other and pass messages along, so the network has many paths between devices","Only one device can transmit at a time","The devices are wired in a ring"],a:1,e:"In a mesh, devices relay for each other, making the network flexible and resilient. But it is still wireless — so it keeps wireless weaknesses such as interference and jamming."},
+{aim:"B",q:"Past paper — Guiding Lighting (Jan 2023): the IoT router is the ONLY point of connection between the IoT network and any other network. Why is that a security strength?",o:["It makes the system faster","All traffic in and out passes one controlled point, which can be firewalled, monitored and locked down — there are no side doors","It uses less electricity","It lets visitors change settings more easily"],a:1,e:"A single gateway is a choke point you can defend: one firewall, one set of rules, one place to monitor. The examiners praised plans that isolated this router on its own subnet with a MAC allow list."},
+{aim:"B",q:"Past paper — Guiding Lighting (Jan 2023): visitors use an app to select exhibits and follow routes, but the app CANNOT change any system settings. Why does that matter?",o:["It saves battery","It limits what an attacker who compromises a visitor's phone or app could do — the public side has no control over the system itself","It makes the lights brighter","It is a legal requirement for museums"],a:1,e:"Least functionality on the public side: if the app can't alter settings, a hijacked app still can't reconfigure the control system through its legitimate functions."},
+{aim:"A",q:"Past paper — Guiding Lighting (Jan 2023): an attacker floods the Zigbee/Bluetooth frequencies with noise, so the guide system keeps losing visitors and resetting. This attack is…",o:["Phishing","Jamming — a denial of service attack on wireless availability","SQL injection","A man-in-the-middle attack"],a:1,e:"Jamming attacks availability: the legitimate signal can't get through. A system that resets when it receives error signals shows exactly the symptoms jamming or heavy interference would produce."},
+{aim:"D",q:"Past paper — Guiding Lighting (Jan 2023): hardware was checked, firmware hash codes matched, communications were encrypted and passwords were changed — yet the resets continued. What should a good forensic conclusion do?",o:["Blame a hacker anyway","Downgrade the causes the evidence has eliminated, and weigh what remains — here, external radio interference such as the nearby fairground — against the incident log","Close the incident with no conclusion","Assume the firmware hashes were wrong"],a:1,e:"The examiners' own conclusion: with hardware, firmware, encryption and passwords eliminated, the reset pattern (roughly every 30, then 60 minutes) matched the Edwardian fairground's carousel, generator and cables near the panels — interference, not intrusion."},
+{aim:"A",q:"Past paper — The Eighties Hotel (June 2023): the Stoned virus (1987/88) spreads by…",o:["Email attachments","Infecting the boot sector of floppy disks — it tries to infect other floppies when the floppy drive runs","Infecting .COM files","WiFi"],a:1,e:"Stoned is a boot-sector virus carried on floppy disks. No floppy in the drive means no Stoned infection route — a key fact in the Eighties Hotel analysis."},
+{aim:"A",q:"Past paper — The Eighties Hotel (June 2023): the Cascade virus is known for…",o:["Encrypting files for ransom","Infecting .COM files, staying in memory, and making characters on a DOS screen cascade to the bottom — originally active in autumn 1988","Deleting the boot sector","Stealing passwords"],a:1,e:"Cascade's falling letters match the hotel symptom — but matching one symptom isn't proof: signature checks for Cascade were negative, and its original date-related behaviour didn't fit either."},
+{aim:"D",q:"Past paper — The Eighties Hotel (June 2023): why was the incident NOT a straightforward case of 'the computer caught the Stoned virus'?",o:["Because the hotel has no computers","Because the guest had no floppy disk and hadn't asked for one, the system runs in emulated virtual machines, and specific signature checks for Stoned and Cascade were negative","Because viruses don't exist anymore","Because MS-DOS cannot be infected"],a:1,e:"Every leg of the simple theory fails on the evidence: no floppy vector, an emulation environment, negative signature checks. Good Activity 4 answers weigh that instead of naming a famous virus and stopping."},
+{aim:"D",q:"Past paper — The Eighties Hotel (June 2023): the preserved files were later tested, and the message reappeared after exactly 33 minutes 8 seconds of inactivity, in about 10% of trials, whatever apps had been used. What does that pattern suggest?",o:["A genuine 1988 virus behaving randomly","A timed, probabilistic trigger hidden in one of the files — code written to mimic the old viruses, firing after a set idle period with a set probability","A hardware fault","The emulator was broken"],a:1,e:"A precise idle-time trigger plus a fixed ~10% probability is engineered behaviour. It points to code planted in a file — which is why the suggested next step was disassembling the files to find which one contains it."},
+{aim:"B",q:"Past paper — The Eighties Hotel (June 2023): the hotel has NO guest WiFi and takes contactless payments only. Which pairing is correct?",o:["No guest WiFi removes the payment risk entirely","No guest WiFi removes a whole wireless attack route, but the contactless payment network still needs segmenting and protecting — and the floppy/SD media guests can use remains a malware route into the entertainment centres","Contactless payments cannot be attacked","Floppy drives are safe because they are old"],a:1,e:"Removing WiFi removes one attack surface, not all of them. The exam skill is matching each remaining route — payment network, removable media, legacy MS-DOS — to its own control."}
 ];
 var scCount=10, scAimFilter='all', scTestList=[], scPos=0, scAnswers=[], scAnsweredCurrent=false;
 function scPool(){ return scAimFilter==='all' ? examBank100.slice() : examBank100.filter(function(x){return x.aim===scAimFilter}); }
+/* Count choices are BUILT FROM THE BANK, never hard-coded: presets 10/20/30/50/100 that fit, plus the bank total itself. Grow the bank and the buttons, the full-bank option and the Marathon cap all follow automatically. */
+function scBankTotal(){ return examBank100.length; }
+function scCountOptions(){ var total=scBankTotal(); var opts=[10,20,30,50,100].filter(function(n){ return n<total; }); if(total>0 && opts.indexOf(total)===-1) opts.push(total); return opts; }
+function scOptionsLabel(){ var o=scCountOptions(); if(o.length===1) return 'the full '+o[0]; return o.slice(0,o.length-1).join(', ')+' or the full '+o[o.length-1]; }
+function renderSCCountChoices(){ var host=document.getElementById('scCountChoices'); if(!host) return; var total=scBankTotal(); host.innerHTML=''; scCountOptions().forEach(function(n){ var b=document.createElement('button'); b.className='sc-choice'+(n===scCount?' sel':''); b.setAttribute('data-count',''+n); b.textContent=(n===total)?(n+' — Full bank'):(''+n); b.onclick=function(){ scSetCount(n,b); }; host.appendChild(b); }); }
+function renderMQCountChoices(){ var host=document.getElementById('mqCountChoices'); if(!host) return; var total=scBankTotal(); host.innerHTML=''; scCountOptions().forEach(function(n){ var b=document.createElement('button'); b.className='sc-choice small'; if(n===total){ b.setAttribute('data-mqcount','0'); b.textContent='All '+n; if(mqCount===0) b.classList.add('sel'); b.onclick=function(){ mqSetCount(0,b); }; } else { b.setAttribute('data-mqcount',''+n); b.textContent='First '+n; if(mqCount===n) b.classList.add('sel'); b.onclick=function(){ mqSetCount(n,b); }; } host.appendChild(b); }); var inp=document.getElementById('mqCustomCount'); if(inp){ inp.max=total; inp.placeholder='1 to '+total; } var hint=document.getElementById('mqCustomHint'); if(hint) hint.textContent='Any number from 1 to '+total+' — type more than '+total+' and it will be capped at '+total+'.'; }
+function mqApplyCustom(){ var inp=document.getElementById('mqCustomCount'); if(!inp) return; var total=scBankTotal(); var v=parseInt(inp.value,10); if(isNaN(v)){ toast('Type a number of questions first — any number from 1 to '+total+'.'); return; } if(v<1) v=1; if(v>total){ v=total; toast('Capped at the full bank — '+total+' questions is the most there are.'); } inp.value=v; mqCount=(v===total?0:v); document.querySelectorAll('#mqCountChoices .sc-choice').forEach(function(b){ b.classList.toggle('sel', parseInt(b.getAttribute('data-mqcount')||'-1',10)===mqCount); }); mqUpdateNote(); }
 function refreshScoreCheckLocks(){
  // Score Check size is NEVER locked by level — every learner can pick 10, 20, 30, 50 or 100 at any level.
  document.querySelectorAll('#scCountChoices .sc-choice').forEach(function(b){
@@ -2916,13 +3121,14 @@ function refreshScoreCheckLocks(){
  var note=document.getElementById('scLevelNote');
  if(note){
   var def=currentLevelDef();
-  note.textContent="Pick any size you like — 10, 20, 30, 50 or the full 100 questions. Every size is open at every level — you are Level "+def.level+" ("+def.title+"), and that never locks your test size.";
+  note.textContent="Pick any size you like — "+scOptionsLabel()+" questions. Every size is open at every level — you are Level "+def.level+" ("+def.title+"), and that never locks your test size.";
  }
 }
-function scUpdateNote(){ refreshScoreCheckLocks(); var pool=scPool(); var n=Math.min(scCount,pool.length); document.getElementById('scPoolNote').textContent='You picked '+scCount+' questions — '+n+' will be picked at random from '+(scAimFilter==='all'?'the full bank of 100':('Aim '+scAimFilter+' — '+pool.length+' questions available'))+'. No two tests are the same.'; if(scCount>pool.length){ document.getElementById('scPoolNote').textContent+=' (You chose '+scCount+', so you will get all '+pool.length+' available for this topic.)'; } }
+function scUpdateNote(){ refreshScoreCheckLocks(); var pool=scPool(); var n=Math.min(scCount,pool.length); document.getElementById('scPoolNote').textContent='You picked '+scCount+' questions — '+n+' will be picked at random from '+(scAimFilter==='all'?'the full bank of '+pool.length:('Aim '+scAimFilter+' — '+pool.length+' questions available'))+'. No two tests are the same.'; if(scCount>pool.length){ document.getElementById('scPoolNote').textContent+=' (You chose '+scCount+', so you will get all '+pool.length+' available for this topic.)'; } }
 function scSetCount(n,btn){ scCount=n; document.querySelectorAll('#scCountChoices .sc-choice').forEach(function(b){ b.classList.remove('sel'); b.classList.remove('locked'); b.disabled=false; b.removeAttribute('aria-disabled'); }); if(btn){ btn.classList.add('sel'); } else { document.querySelectorAll('#scCountChoices .sc-choice').forEach(function(b){ if(parseInt(b.getAttribute('data-count')||"0",10)===n) b.classList.add('sel'); }); } scUpdateNote(); }
 function scSetAim(a,btn){ scAimFilter=a; document.querySelectorAll('#scAimChoices .sc-choice').forEach(function(b){b.classList.remove('sel')}); btn.classList.add('sel'); scUpdateNote(); }
 function startScoreCheck(){
+  scMode='random'; scTimeUp=false; scStopTimer(); var mp0=document.getElementById('scModePill'); if(mp0) mp0.style.display='none';
   var pool=shuffleArr(scPool());
   scTestList=pool.slice(0, Math.min(scCount, pool.length));
   scPos=0; scAnswers=[];
@@ -2973,6 +3179,7 @@ function answerSC(btn, chosen){
 function nextSC(){ if(!scAnsweredCurrent) return; if(scPos>=scTestList.length-1){ finishSC(); } else { scPos++; renderSCQuestion(); } }
 function quitScoreCheck(){ if(scAnswers.length===0){ restartScoreCheckSetup(); return; } finishSC(true); }
 function finishSC(early){
+  scStopTimer(); var mp9=document.getElementById('scModePill'); if(mp9) mp9.style.display='none';
   document.getElementById('scTest').classList.add('hidden');
   document.getElementById('scResults').classList.remove('hidden');
   var total=scAnswers.length;
@@ -2984,7 +3191,7 @@ function finishSC(early){
   document.getElementById('scGradeMsg').textContent= pct>=80?'🏆 Exam-ready — excellent work!': pct>=60?'✅ Good — review your wrong answers below and you will push this higher.': pct>=40?'↗️ Getting there — focus on the red questions below, then retake.':'📚 Keep going — read the explanations for every red question, revisit Learn, then try again.';
   var byAim={}; scAnswers.forEach(function(a){ if(!byAim[a.item.aim]) byAim[a.item.aim]={c:0,t:0}; byAim[a.item.aim].t++; if(a.correct) byAim[a.item.aim].c++; });
   var parts=[]; ['A','B','C','D'].forEach(function(k){ if(byAim[k]) parts.push('Aim '+k+': '+byAim[k].c+'/'+byAim[k].t); });
-  document.getElementById('scBreakdown').textContent=(early?'Test ended early — score is for the '+total+' questions you answered. ':'')+parts.join('  •  ')+'  •  Wrong answers to revise: '+(total-score);
+  document.getElementById('scBreakdown').textContent=(scTimeUp?'⏱️ Your time limit ran out — score is for the '+total+' questions you answered. ':(early?'Test ended early — score is for the '+total+' questions you answered. ':''))+(scMode==='marathon'?'🏃 Marathon mode — questions in bank order. ':'')+parts.join('  •  ')+'  •  Wrong answers to revise: '+(total-score);
   if(total>0 && (progress.bestScore===null || progress.bestScore===undefined || pct>progress.bestScore)){ progress.bestScore=pct; saveProgress(); renderProgress(); }
   if(pct>=80 && !early) addXP(50,'Score Check smashed');
   renderReview('all');
@@ -3008,6 +3215,7 @@ function renderReview(filter){
 }
 function filterReview(f){ renderReview(f); }
 function restartScoreCheckSetup(){
+  scStopTimer(); scMode='random'; scTimeUp=false; var mp8=document.getElementById('scModePill'); if(mp8) mp8.style.display='none';
   document.getElementById('scTest').classList.add('hidden');
   document.getElementById('scResults').classList.add('hidden');
   document.getElementById('scSetup').classList.remove('hidden');
@@ -3015,6 +3223,399 @@ function restartScoreCheckSetup(){
   document.getElementById('scoreCheck').scrollIntoView({behavior:'auto',block:'start'});
 }
 scUpdateNote();
+
+/* ---------- MARATHON MODE: ALL QUESTIONS IN ORDER, WITH SELF-SET LIMITS ---------- */
+var scMode='random', scTimeUp=false, scTimeLeft=0, scTimerInt=null, scWarned60=false, scWarned5=false;
+var mqCount=0, mqTimeMin=0;
+function mqUpdateNote(){ var el=document.getElementById('mqNote'); if(!el) return; var n=(mqCount===0?examBank100.length:mqCount); el.textContent='Marathon set: '+(mqCount===0?('all '+n+' questions'):(n+' questions'))+', in order, from Question 1'+(mqTimeMin?(', with a '+mqTimeMin+'-minute time limit — the countdown runs while you work, with a warning in the last minute.'):(', with no time limit.'))+' When you reach your limit — or finish — you get your score and a full right / wrong review.'; }
+function mqSetCount(n,btn){ mqCount=n; document.querySelectorAll('#mqCountChoices .sc-choice').forEach(function(b){b.classList.remove('sel')}); if(btn) btn.classList.add('sel'); var ci=document.getElementById('mqCustomCount'); if(ci) ci.value=''; mqUpdateNote(); }
+function mqSetTime(m,btn){ mqTimeMin=m; document.querySelectorAll('#mqTimeChoices .sc-choice').forEach(function(b){b.classList.remove('sel')}); if(btn) btn.classList.add('sel'); mqUpdateNote(); }
+function scFmtTime(s){ var m=Math.floor(s/60), ss=s%60; return (m<10?'0':'')+m+':'+(ss<10?'0':'')+ss; }
+function scStopTimer(){ if(scTimerInt){ clearInterval(scTimerInt); scTimerInt=null; } var pill=document.getElementById('scTimerPill'); if(pill){ pill.style.display='none'; pill.classList.remove('warn','warn5'); } var w=document.getElementById('scTimeWarn'); if(w) w.classList.remove('show'); }
+function scStartTimer(){
+  scStopTimer();
+  if(scMode!=='marathon' || !mqTimeMin) return;
+  scTimeLeft=mqTimeMin*60; scWarned60=false; scWarned5=false;
+  var pill=document.getElementById('scTimerPill'); if(pill) pill.style.display='';
+  var tt=document.getElementById('scTimerText'); if(tt) tt.textContent=scFmtTime(scTimeLeft);
+  scTimerInt=setInterval(function(){
+    scTimeLeft--;
+    var t=document.getElementById('scTimerText'); if(t) t.textContent=scFmtTime(Math.max(0,scTimeLeft));
+    var p=document.getElementById('scTimerPill');
+    if(scTimeLeft<=300 && scTimeLeft>60 && !scWarned5){ scWarned5=true; if(p) p.classList.add('warn5'); toast('⏱️ 5 minutes left on your Marathon time limit'); }
+    if(scTimeLeft<=60 && !scWarned60){ scWarned60=true; if(p){ p.classList.remove('warn5'); p.classList.add('warn'); } var w=document.getElementById('scTimeWarn'); if(w) w.classList.add('show'); toast('⚠️ Less than a minute left on your Marathon!'); }
+    if(scTimeLeft<=0){ scTimeUp=true; scStopTimer(); toast('⏱️ Time up! Here is your score for the questions you answered.'); finishSC(true); }
+  },1000);
+}
+function startMarathon(){
+  scMode='marathon'; scTimeUp=false;
+  var n=(mqCount===0?examBank100.length:Math.min(mqCount,examBank100.length));
+  scTestList=examBank100.slice(0,n); /* in bank order — NOT shuffled */
+  scPos=0; scAnswers=[];
+  document.getElementById('scSetup').classList.add('hidden');
+  document.getElementById('scResults').classList.add('hidden');
+  document.getElementById('scTest').classList.remove('hidden');
+  document.getElementById('scTotalLabel').textContent=scTestList.length;
+  var mp=document.getElementById('scModePill'); if(mp) mp.style.display='';
+  renderSCQuestion();
+  scStartTimer();
+  document.getElementById('scoreCheck').scrollIntoView({behavior:'auto',block:'start'});
+  toast('🏃 Marathon started — '+scTestList.length+' questions in order'+(mqTimeMin?(', '+mqTimeMin+' minutes on the clock.'):'.'));
+}
+mqUpdateNote();
+renderSCCountChoices(); renderMQCountChoices(); scUpdateNote(); mqUpdateNote();
+
+/* ---------- PAST PAPERS — REAL SET TASKS ---------- */
+function ppMeta(n){ return [null,
+ {title:'Activity 1 — Risk assessment of the networked system',part:'A',marks:8,time:'1 hour 30 minutes',tmpl:'Risk_Assessment.rtf'},
+ {title:'Activity 2 — Cyber security plan for the networked system',part:'A',marks:20,time:'2 hours 30 minutes',tmpl:'Security_Plan.rtf'},
+ {title:'Activity 3 — Management report justifying the solution',part:'A',marks:12,time:'1 hour',tmpl:null},
+ {title:'Activity 4 — Forensic incident analysis',part:'B',marks:14,time:'2 hours',tmpl:'Forensic_Analysis.rtf'},
+ {title:'Activity 5 — Security report',part:'B',marks:20,time:'2 hours',tmpl:null}][n]; }
+function ppStem(n,org){
+ if(n===1) return 'Produce a risk assessment of '+org+' networked system, using the Risk_Assessment.rtf template.';
+ if(n===2) return 'Using the Security_Plan.rtf template, produce a cyber security plan for '+org+' system, based on your risk assessment.';
+ if(n===3) return 'Produce a management report justifying your solution for '+org+'.';
+ if(n===4) return 'Produce a forensic incident analysis using the Forensic_Analysis.rtf template, based on the Part B incident and evidence above.';
+ return 'Produce a security report for '+org+' suggesting improvements to prevent a similar incident.';
+}
+var pastPapers=[
+{series:'January 2022',org:'Hotela Ĉeno — the new airport hotel',orgGen:'Hotela Ĉeno’s',tag:'Part A: design security for a brand-new airport hotel. Part B: a rogue casino advert appears on the guest app at another HC hotel, Hotelo Aliloke.',
+ partA:['Four-star chain on the island of Varma Loko; the new hotel near the airport is for short-stay travellers and flight crew.','Free public WiFi in public areas, plus free guest WiFi with higher bandwidth in bedrooms.','The main system controls IoT systems: lighting, air conditioning, public address and environmental monitoring.','Guests must NOT be able to access any of the hotel’s IoT systems.','High availability is required: at least 99% uptime.','Also in the brief: live airport arrival/departure displays, a minibus tracking display, flight check-in and boarding-card printing, and booking facilities for cars, taxis and tours. The chief executive, Reganta, is worried about the vulnerability of WiFi links, and public/guest interfaces must work in many languages.'],
+ partB:['A guest complains that the HC guest app is showing an advert for a casino — not one of the hotel’s family-friendly adverts.','Evidence items: the Hotel Manager’s account; the IT Manager’s report; the high-level design of the app; the network diagram; the floor plan and switch setup in the Teens’ Club; and the incident management policy.'],
+ evidence:['Three guests — a Windows laptop and two Android tablets — had a browser helper object (BHO) installed, part of a popular shopping app. The guests insisted the app was safe and used it regularly.','The same advert also appeared on consoles in the Teens’ Club. The consoles run Linux, no BHO was found on them, and they can only reach the app via the internet.','The app serves adverts using a simple ad-rotator script reading a list of sources. All the hotel’s own sources checked out — but there was one odd entry at the bottom of the list pointing to an external Google Drive host. Tried later, it returned a 404, and it was assumed to be something left by the app developer.','The hotel used to be a conference centre. Its old switch room, off the Teens’ Club, is now used by cleaners to store equipment; the doors have mechanical push-button locks with a three-digit code. Unconnected cables were found hanging from a 48-port switch.','The investigation was closed as inconclusive.'],
+ exam:{boundaries:'Grade boundaries for this series, out of 80: Pass 25 • Merit 42 • Distinction 59.',
+  mistakes:['Could not use the risk matrix properly — many learners transposed (swapped) size of loss with severity, so the severities came out wrong.','Listed non-cyber threats such as burglary or fire — this assessment only credits cyber threats found in the brief.','Repeated the same threat as if it were several: “virus”, “trojan”, “malware” and “rootkit” listed separately.','Used generic answers remembered from previous papers — for example NFC door cards, which were not in this scenario at all.','Weak reliability judgements in Activity 4: the app design and the network diagram are high-level documents, not accurate in detail, so they cannot be fully relied on.','Many learners never wrote an overall conclusion in Activity 4 — on its own, that keeps an answer in the lower bands.'],
+  top:['Link every threat to THIS scenario — the airport, flight crew, guest WiFi, the IoT systems — not generic hotel waffle.','Use the matrix properly: probability × size of loss = severity, read off the grid.','Use ALL the template headings. If a heading has little relevance, say so in a sentence rather than leaving it out.','Write the management report in plain language for a non-specialist — Reganta is an IT user, not an IT specialist.','Lay reports out properly: title, introduction, sections, conclusions.','In Activity 5, first list the mistakes made, then the improvements. The mistakes the examiners named: verbal reports never followed up by email; devices not shut down or imaged; devices that guests declined to have scanned/fixed were not blacklisted; and nobody checked the switch room or investigated staff.']},
+ acts:[
+  {n:1,scenario:'Use the Part A brief above.',checks:[
+   {l:'Threat: guests (or an attacker) on public/guest WiFi reaching the IoT systems — guests must not access IoT',t:['iot','guest wifi','public wifi','unauthorised','unauthorized']},
+   {l:'Threat: interception / eavesdropping on WiFi links (Reganta’s stated worry) — rogue access points or unencrypted traffic',t:['intercept','eavesdrop','rogue','wifi','wi-fi','unencrypted']},
+   {l:'Every threat has probability AND size of loss, with severity read from the matrix (Low / Medium / High / Extreme)',t:['severity','probability','size of loss','matrix']},
+   {l:'Threat to availability: failure or attack taking the system below the 99% uptime requirement',t:['99%','uptime','availability','downtime']},
+   {l:'Threat involving guest personal / payment data (bookings, flight check-in) being stolen',t:['personal data','payment','booking','check-in','check in']},
+   {l:'Each threat is explained in THIS hotel’s context (airport, flight crew, short stays) — not generic',t:['airport','flight','hotel','guest','crew']}],
+   model:'Strong answers pick threats straight out of the brief: WiFi interception, guest-to-IoT access, loss of availability against the 99% target, and theft of booking/check-in data. Each threat gets a number, a probability and a size of loss justified from the brief (free public WiFi used by hundreds of strangers makes interception Likely, for example), and the severity is then read off the matrix — not invented.',tip:'Examiners found learners transposing size of loss with severity. Probability × size of loss gives severity — read it off the grid. And cyber threats only: burglary and fire earn nothing here.'},
+  {n:2,scenario:'Base this on your Activity 1 threats.',checks:[
+   {l:'Guest/public WiFi is separated from the IoT and main networks (segmentation / separate VLANs / a firewall between them)',t:['vlan','segment','separate network','firewall','isolat']},
+   {l:'WiFi itself is protected: strong encryption (WPA2/WPA3) and controlled guest access',t:['wpa','encrypt','captive','password']},
+   {l:'Each measure is tied to numbered threat(s) from Activity 1',t:['threat 1','threat 2','threat number','threats addressed','threat(s)']},
+   {l:'Constraints covered — technical AND financial',t:['constraint','cost','budget','financial']},
+   {l:'Legal responsibilities named — e.g. protecting guests’ personal data (data protection law / GDPR)',t:['legal','gdpr','data protection']},
+   {l:'Usability considered — guests must still get connected easily, in many languages',t:['usability','language','easy']},
+   {l:'Cost-benefit given for the measures',t:['cost-benefit','cost benefit','benefit']},
+   {l:'A test plan: what you would test, the expected outcome, and possible further action',t:['test']}],
+   model:'Build each measure in the template’s eight headings. The centrepiece is network separation: guest and public WiFi on their own segments, firewalled from the IoT and admin networks, so “guests must not access IoT” is enforced by design. Add WiFi encryption, monitoring, and backup/failover for the 99% uptime target — and for every measure, write the test you would run (e.g. join the guest WiFi and try to reach an IoT controller: expected result — connection refused).',tip:'A measure with no test plan, or threats not numbered to match Activity 1, bleeds marks across all 20. Keep the eight headings for every single measure.'},
+  {n:3,scenario:'Write for Reganta, the chief executive. She is an experienced hotel manager but an IT user, not an IT specialist.',checks:[
+   {l:'Appropriateness: measures are matched to the brief’s actual requirements (IoT separation, 99% uptime, the WiFi worries)',t:['appropriate','uptime','iot','requirement']},
+   {l:'At least one genuine alternative measure is described',t:['alternative']},
+   {l:'A rationale: why your chosen measures beat the alternatives (not just “mine are better”)',t:['rationale','rather than','chosen because','better than','instead of']},
+   {l:'Trade-offs for management: cost, usability for guests, running effort',t:['cost','usability','trade-off','trade off']},
+   {l:'A clear recommendation / conclusion, in plain language for a non-specialist',t:['recommend','conclusion','overall']}],
+   model:'Structure it as a real report: title, introduction, why each main measure fits this hotel, the alternatives you rejected and why (for example one shared network protected by passwords only — cheaper, but one stolen password puts guests on the IoT network), then a clear conclusion. Justify everything from the brief: the 99% uptime promise, IoT separation, and guests who expect WiFi to just work.',tip:'The examiners specifically praised plain language here — Reganta is not an IT specialist. A jargon-heavy report written for an IT manager misses the audience, and the marks.'},
+  {n:4,scenario:'Use the Part B incident and evidence above.',flag:{any:['browser helper','bho'],not:['console','linux','rotator','script','switch'],msg:'Careful — you have blamed the browser helper object, but the advert also appeared on the Teens’ Club Linux consoles, which had no BHO. A conclusion that ignores evidence it cannot explain stays in the lower bands.'},checks:[
+   {l:'BHO evidence analysed: found on the Windows laptop and Android tablets, linked to a shopping app — but it is the guests’ own software, and the guests’ accounts are opinion, not proof',t:['browser helper','bho','shopping app']},
+   {l:'Teens’ Club consoles: the advert appeared on Linux consoles with NO BHO — this undermines the BHO-only explanation',t:['linux','console','teens']},
+   {l:'Ad-rotator evidence: the odd entry pointing to an external Google Drive host suggests the ad list/script was altered, or an unauthorised source was added',t:['ad rotator','rotator','google drive','script','entry']},
+   {l:'Switch room evidence: unconnected cables, a 48-port switch and only three-digit push-button locks — possible unauthorised physical access, never properly checked',t:['switch','cables','lock','physical']},
+   {l:'Reliability judged per item — e.g. the app design and network diagram are high-level, not accurate in detail; the 404 proves nothing about the time of the incident',t:['reliab','404','high-level','high level']},
+   {l:'An overall conclusion: the most likely cause, weighing all the items together',t:['overall conclusion','most likely','in conclusion','overall']}],
+   model:'Work item by item: evidence, acquisition, detail, reliability, conclusion. The BHO explains the guest devices but NOT the consoles. The ad-rotator’s unexplained external entry and the insecure switch room both point back at the hotel’s own ad-serving system. A strong overall conclusion weighs those together — most likely the ad list/script was tampered with or accessed without authorisation — and honestly states what could not be proved, rather than copying the team’s “inconclusive”.',tip:'Many learners in this series never wrote an overall conclusion at all — that alone kept them in the lower bands. Per-item conclusions AND an overall conclusion: you need both.'},
+  {n:5,scenario:'Base this on the Hotelo Aliloke incident.',checks:[
+   {l:'Starts by listing the mistakes / weaknesses in how the incident was handled, before the improvements',t:['mistake','failed to','did not','weakness']},
+   {l:'Forensic procedure improvements: shut down and image affected devices; preserve evidence properly',t:['image','imaging','shut down','preserve','evidence']},
+   {l:'Follow-up failures fixed: verbal reports followed up by email; devices whose owners declined scanning/fixing are blacklisted',t:['email','blacklist','follow up','follow-up']},
+   {l:'Physical security: check and secure the switch room, and investigate possible unauthorised access (including staff) properly',t:['switch room','physical','access control','lock']},
+   {l:'Protection improvements for the app/ad system: control who can change the ad list/script, with integrity checking',t:['change control','integrity','permission','monitor','ad list']},
+   {l:'Documentation: the incident management policy / security documentation is updated, with specific sections named',t:['documentation','policy','document']},
+   {l:'Each improvement explains how it would prevent a similar incident',t:['prevent','would have','so that']}],
+   model:'Mistakes here include closing the incident as “inconclusive” while an unexplained external ad entry and an insecure switch room went uninvestigated, not imaging devices, not following verbal reports up by email, and not blacklisting devices whose owners declined a scan. Each improvement then maps to a mistake and says how it prevents a repeat — e.g. change control plus integrity checks on the ad-rotator list would stop an unauthorised entry being added silently.',tip:'“Update the policy” earns almost nothing. Name the specific sub-section you would change, and what the new rule would actually say.'}
+ ]},
+{series:'May 2022',org:'Gangala Aventurparko — RFID wristband payments',orgGen:'Gangala Aventurparko’s',tag:'Part A: design RFID wristband payments for a leisure park. Part B: visitors are charged for drinks they never bought. (Examiners’ report published June 2022.)',
+ partA:['A VLLP leisure park in Varma Loko: water activities, rides, shops and cafés. This park is the pilot for improvements across all VLLP parks.','Every visitor gets a wristband containing an RFID chip, using NFC. The chip is linked to the visitor’s personal VLLP account — preloaded with credit, or linked to a payment card.','At attractions and drinks stations the chip is read and payment is taken from the account. Point-of-sale equipment away from the entrance only accepts the wristband.','Free visitor WiFi is provided. Staff communicate using VoIP phones and two-way radios.','The network backbone is optical fibre, with CAT6 cabling. The system is newly installed. Backups are sent overnight to VLLP Head Office.'],
+ partB:['A family complain they have been charged for drinks they did not buy. Other similar cases follow. Accounts are frozen and VLLP Head Office is informed.','Evidence items: the Team Leader’s report; the drinks station operations report; the drinks station logs; the network diagram; and the incident management policy.'],
+ evidence:['How a drinks station works: choose a drink, hold your cup in the wristband hand under the nozzle. Dispensing needs ALL of: drink selected, cup present (infra-red sensor), and wristband present with credit or a linked card. The RFID reader range is 30 cm. Dispensing stops if the cup is removed or the wristband leaves range.','The logs show the same chip IDs used at two different drinks stations at about the same time — in the key case, the same two drinks falsely bought at two stations about a minute apart.','Every drinks station is covered by CCTV — but the cameras are sited to cover larger areas of the park, not just the stations. CCTV shows the family were not at the station at the time.','The team’s three possible causes: a bug in the drinks station/billing software; an error setting up the wristband chips; or an attack on the RFID identification/authorisation system. Wristband setup was re-checked using a dummy purchase. Adding a PIN was discussed — and senior managers decided against it on commercial grounds.'],
+ exam:{boundaries:null,
+  mistakes:['Invented a staff WiFi and out-of-date equipment — the system had been completely replaced; WiFi was for guests only, and staff used VoIP phones and two-way radios.','Treated two-way radios as if they were somehow networked devices.','Suggested overnight Windows updates — forgetting that the backups run overnight.','Repeated the same threat under different names.','In Activity 4, took the team’s three possible causes (bug, setup error, RFID attack) as the ONLY options, and decided the outcome before analysing the evidence.'],
+  top:['The key evidence point: the RFID reader range is only 30 cm, so passers-by could NOT have been read by accident — the wristbands must have been read or cloned somewhere else. The same two drinks were falsely bought at two stations about a minute apart, suggesting two people “tapping into” RFID chips.','Blanks in the payment-card column of the logs meant the account was preloaded with cash — not evidence of tampering.','The drinks stations do not even appear on the network diagram — which raises a real question about that diagram’s accuracy and reliability.','A security plan the examiners praised: turn off Auto Execute / autorun, install anti-malware with real-time scanning, and take frequent backups — with tests that match each measure.','In Activity 5, strong answers listed the mistakes first — no email follow-up, the report two days late, Legal and PR not co-opted at the weekend, senior managers refusing the PIN, and the proprietary software problem left as a dead end — then gave improvements: add a PIN or a better biometric (fingerprint) check, secure the RFID chips against cloning, set a timescale for email reports, and contact the outside company about the software bug.']},
+ acts:[
+  {n:1,scenario:'Use the Part A brief above.',checks:[
+   {l:'Threat: RFID chip IDs being skimmed / cloned and used to spend from a visitor’s account',t:['clon','skim','rfid','nfc','copied']},
+   {l:'Threat to visitor account / payment card data linked to the wristbands',t:['payment','credit card','account','personal data']},
+   {l:'Every threat has probability AND size of loss, with severity read from the matrix',t:['severity','probability','size of loss','matrix']},
+   {l:'Threat via the free visitor WiFi (e.g. interception, or a route into park systems if it is not separated)',t:['wifi','wi-fi','visitor']},
+   {l:'Integrity threat: false or incorrect charges destroying trust in the payment system',t:['integrity','false charge','incorrect','wrong charge','trust']},
+   {l:'Threats explained in THIS park’s context (visitors and children wearing wristbands all day, busy attractions)',t:['visitor','park','wristband','drink']}],
+   model:'Build threats from the design itself: a chip ID that can be copied, accounts holding real money and card links, and a payment system whose integrity the whole park depends on. Justify probability from the brief — wristbands are worn openly all day by thousands of visitors — and take severity from the matrix.',tip:'The examiners caught learners inventing a staff WiFi and old equipment. This system was completely replaced and WiFi is guests-only. If it is not in the brief, it is not in your answer.'},
+  {n:2,scenario:'Base this on your Activity 1 threats.',checks:[
+   {l:'A second factor for payment — a PIN (or biometric check) so a copied chip alone cannot spend',t:['pin','biometric','fingerprint','second factor']},
+   {l:'RFID security: chips that resist cloning (encryption / authentication / changing codes), not a fixed ID alone',t:['encrypt','authenticat','clon','rolling','challenge']},
+   {l:'Monitoring: the system flags the same chip ID used in two places at once and alerts staff',t:['monitor','alert','same chip','duplicate','flag']},
+   {l:'Measures tied to numbered threat(s) from Activity 1',t:['threat']},
+   {l:'Constraints covered — technical AND financial (e.g. the cost of new wristbands and readers across a whole park)',t:['constraint','cost','financial']},
+   {l:'Legal responsibilities — payment card data and visitors’ personal data (data protection)',t:['legal','data protection','gdpr','payment card']},
+   {l:'Usability: payment must stay fast at busy attractions — queues are a real constraint',t:['usability','queue','fast','quick']},
+   {l:'Cost-benefit AND a test plan with expected outcomes',t:['test','cost-benefit','cost benefit','benefit']}],
+   model:'The examiners praised plans built from solid, brief-linked measures — their example included turning off Auto Execute/autorun, anti-malware with real-time scanning, and frequent backups, each with a matching test. For the wristbands themselves, the strongest measures attack the single-factor weakness: a PIN or biometric check, clone-resistant chips, and duplicate-use monitoring that would have caught the same chip in two places instantly.',tip:'Match every test to its measure: “test that a cloned chip without the PIN cannot buy a drink — expected outcome: transaction refused.” That pairing is what the test-plan marks are for.'},
+  {n:3,scenario:'Write for VLLP’s senior managers. Remember this park is the pilot — your solution may be rolled out to every VLLP park.',checks:[
+   {l:'Appropriateness: measures fit a high-volume visitor attraction (fast payment, families, children)',t:['appropriate','visitor','fast','queue']},
+   {l:'At least one genuine alternative is described (e.g. PIN vs biometrics vs phone-app confirmation)',t:['alternative']},
+   {l:'A rationale: why your chosen measures beat the alternatives',t:['rationale','rather than','chosen because','instead of']},
+   {l:'Trade-offs weighed: cost vs security vs payment speed',t:['cost','trade-off','trade off','speed']},
+   {l:'A clear recommendation / conclusion for management — including the pilot roll-out to other parks',t:['recommend','conclusion','overall','pilot','other parks']}],
+   model:'Argue it as a business decision: the pilot exists to prove what should roll out everywhere, so cost per park and queue speed matter as much as security. Compare your package honestly against alternatives — a PIN is cheap but slows queues and can be shoulder-surfed; biometrics are stronger but costlier — then commit to a justified recommendation.',tip:'“My measures are appropriate because they are good” scores nothing. Appropriate means: matched to a named threat, affordable at park scale, and usable by a family with three children at a busy drinks station.'},
+  {n:4,scenario:'Use the Part B incident and evidence above.',flag:{any:['bug'],not:['clon','same chip','30'],msg:'Careful — do not settle on the software-bug explanation without weighing the log evidence: the same chip ID at two stations at the same time is exactly the detail a bug struggles to explain.'},checks:[
+   {l:'Logs analysed: the same chip ID at two stations at the same time is impossible for one physical wristband',t:['same chip','two stations','same time','chip id']},
+   {l:'The 30 cm reader range is used: a wristband cannot be read from across the park, so the chips must have been read/cloned somewhere the visitors actually were',t:['30cm','30 cm','range']},
+   {l:'CCTV reliability weighed: the cameras cover wide areas, not just the stations — useful evidence, but with limits',t:['cctv','camera','reliab']},
+   {l:'Setup error weighed: the dummy-purchase check makes a simple setup error less likely',t:['setup','set up','dummy']},
+   {l:'Software bug kept as a possibility but weighed against the pattern (the same drinks, at two stations, about a minute apart)',t:['bug','software']},
+   {l:'An overall conclusion — an attack on the RFID identification/authorisation system (cloning) is most likely — reached from the evidence, not pre-decided',t:['overall','most likely','conclusion','clon']}],
+   model:'Test each of the three causes against each item. The operations report’s 30 cm range kills the “read by accident” idea; the logs’ same-chip-at-two-stations pattern is what cloning predicts and a setup error or bug does not explain well; CCTV supports the family’s account but its wide-area coverage limits its precision. Overall conclusion: an attack on the RFID system — chip IDs read/cloned elsewhere, then used (the examiners suggested two people tapping in about a minute apart).',tip:'The examiners’ biggest complaint: learners treated the team’s three possible causes as the only options and pre-decided. Analyse first, conclude last — and say how reliable each item is.'},
+  {n:5,scenario:'Base this on the Gangala incident.',checks:[
+   {l:'Mistakes listed first (e.g. the report two days late, no email follow-up, Legal/PR not co-opted at the weekend)',t:['mistake','two days','late','email','legal']},
+   {l:'Add a PIN or a stronger biometric (fingerprint) check — and say how it stops a cloned chip spending',t:['pin','biometric','fingerprint']},
+   {l:'Secure the RFID chips against cloning (encryption / authentication)',t:['clon','encrypt','authenticat']},
+   {l:'A timescale / rule for email reports and incident reporting',t:['timescale','email','within','report']},
+   {l:'Contact the outside company about the proprietary software / bug instead of leaving it as a dead end',t:['company','supplier','proprietary','vendor']},
+   {l:'Documentation / incident management policy updated in specific sections',t:['documentation','policy']},
+   {l:'Each improvement explains how it would prevent a similar incident',t:['prevent','would have','so that']}],
+   model:'Mistakes first: the two-day-late report, no email follow-up, Legal and PR not brought in over the weekend, senior managers refusing the PIN, and the proprietary software question abandoned. Then improvements that answer each one — including reversing the PIN decision (or adding fingerprint checks), clone-resistant chips, a set timescale for email reports, and actually contacting the software company about the bug.',tip:'Notice the pattern the examiners reward: mistake → improvement → how it prevents a repeat. An improvement with no mistake behind it, or no prevention link, earns half the credit.'}
+ ]},
+{series:'January 2023',org:'Guiding Lighting — IoT smart lighting guide',orgGen:'Guiding Lighting’s',tag:'Part A: design security for an IoT smart-lighting tourist guide. Part B: the museum pilot keeps resetting and losing visitors mid-route.',
+ partA:['Guiding Lighting (GL) makes lighting systems, including emergency-route lighting. Its new product uses IoT smart lighting to guide tourists around exhibits.','Devices connect to each other using Zigbee — a low-power wireless protocol with mesh networking, using IPv6 addresses.','Visitors use an app (connecting by WiFi or Bluetooth) to choose exhibits; the app works out the route and the lights guide them. The app cannot change any system settings.','The IoT router is the only point of connection between the IoT network and any other network.','The pilot installation is at the Heritage Crafts Open Air Museum. GL also administers systems remotely and connects to its other branches.'],
+ partB:['Over one weekend, visitors complain the guiding lights stop working mid-route: the system loses them, gives wrong directions or stops — then resets itself and works again. Repeatedly.','Evidence items: Paul’s account (the owner); the IT technician’s report; the incident log; the network diagram; the map of the museum; and the incident management policy.'],
+ evidence:['The system is designed to reset if error signals reach the control laptop, and it worked correctly after every reset. Every error and reset was automatically logged and reported to GL headquarters.','The technician tested systematically, switching off nearby electrical items one at a time. Hardware was checked; the firmware hash codes matched; communications to the panels and strips are encrypted; passwords were checked and changed — and the resets still happened.','Possible causes in the evidence: the Zigbee mesh or Bluetooth being jammed or spoofed; a cracked password (later ruled out); radio interference from camera drones filming that weekend; the Edwardian fairground — an electric carousel running every 30 minutes, a lorry-mounted generator and many cables; mains cables running near some devices; or a device being used by a member of the public.','The examiners noted that the incident log showed resets at roughly 30-minute, then 60-minute, intervals — and that the fairground stood close to several information panels.'],
+ exam:{boundaries:null,
+  mistakes:['Risk matrix errors — in some centres, across nearly every learner in the centre.','Generic answers that did not fit this very simple LAN: a network of only IoT devices, remote administration, and connections to other branches.','The same threat repeated under different names.','Non-cyber threats listed, which earn nothing.'],
+  top:['Threats must fit THIS system: IoT devices, remote administration, and the IoT router as the only connection point to other networks.','In Activity 2, your threat numbers must match your Activity 1 threat numbers.','A security plan the examiners praised: a dedicated firewall with a MAC address allow list, and the IoT network isolated on its own subnet — with the Data Protection Act and the Computer Misuse Act named for legal responsibilities.','Activity 4: the incident log showed resets at roughly 30-minute, then 60-minute intervals — a pattern suggesting something timed. With hardware, firmware hashes, encrypted comms and password changes all checked and ruled out, the examiners’ most likely cause was radio interference / denial of service from the Edwardian fairground — carousel every 30 minutes, generator and cables — close to the information panels.','Activity 5: strong answers first listed the mistakes — approximate times recorded, no IP address or packet checks, passwords not changed promptly, a report lacking detail — then gave improvements, including a new policy section for unauthorised network traffic.']},
+ acts:[
+  {n:1,scenario:'Use the Part A brief above.',checks:[
+   {l:'Threat: jamming / interference knocking out the low-power Zigbee/Bluetooth signals (availability)',t:['jam','interference','availability','wireless','signal']},
+   {l:'Threat: spoofed / false signals triggering resets or wrong directions',t:['spoof','false','error signal','reset']},
+   {l:'Threat aimed at the IoT router — the single connection point to other networks',t:['router','only','single point','connection']},
+   {l:'Threat via remote administration / connections to other GL branches',t:['remote','administration','branch','headquarters']},
+   {l:'Every threat has probability AND size of loss, with severity read from the matrix',t:['severity','probability','size of loss','matrix']},
+   {l:'Threats explained in THIS context — an IoT-only network guiding visitors around a museum, not a generic office LAN',t:['iot','visitor','museum','lighting']}],
+   model:'Fit the threats to what is actually there: wireless signals that can be jammed or spoofed, a single router that everything depends on, and remote administration links. There are no office PCs, no staff email, no student records in this brief — threats about them earn nothing.',tip:'The examiners reported whole centres getting the matrix wrong and writing generic LAN answers. This network is deliberately simple — that simplicity is the point of the question.'},
+  {n:2,scenario:'Base this on your Activity 1 threats.',checks:[
+   {l:'A dedicated firewall protecting the IoT router/gateway, with the IoT network isolated on its own subnet',t:['firewall','subnet','isolat']},
+   {l:'A MAC address allow list — only known GL devices can join the network',t:['mac','allow list','whitelist','allowlist']},
+   {l:'Measures tied to numbered threat(s) from Activity 1 — and the numbers match',t:['threat']},
+   {l:'Signal resilience: interference monitoring, channel planning, or site checks before installation',t:['monitor','channel','interference','survey']},
+   {l:'Legal responsibilities named — the Data Protection Act and the Computer Misuse Act',t:['data protection act','computer misuse','legal']},
+   {l:'Constraints covered — technical and financial (many low-power devices spread across a site)',t:['constraint','cost','financial']},
+   {l:'Usability for visitors and museum staff considered',t:['usability','visitor']},
+   {l:'Cost-benefit AND a test plan with expected outcomes',t:['test','benefit']}],
+   model:'The examiners’ praised example: a dedicated firewall, properly configured, with devices added to a MAC address allow list, and the IoT router placed on its own subnet to isolate the IoT network — plus named legislation (Data Protection Act, Computer Misuse Act) under legal responsibilities. Build your measures around the router: it is the only way in or out, so it is where the defence belongs.',tip:'Threat numbers that do not match Activity 1 are an own goal the examiners named specifically. Finish Activity 1, number it, then never renumber.'},
+  {n:3,scenario:'Write for Paul, the owner of a small specialist business — practical, cost-aware, not a security specialist.',checks:[
+   {l:'Appropriateness: measures fit a very simple IoT-only LAN with one router',t:['appropriate','iot','simple','router']},
+   {l:'At least one genuine alternative is described (e.g. wiring the devices instead of hardening the wireless)',t:['alternative']},
+   {l:'A rationale: why your chosen measures beat the alternatives',t:['rationale','rather than','chosen because','instead of']},
+   {l:'Trade-offs weighed: the cost of protecting many small, cheap devices vs the risk',t:['cost','trade-off','trade off']},
+   {l:'A clear recommendation / conclusion',t:['recommend','conclusion','overall']}],
+   model:'For a small business, the argument is proportionality: the devices are cheap and numerous, so per-device spending must stay low, while the router — the single point everything passes through — justifies real investment. Compare that honestly with alternatives such as cabling (reliable, but destroys the product’s flexibility) and conclude clearly.',tip:'Appropriateness is judged against THIS organisation: a multinational’s security department would be a wrong answer for a small firm with one pilot museum.'},
+  {n:4,scenario:'Use the Part B incident and evidence above.',flag:{any:['password','hacker','malware'],not:['interference','fairground','jam','ruled out'],msg:'Careful — the evidence had already eliminated a lot: firmware hashes matched, comms were encrypted and passwords were changed, yet the resets continued. A conclusion that blames intrusion without dealing with that will lose marks.'},checks:[
+   {l:'Elimination used properly: hardware checked and firmware hash codes matched — a hardware/firmware fault is unlikely',t:['hash','firmware','hardware']},
+   {l:'Password crack downgraded: communications are encrypted and passwords were changed, yet the resets continued',t:['password','encrypt']},
+   {l:'Incident log pattern used: resets at roughly 30-minute, then 60-minute, intervals — a timed pattern, not random failure',t:['30','interval','log','pattern']},
+   {l:'Interference sources weighed against the map and timing — the fairground (carousel every 30 minutes, generator, cables) near the panels',t:['fairground','carousel','generator','interference']},
+   {l:'Other sources also weighed — drones, mains cables, a member of the public’s device — not just ignored',t:['drone','mains','public','member of the public']},
+   {l:'An overall conclusion: external radio interference / denial of service is the most likely cause',t:['overall','most likely','conclusion','interference']}],
+   model:'Follow the technician’s elimination: hardware and firmware verified by hashes, encryption in place, passwords changed — intrusion causes fall away one by one. What survives is interference, and the log’s roughly 30-then-60-minute rhythm matches the fairground’s carousel cycle near the panels. That is the examiners’ own conclusion: radio interference amounting to denial of service, not a hacker.',tip:'The log is the highest-value evidence here because it is automatic and timestamped. Answers that never mention the reset intervals missed the pattern the whole incident turns on.'},
+  {n:5,scenario:'Base this on the museum incident.',checks:[
+   {l:'Mistakes listed first (e.g. approximate times recorded, no IP address / packet checks, passwords not changed promptly, a report lacking detail)',t:['mistake','approximate','packet','ip address','promptly','detail']},
+   {l:'A new policy section covering unauthorised network traffic',t:['unauthorised network traffic','unauthorized network traffic','policy section']},
+   {l:'Better logging and monitoring: precise timestamps, traffic capture, reset-frequency alerts',t:['log','monitor','alert','timestamp']},
+   {l:'Site survey / interference checks before future installations',t:['survey','interference','site']},
+   {l:'Documentation / incident management policy updated in specific sections',t:['documentation','policy']},
+   {l:'Each improvement explains how it would prevent a similar incident',t:['prevent','would','so that']}],
+   model:'Mistakes first — the examiners listed approximate times, missing IP/packet checks, slow password changes and a thin report. Then improvements that fix the process (precise automated logging, traffic capture, a policy section on unauthorised network traffic) and the product (pre-installation site surveys for interference sources like fairground generators).',tip:'Refer to specific sub-sections of the incident management policy when you recommend changes — the examiners named this as a general weakness across series.'}
+ ]},
+{series:'June 2023',org:'The Eighties Hotel — MS-DOS virtual machines',orgGen:'the Eighties Hotel’s',tag:'Part A: design security for a 1980s-themed hotel running MS-DOS in virtual machines. Part B: “Hello from 1988. Your computer is now infected.”',
+ partA:['A 1980s-themed hotel. In keeping with the theme, there is NO guest WiFi.','Each room has an entertainment centre: MS-DOS 3.2 running inside a virtual machine emulating a 386 PC, with 1980s games and applications. Guests have full access to MS-DOS.','Entertainment centres have a 3.5-inch, 720 KB floppy drive; guests without a suitable floppy disc can use an SD card instead.','Point-of-sale equipment takes contactless payments only.'],
+ partB:['A guest reports the text on the MS-DOS screen suddenly dropping letters to the bottom of the screen — and when everything had fallen, a message: “Hello from 1988. Your computer is now infected.”','Evidence items include: the Network Manager’s report and its addendum; research notes on two real 1980s viruses; the hotel’s system documentation; the files for the games the guest had played; and the incident management policy.'],
+ evidence:['Stoned virus: created in New Zealand in 1987, spread worldwide in 1988. A boot-sector virus carried by floppy disks; it only tries to infect other floppies when the floppy drive is running, and it displays its message only occasionally (about a 1-in-8 chance).','Cascade virus: created in Germany in 1987, worldwide in 1988. It infects .COM files, stays in memory when an infected file runs, and makes screen characters cascade to the bottom of the screen. The original was date-related (autumn 1988).','Against a simple virus explanation: the guest had no floppy disk and had not asked for one; and specific signature checks for both Stoned and Cascade came back negative.','After the incident was closed, the preserved files were re-tested (with the hotel’s agreement) on an emulator: the message reappeared after exactly 33 minutes 8 seconds of inactivity, in about 10% of trials, whatever games or apps had been used first. The suggestion made was to disassemble the files to find which one contains the message code.'],
+ exam:{none:true},
+ acts:[
+  {n:1,scenario:'Use the Part A brief above.',checks:[
+   {l:'Threat: malware arriving on removable media — guests’ floppy disks and SD cards',t:['floppy','removable','sd card','media']},
+   {l:'Threat from the legacy system itself: MS-DOS 3.2 is decades old — no modern security features, patches or access control',t:['ms-dos','dos','legacy','old','unsupported','patch']},
+   {l:'Threat from guests having FULL access to MS-DOS on the entertainment centres',t:['full access','guest','access']},
+   {l:'Threat to the contactless payment system / card data',t:['payment','contactless','card']},
+   {l:'Every threat has probability AND size of loss, with severity read from the matrix',t:['severity','probability','size of loss','matrix']},
+   {l:'Threats explained in THIS hotel’s context — the 1980s theme is the business, so the explanation works with it, not against it',t:['theme','1980','hotel','guest']}],
+   model:'The brief hands you the threats: removable media in every room, a 1986 operating system with no modern defences, guests with full system access, and a payment network that must never meet the entertainment system. Rate them honestly — the payment threat may be less likely but Major if it lands.',tip:'Severity must be plausible: examiners across series penalised answers where everything was Extreme (or everything Low). Justify each rating from the brief.'},
+  {n:2,scenario:'Base this on your Activity 1 threats.',checks:[
+   {l:'Virtual machines contained: clean snapshots/images restored regularly, and VMs separated from the hotel and payment networks',t:['snapshot','virtual machine','vm','segment','isolat','image']},
+   {l:'Removable media controlled: floppies/SD cards scanned or checked before use; master copies protected',t:['scan','floppy','sd card','media']},
+   {l:'The payment network is protected and segmented from the entertainment systems',t:['payment','segment','firewall','contactless']},
+   {l:'Measures tied to numbered threat(s) from Activity 1',t:['threat']},
+   {l:'Constraints covered — including the theme: guests expect a genuine 1980s experience (technical and financial)',t:['constraint','theme','cost','financial']},
+   {l:'Legal responsibilities — payment card data / data protection',t:['legal','data protection','payment']},
+   {l:'Usability for guests — the entertainment must still feel like the 1980s',t:['usability','guest','experience']},
+   {l:'Cost-benefit AND a test plan with expected outcomes',t:['test','benefit']}],
+   model:'Use the virtualisation as your biggest control: entertainment centres can be restored from a clean snapshot, so even a successful infection has a short life — as long as the VMs are segmented away from payments and hotel systems. Pair that with media scanning at reception and protected master copies of the games library.',tip:'A test plan examiners love for this paper: infect a test VM deliberately, restore from snapshot, and time it. If your measure cannot be tested, it is not finished.'},
+  {n:3,scenario:'Write for the hotel group’s managers.',checks:[
+   {l:'Appropriateness: measures fit a theme hotel whose product IS the 1980s experience',t:['appropriate','theme','experience']},
+   {l:'At least one genuine alternative is described (e.g. banning guest floppies entirely, or replacing MS-DOS with a modern lookalike)',t:['alternative','ban','replace']},
+   {l:'A rationale: why your chosen measures beat the alternatives',t:['rationale','rather than','chosen because','instead of']},
+   {l:'Trade-offs weighed: authenticity for guests vs security vs cost',t:['cost','trade-off','trade off','authentic']},
+   {l:'A clear recommendation / conclusion',t:['recommend','conclusion','overall']}],
+   model:'The honest tension: banning floppies is safest and destroys the product; doing nothing preserves the product and accepts the risk. A strong report lands in the engineered middle — scanning, snapshots, segmentation — and justifies it in business terms: one headline about infected hotel computers costs more than the controls.',tip:'Justification marks come from the comparison, not the conclusion. Spend at least as long on why the alternatives lose as on why yours wins.'},
+  {n:4,scenario:'Use the Part B incident and evidence above.',flag:{any:['stoned'],not:['signature','floppy','emulat','33','negative'],msg:'Careful — naming Stoned is not enough. The guest had no floppy disk, and signature checks for Stoned were negative: your conclusion has to deal with the evidence against the simple virus story.'},checks:[
+   {l:'Stoned weighed and found wanting: it needs a floppy boot sector, the guest had no floppy, and signature checks were negative',t:['stoned','boot sector','floppy','signature']},
+   {l:'Cascade weighed: the cascading text matches, but it infects .COM files, its date behaviour does not fit, and signature checks were negative',t:['cascade','.com','com file','signature']},
+   {l:'Replication evidence used: exactly 33 min 8 s of inactivity and about 10% of trials points to a timed, probabilistic trigger',t:['33','inactivity','10%','trigger','idle']},
+   {l:'Conclusion drawn: code hidden in one of the files, written to mimic the old viruses — not a genuine 1988 infection',t:['mimic','hidden','planted','file','pretend']},
+   {l:'Reliability discussed: the replication was repeated across trials on copies in an emulator, which strengthens it — and disassembly is the next step',t:['reliab','replicat','emulat','disassembl','trials']},
+   {l:'An overall conclusion on the most likely cause',t:['overall','most likely','conclusion']}],
+   model:'Neither famous virus survives the evidence: Stoned needs a floppy the guest never had, Cascade’s signatures are absent, and both signature checks were negative. The replication results are the decisive item — a precise 33:08 idle trigger firing in ~10% of trials is engineered behaviour, most likely code planted in one of the game files to imitate the 1988 viruses. Overall conclusion: a modern fake/mimic, with disassembly of the files as the way to prove which file carries it.',tip:'This paper rewards weighing, not naming. Every famous-virus claim must be followed by “but the evidence against it is…” — that sentence pattern is the top band.'},
+  {n:5,scenario:'Base this on the Eighties Hotel incident.',checks:[
+   {l:'Mistakes / procedure issues identified (e.g. the incident was closed before the behaviour was understood; preserved files were later handed over for outside testing)',t:['mistake','closed','preserv','copy','permission']},
+   {l:'Verify the software library: scan and hash all game/application files and floppy/SD images so tampered files can be spotted',t:['hash','scan','verify','integrity']},
+   {l:'VM/media handling procedure: clean master images, snapshot restore, clear rules for guest media',t:['snapshot','master','media','procedure']},
+   {l:'Incident procedure improvement: do not close incidents with unexplained behaviour — escalate for specialist analysis (e.g. disassembly)',t:['close','escalat','specialist','disassembl']},
+   {l:'Documentation / incident management policy updated in specific sections',t:['documentation','policy']},
+   {l:'Each improvement explains how it would prevent a similar incident',t:['prevent','would','so that']}],
+   model:'Start with procedure: closing an incident whose cause was never found left the hotel exposed, and preserved evidence should stay under documented control. Then the technical fixes — a hashed, verified master library would have flagged a tampered file immediately; snapshot-restore procedures limit any repeat; and the policy should require escalation, not closure, when behaviour is unexplained.',tip:'Hashing is the forensic thread examiners look for: if the games library had known-good hashes, “which file changed?” becomes a five-minute question instead of a mystery.'}
+ ]}
+];
+var ppAttempted={};
+var ppChecked={};
+function ppUnlockExam(si){ var p=document.getElementById('ppExam_'+si); if(p) p.style.display=''; var l=document.getElementById('ppExamLock_'+si); if(l) l.style.display='none'; }
+function ppEsc(s){ return s; }
+function renderPastPapers(){
+  var host=document.getElementById('ppList'); if(!host) return; host.innerHTML='';
+  pastPapers.forEach(function(S,si){
+    var card=document.createElement('div'); card.className='pp-card';
+    var head=document.createElement('button'); head.className='pp-head'; head.setAttribute('aria-expanded','false');
+    head.innerHTML='<div><div class="pp-series">Past Paper — Set Task 20158K</div><h3>'+S.series+' — '+S.org+'</h3><p>'+S.tag+'</p><p style="margin-top:6px"><span class="badge badge-marks">Part A 43 marks • 5 hours</span> <span class="badge badge-marks">Part B 37 marks • 4 hours</span> <span class="badge badge-aim">Total 80 marks</span></p></div><span class="chev" aria-hidden="true">▸</span>';
+    head.onclick=function(){ togglePP(si); };
+    card.appendChild(head);
+    var body=document.createElement('div'); body.className='pp-body'; body.id='ppBody_'+si;
+    var html='<div class="pp-cols"><div class="pp-brief"><h4>📋 Part A brief — in short (paraphrased)</h4><ul>';
+    S.partA.forEach(function(b){ html+='<li>'+b+'</li>'; });
+    html+='</ul></div><div class="pp-brief"><h4>🚨 Part B incident — in short (paraphrased)</h4><ul>';
+    S.partB.forEach(function(b){ html+='<li>'+b+'</li>'; });
+    html+='</ul><h4 style="margin-top:12px">🔍 The evidence you have to work with</h4><ul>';
+    S.evidence.forEach(function(b){ html+='<li>'+b+'</li>'; });
+    html+='</ul></div></div>';
+    /* What the examiners said */
+    html+='<div class="exam-link" id="ppExamLock_'+si+'" style="margin-top:14px"><strong>🔒 What the examiners said about this paper — locked until marking</strong><p style="margin:8px 0 0">This panel tells you how answers to this paper were judged, so it stays hidden while you work. Write an answer in this paper and press <strong>Check my answer</strong> — once it has been marked, this panel unlocks here.</p></div><div class="exam-link" id="ppExam_'+si+'" style="margin-top:14px;display:none"><strong>🗣️ What the examiners said about this paper</strong>';
+    if(S.exam.none){ html+='<p style="margin:8px 0 0">No examiners’ report for this series was supplied with the papers, so there is no official panel for June 2023. Use the general examiner advice in the “How to answer a set task” guide above — it is drawn from the other three series and applies to every paper.</p>'; }
+    else {
+      if(S.exam.boundaries) html+='<p style="margin:8px 0 0"><strong>'+S.exam.boundaries+'</strong></p>';
+      html+='<p style="margin:10px 0 4px"><strong>Mistakes that cost marks:</strong></p><ul style="margin:0;padding-left:20px">';
+      S.exam.mistakes.forEach(function(m){ html+='<li style="margin-bottom:4px">'+m+'</li>'; });
+      html+='</ul><p style="margin:10px 0 4px"><strong>What top-band answers did:</strong></p><ul style="margin:0;padding-left:20px">';
+      S.exam.top.forEach(function(m){ html+='<li style="margin-bottom:4px">'+m+'</li>'; });
+      html+='</ul>';
+    }
+    html+='</div>';
+    body.innerHTML=html;
+    S.acts.forEach(function(act,ai){
+      var meta=ppMeta(act.n);
+      var d=document.createElement('div'); d.className='pp-act';
+      var h='<div class="pp-act-head"><span class="badge badge-aim">Part '+meta.part+'</span><span class="badge badge-marks">'+meta.marks+' marks</span><span class="badge badge-time">⏱️ '+meta.time+'</span>'+(meta.tmpl?'<span class="pp-template">Template: '+meta.tmpl+'</span>':'')+'</div>';
+      h+='<h4>'+meta.title+'</h4>';
+      h+='<div class="scenario-box"><strong>Scenario focus:</strong> '+act.scenario+'</div>';
+      h+='<p class="pq-question">'+ppStem(act.n,S.orgGen)+' ('+meta.marks+' marks)</p>';
+      h+='<label for="ppAns_'+si+'_'+ai+'" style="font-weight:700;display:block;margin-bottom:8px">Your answer — write it, then check it</label>';
+      h+='<textarea class="answer-box" id="ppAns_'+si+'_'+ai+'" placeholder="Write your answer here…" oninput="ppWordCount('+si+','+ai+')"></textarea>';
+      h+='<div class="word-row"><span id="ppWords_'+si+'_'+ai+'">0 words</span><span>How to answer this activity stays locked until your answer has been marked.</span></div>';
+      h+='<p class="answer-status" id="ppStatus_'+si+'_'+ai+'" role="status"></p>';
+      h+='<div class="row"><button class="btn" style="background:var(--red);color:#fff;font-size:1.02rem" onclick="checkPP('+si+','+ai+')">✗ Check my answer — show me what’s wrong</button><button class="btn btn-teal" id="ppRevealBtn_'+si+'_'+ai+'" onclick="revealPP('+si+','+ai+')" disabled style="opacity:.55" aria-disabled="true">🔒 How to answer — locked until marking</button></div>';
+      h+='<p id="ppLockNote_'+si+'_'+ai+'" style="margin:10px 0 0;font-size:.92rem;color:var(--muted)">No help is shown for this activity yet — that is deliberate. Write your answer, press <strong>Check my answer</strong>, and once it has been marked the marking points in full, the model approach and the examiner tip unlock here.</p>';
+      h+='<div class="pq-check" id="ppCheck_'+si+'_'+ai+'" aria-live="polite"><h4>Checking YOUR answer — not just the correct one</h4><p class="pq-verdict" id="ppVerdict_'+si+'_'+ai+'"></p><p style="margin:0;font-size:.94rem" id="ppSummary_'+si+'_'+ai+'"></p><div id="ppFlags_'+si+'_'+ai+'"></div><ul class="check-list" id="ppCheckList_'+si+'_'+ai+'"></ul><p style="margin:12px 0 0;font-size:.92rem"><strong>Your answer has been marked.</strong> “How to answer” for this activity is now unlocked — use it to see the marking points in full, the model approach and the examiner tip, or fix the red ✗ points above and check again first.</p></div>';
+      h+='<div class="mark-guide" id="ppGuide_'+si+'_'+ai+'"><h4>Marking points — what YOU got, and what YOU missed</h4><ul class="mark-points" id="ppPoints_'+si+'_'+ai+'"></ul><div class="model-box"><strong>Model approach (how a top-band answer is built):</strong><p id="ppModel_'+si+'_'+ai+'" style="margin:6px 0 0"></p></div><div class="exam-link" style="margin-top:12px"><strong>Examiner tip:</strong> <span id="ppTip_'+si+'_'+ai+'"></span></div></div>';
+      h+='<div class="self-mark" id="ppSelf_'+si+'_'+ai+'"><strong>Mark yourself honestly — how did you do?</strong><div class="row"><button class="btn" style="background:var(--green);color:#fff" onclick="ppSelfMark('+si+','+ai+',\'full\')">🏆 Full / nearly full marks (+20 XP)</button><button class="btn btn-amber" onclick="ppSelfMark('+si+','+ai+',\'part\')">↗️ Partly — I missed some points (+10 XP)</button><button class="btn btn-ghost" onclick="ppSelfMark('+si+','+ai+',\'miss\')">📚 Not yet — I’ll revise &amp; retry (+5 XP)</button></div></div>';
+      d.innerHTML=h;
+      body.appendChild(d);
+    });
+    card.appendChild(body);
+    host.appendChild(card);
+  });
+}
+function togglePP(si){
+  var body=document.getElementById('ppBody_'+si); if(!body) return;
+  var open=body.classList.toggle('open');
+  var card=body.parentElement; var head=card.querySelector('.pp-head'); var chev=card.querySelector('.chev');
+  if(head) head.setAttribute('aria-expanded', open?'true':'false');
+  if(chev) chev.textContent=open?'▾':'▸';
+}
+function ppWordCount(si,ai){ var v=document.getElementById('ppAns_'+si+'_'+ai).value.trim(); document.getElementById('ppWords_'+si+'_'+ai).textContent=(v? v.split(/\s+/).length:0)+' words'; }
+function analysePP(si,ai){
+  var act=pastPapers[si].acts[ai]; var meta=ppMeta(act.n);
+  var raw=document.getElementById('ppAns_'+si+'_'+ai).value;
+  var text=' '+raw.toLowerCase().replace(/[’]/g,"'")+' ';
+  var words=raw.trim()? raw.trim().split(/\s+/).length:0;
+  var results=[], covered=0;
+  act.checks.forEach(function(c){ var got=pqHas(text,c.t); if(got) covered++; results.push({l:c.l,got:got}); });
+  var flags=[];
+  if(act.flag){ var f=act.flag; var anyHit=false; f.any.forEach(function(w){ if(text.indexOf(w)!==-1) anyHit=true; }); var notHit=false; (f.not||[]).forEach(function(w){ if(text.indexOf(w)!==-1) notHit=true; }); if(anyHit && !notHit) flags.push(f.msg); }
+  if((act.n===3||act.n===5) && words>25 && !/(because|so that|therefore|which means|this means|would prevent|prevents|so that the)/.test(text)) flags.push('You have not explained or justified anything — there is no “because / so that / therefore…” in your answer. Activities 3 and 5 are justification activities: a list of measures with no reasoning stays in the low band, however many you name.');
+  if(act.n===1 && words>10 && text.indexOf('severity')===-1) flags.push('You never used the word “severity”. Activity 1 is marked from the template: every threat needs a severity read off the matrix (probability × size of loss). No severity, no marks for that threat.');
+  if(words>0 && words < Math.max(25, meta.marks*6)) flags.push('Your answer is short for a '+meta.marks+'-mark activity ('+words+' words). In the real set task you would have '+meta.time+' for this — examiners expect developed coverage of every template heading, and short answers almost always mean whole headings (and their marks) are missing.');
+  var est=results.length? Math.round(covered/results.length*meta.marks):0; if(!words) est=0;
+  return {words:words,results:results,covered:covered,total:results.length,flags:flags,est:est,marks:meta.marks};
+}
+function checkPP(si,ai){
+  var a=analysePP(si,ai); var meta=ppMeta(pastPapers[si].acts[ai].n);
+  var box=document.getElementById('ppCheck_'+si+'_'+ai); var list=document.getElementById('ppCheckList_'+si+'_'+ai);
+  var verdict=document.getElementById('ppVerdict_'+si+'_'+ai); var summary=document.getElementById('ppSummary_'+si+'_'+ai);
+  var flagBox=document.getElementById('ppFlags_'+si+'_'+ai); var status=document.getElementById('ppStatus_'+si+'_'+ai); var ta=document.getElementById('ppAns_'+si+'_'+ai);
+  list.innerHTML=''; flagBox.innerHTML='';
+  a.results.forEach(function(r){
+    var li=document.createElement('li'); li.className=r.got?'got':'missed';
+    var ic=document.createElement('span'); ic.className='ic'; ic.textContent=r.got?'✓':'✗'; li.appendChild(ic);
+    var div=document.createElement('div'); var b=document.createElement('strong'); b.textContent=r.got?'You wrote this: ':'WRONG / MISSING in your answer: '; div.appendChild(b); div.appendChild(document.createTextNode(r.l));
+    if(!r.got){ var sm=document.createElement('small'); sm.textContent='Your answer does not mention this — an examiner cannot award this. Add it in your own words, linked to the scenario.'; div.appendChild(sm); }
+    li.appendChild(div); list.appendChild(li);
+  });
+  a.flags.forEach(function(f){ var d=document.createElement('div'); d.className='wrong-flag'; d.textContent='⚠️ What’s wrong: '+f; flagBox.appendChild(d); });
+  var cls, vtxt, stxt;
+  if(!a.words){ cls='bad'; vtxt='✗ Not marked yet — the box is empty, so this would score 0 / '+meta.marks+'.'; stxt='Write an answer in the box first — checking an empty box can only score 0.'; }
+  else if(a.est<=Math.floor(meta.marks/2)){ cls='bad'; vtxt='✗ This answer is wrong / incomplete — about '+a.est+' / '+meta.marks+' marks as written.'; stxt='You covered '+a.covered+' of the '+a.total+' marking points we checked for. The red ✗ points below are what is wrong or missing in YOUR answer — fix those first, don’t just read the model approach.'; }
+  else if(a.est<meta.marks){ cls='mid'; vtxt='◐ Part-way there — about '+a.est+' / '+meta.marks+' marks as written.'; stxt='You covered '+a.covered+' of the '+a.total+' marking points we checked for. What you wrote isn’t all wrong — but the red ✗ points below are still missing, and they are exactly the marks you would lose.'; }
+  else { cls='good'; vtxt='✓ This covers the marking points — about '+a.est+' / '+meta.marks+' marks.'; stxt='You covered '+a.covered+' of the '+a.total+' marking points we checked for, and no wrong moves were spotted. Now compare your wording with the model approach to sharpen it.'; }
+  if(a.flags.length && a.words) vtxt+=' There’s also a specific mistake flagged below.';
+  box.className='pq-check show '+cls; verdict.textContent=vtxt; summary.textContent=stxt;
+  status.className='answer-status show '+(cls==='bad'?'bad':cls==='mid'?'mid':'good'); status.textContent=vtxt;
+  ta.classList.remove('is-wrong','is-partial','is-good'); ta.classList.add(cls==='bad'?'is-wrong':cls==='mid'?'is-partial':'is-good');
+  if(a.words){ ppChecked[si+'_'+ai]=true; var rb=document.getElementById('ppRevealBtn_'+si+'_'+ai); if(rb){ rb.disabled=false; rb.style.opacity='1'; rb.removeAttribute('aria-disabled'); rb.textContent='How to answer — marking points, model approach & tip ✓ unlocked'; } var ln=document.getElementById('ppLockNote_'+si+'_'+ai); if(ln) ln.innerHTML='<strong>Marked ✓</strong> — “How to answer” for this activity is now unlocked, and the “What the examiners said” panel for this paper is open above.'; ppUnlockExam(si); }
+  box.scrollIntoView({behavior:'auto',block:'nearest'});
+  return a;
+}
+function revealPP(si,ai){
+  var act=pastPapers[si].acts[ai];
+  if(!ppChecked[si+'_'+ai]){ toast('🔒 Locked until marking — write your answer and press “Check my answer” first. The marking points, model approach and examiner tip only unlock once your answer has been marked.'); var ta0=document.getElementById('ppAns_'+si+'_'+ai); if(ta0) ta0.scrollIntoView({behavior:'auto',block:'center'}); return; }
+  var hasText=!!document.getElementById('ppAns_'+si+'_'+ai).value.trim();
+  var a=analysePP(si,ai);
+  var ul=document.getElementById('ppPoints_'+si+'_'+ai); ul.innerHTML='';
+  act.checks.forEach(function(c,idx){
+    var liEl=document.createElement('li');
+    var got=hasText? a.results[idx].got : false;
+    liEl.className=hasText?(got?'got':'missed'):'';
+    var span=document.createElement('span'); span.textContent=c.l; liEl.appendChild(span);
+    if(hasText){ var tg=document.createElement('span'); tg.className='tag'; tg.textContent=got?'✓ You wrote this':'✗ You missed this'; liEl.appendChild(tg); }
+    ul.appendChild(liEl);
+  });
+  document.getElementById('ppModel_'+si+'_'+ai).textContent=act.model;
+  document.getElementById('ppTip_'+si+'_'+ai).textContent=act.tip;
+  document.getElementById('ppGuide_'+si+'_'+ai).classList.add('show');
+  document.getElementById('ppSelf_'+si+'_'+ai).classList.add('show');
+  document.getElementById('ppGuide_'+si+'_'+ai).scrollIntoView({behavior:'auto',block:'nearest'});
+}
+function ppSelfMark(si,ai,level){
+  var key=si+'_'+ai; var first=!ppAttempted[key]; ppAttempted[key]=level;
+  if(!first){ toast('Already counted — XP is only awarded the first time you mark an activity. Keep going!'); return; }
+  if(level==='full') addXP(20,'Past paper activity — full marks');
+  else if(level==='part') addXP(10,'Past paper activity — partly there');
+  else addXP(5,'Past paper activity attempted — now you know what to revise');
+  toast('Attempt recorded — '+Object.keys(ppAttempted).length+' of 20 past-paper activities attempted');
+}
+renderPastPapers();
 
 /* ---------- GLOSSARY ---------- */
 var glossary=[
